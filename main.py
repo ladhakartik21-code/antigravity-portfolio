@@ -1001,7 +1001,9 @@ def get_testing_data(response: Response):
 
 @app.post("/api/testing-lab/sync")
 def sync_testing_portfolio():
-    return testing_engine.sync_live_prices(force_yfinance=True)
+    summary = testing_engine.sync_live_prices(force_yfinance=True)
+    bench = testing_engine.sync_universe_bench_live(force_yfinance=True)
+    return {"portfolio": summary, "universe_bench": bench}
 
 @app.get("/api/testing-lab/export-daily-excel")
 def export_testing_excel():
@@ -1391,9 +1393,10 @@ async def background_market_worker():
                 except Exception as eval_err:
                     print(f"[Worker Eval Error]: {eval_err}", flush=True)
 
-                # Sync Testing Lab 4-Timeframe Shadow Portfolio
+                # Sync Testing Lab 4-Timeframe Shadow Portfolio & 50-Stock Bench
                 try:
-                    await asyncio.to_thread(testing_engine.sync_live_prices, False)
+                    await asyncio.to_thread(testing_engine.sync_live_prices, True)
+                    await asyncio.to_thread(testing_engine.sync_universe_bench_live, True)
                 except Exception as t_err:
                     print(f"[Testing Engine Tick Error]: {t_err}", flush=True)
 
@@ -1431,6 +1434,8 @@ async def start_background_tasks():
     screener_engine.warm_disk_cache()
     asyncio.create_task(asyncio.to_thread(read_portfolio_data))
     asyncio.create_task(asyncio.to_thread(screener_engine.fetch_live_metals_macro))
+    asyncio.create_task(asyncio.to_thread(testing_engine.sync_live_prices, True))
+    asyncio.create_task(asyncio.to_thread(testing_engine.sync_universe_bench_live, True))
     asyncio.create_task(background_market_worker())
 
 # Serve Static Frontend Files

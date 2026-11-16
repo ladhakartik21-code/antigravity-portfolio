@@ -1,7 +1,7 @@
 {
   "starting_capital": 1000000.0,
   "created_at": "2026-11-13T09:15:00+05:30",
-  "last_sync": "2026-11-13T20:47:20.669663",
+  "last_sync": "2026-11-16T10:11:29.015482",
   "segments": {
     "INTRADAY": {
       "name": "Intraday S&R Precision",
@@ -14,12 +14,12 @@
       "win_count": 0,
       "loss_count": 0,
       "invested": 96837.5,
-      "current_stock_value": 96525.0,
-      "unrealized_pnl": -312.5,
-      "total_pnl": -312.5,
+      "current_stock_value": 96644.65,
+      "unrealized_pnl": -192.85,
+      "total_pnl": -192.85,
       "cash_buffer": 3162.5,
-      "total_segment_value": 99687.5,
-      "total_pnl_pct": -0.31
+      "total_segment_value": 99807.15,
+      "total_pnl_pct": -0.19
     },
     "WEEKLY": {
       "name": "Weekly Swing",
@@ -32,12 +32,12 @@
       "win_count": 0,
       "loss_count": 0,
       "invested": 197871.6,
-      "current_stock_value": 197796.65,
-      "unrealized_pnl": -74.95,
-      "total_pnl": -74.95,
+      "current_stock_value": 198089.5,
+      "unrealized_pnl": 217.9,
+      "total_pnl": 217.9,
       "cash_buffer": 2128.4,
-      "total_segment_value": 199925.05,
-      "total_pnl_pct": -0.04
+      "total_segment_value": 200217.9,
+      "total_pnl_pct": 0.11
     },
     "MULTI_MONTH": {
       "name": "Multi-Month Positional",
@@ -50,12 +50,12 @@
       "win_count": 0,
       "loss_count": 0,
       "invested": 447972.15,
-      "current_stock_value": 448542.93,
-      "unrealized_pnl": 570.78,
-      "total_pnl": 570.78,
+      "current_stock_value": 450830.97,
+      "unrealized_pnl": 2858.82,
+      "total_pnl": 2858.82,
       "cash_buffer": 2027.85,
-      "total_segment_value": 450570.78,
-      "total_pnl_pct": 0.13
+      "total_segment_value": 452858.82,
+      "total_pnl_pct": 0.64
     },
     "MULTI_YEAR": {
       "name": "Multi-Year Bedrock",
@@ -68,12 +68,12 @@
       "win_count": 0,
       "loss_count": 0,
       "invested": 242142.5,
-      "current_stock_value": 239682.5,
-      "unrealized_pnl": -2460.0,
-      "total_pnl": -2460.0,
+      "current_stock_value": 240272.5,
+      "unrealized_pnl": -1870.0,
+      "total_pnl": -1870.0,
       "cash_buffer": 7857.5,
-      "total_segment_value": 247540.0,
-      "total_pnl_pct": -0.98
+      "total_segment_value": 248130.0,
+      "total_pnl_pct": -0.75
     }
   },
   "trades": [
@@ -102,10 +102,10 @@
       "is_anomaly": false,
       "mfe_pct": 1.62,
       "mae_pct": -0.46,
-      "current_ltp": 2407.5,
-      "current_value": 48150.0,
-      "unrealized_pnl": -76.0,
-      "unrealized_pnl_pct": -0.16
+      "current_ltp": 2420.9,
+      "current_value": 48418.0,
+      "unrealized_pnl": 192.0,
+      "unrealized_pnl_pct": 0.4
     },
     {
       "id": "INT-20261113-ONGC",
@@ -126,16 +126,16 @@
       "exit_price": null,
       "realized_pnl": 0.0,
       "peak_high": 226.8,
-      "trough_low": 225.0,
+      "trough_low": 224.27,
       "discrepancy_noticed": "None. Healthy liquidity > \u20b9200 Cr.",
       "corrective_measure": "None required.",
       "is_anomaly": false,
       "mfe_pct": 0.31,
-      "mae_pct": -0.49,
-      "current_ltp": 225.0,
-      "current_value": 48375.0,
-      "unrealized_pnl": -236.5,
-      "unrealized_pnl_pct": -0.49
+      "mae_pct": -0.81,
+      "current_ltp": 224.31,
+      "current_value": 48226.65,
+      "unrealized_pnl": -384.85,
+      "unrealized_pnl_pct": -0.79
     },
     {
       "id": "SWG-20261113-POWERGRID",
@@ -162,10 +162,10 @@
       "is_anomaly": false,
       "mfe_pct": 0.81,
       "mae_pct": -0.78,
-      "current_ltp": 257.45,
-      "current_value": 99118.25,
-      "unrealized_pnl": -211.75,
-      "unrealized_pnl_pct": -0.21
+      "current_ltp": 257.5,
+      "current_value": 99137.5,
+      "unrealized_pnl": -192.5,
+      "unrealized_pnl_pct": -0.19
     },
     {
       "id": "SWG-20261113-VBL",
@@ -192,10 +192,10 @@
       "is_anomaly": false,
       "mfe_pct": 1.8,
       "mae_pct": -0.32,
-      "current_ltp": 432.8,
-      "current_value": 98678.4,
-      "unrealized_pnl": 136.8,
-      "unrealized_pnl_pct": 0.14
+      "current_ltp": 434.0,
+      "current_value": 98952.0,
+      "unrealized_pnl": 410.4,
+      "unrealized_pnl_pct": 0.42
     },
     {
       "id": "POS-20261113-TCS",
@@ -222,10 +222,10 @@
       "is_anomaly": false,
       "mfe_pct": 1.62,
       "mae_pct": -0.46,
-      "current_ltp": 2407.5,
-      "current_value": 173340.0,
-      "unrealized_pnl": -273.6,
-      "unrealized_pnl_pct": -0.16
+      "current_ltp": 2420.9,
+      "current_value": 174304.8,
+      "unrealized_pnl": 691.2,
+      "unrealized_pnl_pct": 0.4
     },
     {
       "id": "POS-20261113-HDFCBANK",
@@ -245,17 +245,17 @@
       "exit_date": null,
       "exit_price": null,
       "realized_pnl": 0.0,
-      "peak_high": 808.8,
+      "peak_high": 811.15,
       "trough_low": 798.0,
       "discrepancy_noticed": "None. Banking thesis compliant (GNPA 1.36%, CAR 19.3%).",
       "corrective_measure": "None required.",
       "is_anomaly": false,
-      "mfe_pct": 1.07,
+      "mfe_pct": 1.37,
       "mae_pct": -0.27,
-      "current_ltp": 804.0,
-      "current_value": 175272.0,
-      "unrealized_pnl": 828.4,
-      "unrealized_pnl_pct": 0.47
+      "current_ltp": 809.85,
+      "current_value": 176547.3,
+      "unrealized_pnl": 2103.7,
+      "unrealized_pnl_pct": 1.21
     },
     {
       "id": "POS-20261113-JSWCEMENT",
@@ -282,10 +282,10 @@
       "is_anomaly": false,
       "mfe_pct": 0.96,
       "mae_pct": -0.82,
-      "current_ltp": 125.07,
-      "current_value": 99930.93,
-      "unrealized_pnl": 15.98,
-      "unrealized_pnl_pct": 0.02
+      "current_ltp": 125.13,
+      "current_value": 99978.87,
+      "unrealized_pnl": 63.92,
+      "unrealized_pnl_pct": 0.06
     },
     {
       "id": "BED-20261113-TITAN",
@@ -312,10 +312,10 @@
       "is_anomaly": false,
       "mfe_pct": 2.08,
       "mae_pct": -0.2,
-      "current_ltp": 4844.9,
-      "current_value": 121122.5,
-      "unrealized_pnl": -52.5,
-      "unrealized_pnl_pct": -0.04
+      "current_ltp": 4868.8,
+      "current_value": 121720.0,
+      "unrealized_pnl": 545.0,
+      "unrealized_pnl_pct": 0.45
     },
     {
       "id": "BED-20261113-POLYCAB",
@@ -342,23 +342,23 @@
       "is_anomaly": false,
       "mfe_pct": 1.04,
       "mae_pct": -2.29,
-      "current_ltp": 7904.0,
-      "current_value": 118560.0,
-      "unrealized_pnl": -2407.5,
-      "unrealized_pnl_pct": -1.99
+      "current_ltp": 7903.5,
+      "current_value": 118552.5,
+      "unrealized_pnl": -2415.0,
+      "unrealized_pnl_pct": -2.0
     }
   ],
   "closed_trades": [],
   "anomalies_log": [],
-  "portfolio_net_worth": 997723.33,
+  "portfolio_net_worth": 1001013.87,
   "cash_in_hand": 15176.25,
-  "stocks_invested_value": 982547.08,
-  "total_unrealized_pnl": -2276.67,
-  "total_net_pnl": -2276.67,
-  "total_net_pnl_pct": -0.23,
-  "peak_portfolio_net_worth": 997723.33,
-  "current_drawdown_pct": 0.0,
-  "max_drawdown_pct": 0.0,
+  "stocks_invested_value": 985837.62,
+  "total_unrealized_pnl": 1013.87,
+  "total_net_pnl": 1013.87,
+  "total_net_pnl_pct": 0.1,
+  "peak_portfolio_net_worth": 1002185.8,
+  "current_drawdown_pct": 0.12,
+  "max_drawdown_pct": 0.12,
   "drawdown_status": "NORMAL CAPITAL SAFETY (<2.0% DD) \u2705",
   "anomaly_rate_pct": 0.0,
   "noise_filter_status": "TIER 1: NORMAL MARKET NOISE (<5%) \u2014 ZERO ACTION REQUIRED \u2705"
