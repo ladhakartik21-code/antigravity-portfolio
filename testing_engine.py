@@ -1712,6 +1712,80 @@ _LAST_PRICE_FETCH = 0.0
 _BENCH_PRICE_CACHE = {}
 _LAST_BENCH_FETCH = 0.0
 
+def enforce_timeframe_rules(state: Dict[str, Any], live_prices: Dict[str, float]) -> bool:
+    """
+    Automates 4-Horizon Operating Cadence:
+    - Segment A (Intraday): Liquidates at 15:15 IST daily or on date rollover (zero overnight carry).
+    - Segment B (Weekly Swing): Liquidates at Friday 15:15 IST if neither target nor stop hit.
+    - Segment C & D (Multi-Month & Multi-Year): Preserves fixed entry price, strictly long-horizon.
+    - Target/Stop Enforcement: Automatically closes when R1 target or S2 stop is hit across all horizons.
+    """
+    ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    today_str = ist_now.strftime("%Y-%m-%d")
+    is_eod_squareoff_time = (ist_now.time() >= datetime.time(15, 15))
+    is_friday = (ist_now.weekday() == 4)
+
+    closed_any = False
+    surviving_trades = []
+    closed_trades = state.get("closed_trades", [])
+
+    for t in state.get("trades", []):
+        seg = t.get("segment")
+        entry_dt = t.get("entry_date", today_str)
+        sym = t["symbol"]
+        curr_p = live_prices.get(sym, t.get("current_ltp", t["entry_price"]))
+
+        should_close = False
+        exit_reason = ""
+
+        # Check target or stop loss first
+        if curr_p >= t.get("r1_target", 9999999.0):
+            should_close = True
+            exit_reason = f"TARGET R1 HIT (₹{t['r1_target']:.2f}) ✅"
+        elif curr_p <= t.get("s2_stop", 0.0):
+            should_close = True
+            exit_reason = f"STOP LOSS HIT (₹{t['s2_stop']:.2f}) ❌"
+        # Check Horizon time-based rules
+        elif seg == "INTRADAY" and (entry_dt != today_str or is_eod_squareoff_time):
+            should_close = True
+            exit_reason = "15:15 IST Hard Intraday Square-Off (Zero Overnight Carry)"
+        elif seg == "WEEKLY" and is_friday and is_eod_squareoff_time:
+            should_close = True
+            exit_reason = "Friday 15:15 IST Weekly Swing Expiry Liquidation"
+
+        if should_close:
+            closed_any = True
+            pnl = round((curr_p - t["entry_price"]) * t["quantity"], 2)
+            pnl_pct = round((curr_p - t["entry_price"]) / t["entry_price"] * 100.0, 2)
+            t["status"] = "CLOSED"
+            t["exit_date"] = ist_now.isoformat()
+            t["exit_price"] = curr_p
+            t["realized_pnl"] = pnl
+            t["realized_pnl_pct"] = pnl_pct
+            t["exit_reason"] = exit_reason
+
+            # Credit capital + realized P&L back to segment buffer
+            s_seg = state["segments"].get(seg)
+            if s_seg:
+                s_seg["realized_pnl"] = round(s_seg.get("realized_pnl", 0.0) + pnl, 2)
+                s_seg["cash_buffer"] = round(s_seg.get("cash_buffer", 0.0) + t["invested_capital"] + pnl, 2)
+                s_seg["cash_balance"] = s_seg["cash_buffer"]
+                s_seg["closed_count"] = s_seg.get("closed_count", 0) + 1
+                if pnl >= 0:
+                    s_seg["win_count"] = s_seg.get("win_count", 0) + 1
+                else:
+                    s_seg["loss_count"] = s_seg.get("loss_count", 0) + 1
+
+            closed_trades.append(t)
+        else:
+            surviving_trades.append(t)
+
+    state["trades"] = surviving_trades
+    state["closed_trades"] = closed_trades
+    state["closed_trades_count"] = len(closed_trades)
+    state["active_trades_count"] = len(surviving_trades)
+    return closed_any
+
 def sync_live_prices(force_yfinance: bool = False) -> Dict[str, Any]:
     """
     Synchronizes live prices for:
@@ -1749,6 +1823,7 @@ def sync_live_prices(force_yfinance: bool = False) -> Dict[str, Any]:
             print(f"[TestingEngine] YFinance batch sync note: {e}")
 
     live_prices = dict(_PRICE_CACHE)
+    enforce_timeframe_rules(state, live_prices)
     if False and symbols_to_fetch:
         try:
             tickers = yf.Tickers(" ".join(symbols_to_fetch))
