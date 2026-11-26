@@ -3423,6 +3423,23 @@
                 if (syncMaster) syncMaster.innerText = sStr;
             }
 
+            // Dynamic Segment Filter Tab Counts
+            const allBtn = document.querySelector('[data-segfilter="ALL"]');
+            const intraBtn = document.querySelector('[data-segfilter="INTRADAY"]');
+            const weekBtn = document.querySelector('[data-segfilter="WEEKLY"]');
+            const monthBtn = document.querySelector('[data-segfilter="MULTI_MONTH"]');
+            const yearBtn = document.querySelector('[data-segfilter="MULTI_YEAR"]');
+            const closedBtn = document.querySelector('[data-segfilter="CLOSED"]');
+
+            const actTrades = d.trades || [];
+            const clsdTrades = d.closed_trades || [];
+            if (allBtn) allBtn.innerText = `All Active (${actTrades.length})`;
+            if (intraBtn) intraBtn.innerText = `Intraday (${actTrades.filter(t => t.segment === 'INTRADAY').length})`;
+            if (weekBtn) weekBtn.innerText = `Weekly Swing (${actTrades.filter(t => t.segment === 'WEEKLY').length})`;
+            if (monthBtn) monthBtn.innerText = `Multi-Month (${actTrades.filter(t => t.segment === 'MULTI_MONTH').length})`;
+            if (yearBtn) yearBtn.innerText = `Multi-Year Bedrock (${actTrades.filter(t => t.segment === 'MULTI_YEAR').length})`;
+            if (closedBtn) closedBtn.innerText = `Closed Trades (${clsdTrades.length})`;
+
             renderTestingLabTable();
         }
 
@@ -3447,9 +3464,10 @@
             }
 
             trades.forEach(t => {
-                const ltp = t.current_ltp || t.entry_price;
-                const pnl = t.unrealized_pnl !== undefined ? t.unrealized_pnl : (t.realized_pnl || 0.0);
-                const pnlPct = t.unrealized_pnl_pct !== undefined ? t.unrealized_pnl_pct : 0.0;
+                const isClosed = t.status === 'CLOSED';
+                const ltp = isClosed ? (t.exit_price || t.entry_price) : (t.current_ltp || t.entry_price);
+                const pnl = isClosed ? (t.realized_pnl || 0.0) : (t.unrealized_pnl !== undefined ? t.unrealized_pnl : (t.realized_pnl || 0.0));
+                const pnlPct = isClosed ? (t.realized_pnl_pct || 0.0) : (t.unrealized_pnl_pct !== undefined ? t.unrealized_pnl_pct : 0.0);
                 const isProf = pnl >= 0;
                 const pnlPrefix = isProf ? '+' : '';
 
@@ -3460,7 +3478,8 @@
                 else if (t.segment === 'MULTI_YEAR') segBadge = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
 
                 let statusBadge = 'bg-blue-500/20 text-blue-300 border-blue-500/30';
-                if ((t.status || '').includes('TARGET')) statusBadge = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+                if (isClosed) statusBadge = 'bg-slate-700/60 text-slate-300 border-slate-600';
+                else if ((t.status || '').includes('TARGET')) statusBadge = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
                 else if ((t.status || '').includes('STOP')) statusBadge = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
 
                 const tr = document.createElement('tr');
@@ -3490,13 +3509,13 @@
                         <span class="text-[10px] block text-rose-400">${(t.mae_pct || 0).toFixed(1)}%</span>
                     </td>
                     <td class="p-3 text-center font-sans">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${statusBadge}">${t.status}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${statusBadge}">${isClosed ? 'CLOSED' : t.status}</span>
                     </td>
                     <td class="p-3 font-sans text-[11px] text-slate-300 leading-snug">
-                        ${t.discrepancy_noticed || 'None'}
+                        ${isClosed ? (t.exit_reason || 'Square-off executed') : (t.discrepancy_noticed || 'None')}
                     </td>
                     <td class="p-3 font-sans text-[11px] text-slate-400 leading-snug">
-                        ${t.corrective_measure || 'None required'}
+                        ${isClosed ? `Exit: ${formatINR(ltp)} (${pnlPrefix}${formatINR(pnl)})` : (t.corrective_measure || 'None required')}
                     </td>
                 `;
                 tbody.appendChild(tr);
