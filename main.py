@@ -1014,6 +1014,66 @@ def export_testing_excel():
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     )
 
+@app.get("/api/testing-lab/daily-ledgers")
+def list_daily_ledgers():
+    """Returns metadata for all available daily dated testing ledgers."""
+    return testing_engine.get_available_daily_ledgers()
+
+@app.get("/api/testing-lab/download-ledger/{filename}")
+def download_specific_ledger(filename: str):
+    """Downloads a specific historical daily testing ledger by filename."""
+    ledgers = testing_engine.get_available_daily_ledgers()
+    for l in ledgers:
+        if l["filename"] == filename and os.path.exists(l["path"]):
+            return FileResponse(
+                l["path"],
+                filename=filename,
+                media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            )
+    raise HTTPException(status_code=404, detail=f"Ledger file {filename} not found.")
+
+@app.post("/api/testing-lab/run-monday-scanner")
+def trigger_monday_scanner(force: bool = False):
+    """Triggers the 10-Pillar Autonomous Monday Morning S&R Scanner."""
+    result = testing_engine.scan_and_deploy_weekly_swings(force=force)
+    return result
+
+@app.get("/api/testing-lab/sync-cloud-ledgers")
+async def sync_cloud_ledgers_endpoint():
+    """
+    Client-side sync endpoint:
+    Checks Render cloud for missing daily ledgers and downloads them to local folder.
+    """
+    cloud_url = os.environ.get("RENDER_EXTERNAL_URL", "https://antigravity-portfolio-4kon.onrender.com").rstrip("/")
+    target_dir = testing_engine.ARCHIVE_DIR
+    os.makedirs(target_dir, exist_ok=True)
+    synced = []
+    
+    try:
+        url = f"{cloud_url}/api/testing-lab/daily-ledgers"
+        req = urllib.request.Request(url, headers={"User-Agent": "AntiGravity-LocalSync/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            cloud_ledgers = json.loads(resp.read().decode("utf-8"))
+        
+        for item in cloud_ledgers:
+            fn = item.get("filename")
+            local_fp = os.path.join(target_dir, fn)
+            if not os.path.exists(local_fp):
+                dl_url = f"{cloud_url}/api/testing-lab/download-ledger/{fn}"
+                dl_req = urllib.request.Request(dl_url, headers={"User-Agent": "AntiGravity-LocalSync/1.0"})
+                with urllib.request.urlopen(dl_req, timeout=20) as dl_resp:
+                    with open(local_fp, "wb") as f_out:
+                        f_out.write(dl_resp.read())
+                synced.append(fn)
+        return {
+            "status": "SUCCESS",
+            "synced_count": len(synced),
+            "synced_files": synced,
+            "total_local_ledgers": len(testing_engine.get_available_daily_ledgers())
+        }
+    except Exception as e:
+        return {"status": "ERROR", "message": str(e), "synced_files": []}
+
 @app.get("/api/testing-lab/universe-bench")
 def get_universe_bench():
     return testing_engine.sync_universe_bench_live(force_yfinance=False)
@@ -1437,6 +1497,9 @@ async def start_background_tasks():
     asyncio.create_task(asyncio.to_thread(testing_engine.sync_live_prices, True))
     asyncio.create_task(asyncio.to_thread(testing_engine.sync_universe_bench_live, True))
     asyncio.create_task(background_market_worker())
+    # Autonomous Cloud-to-Local Ledger Sync on Local Laptop Startup
+    if not os.environ.get("RENDER"):
+        asyncio.create_task(sync_cloud_ledgers_endpoint())
 
 # Serve Static Frontend Files
 os.makedirs(STATIC_DIR, exist_ok=True)

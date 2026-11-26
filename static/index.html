@@ -1235,6 +1235,14 @@
                             <i data-lucide="download" class="w-4 h-4"></i>
                             Download 8-Sheet Daily Excel
                         </button>
+                        <button onclick="openDailyLedgersModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-2 transition" title="View all historical daily ledgers & sync from cloud">
+                            <i data-lucide="archive" class="w-4 h-4"></i>
+                            Daily Ledgers Archive
+                        </button>
+                        <button onclick="triggerMondayScannerUI()" class="px-3.5 py-2 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/40 font-bold text-xs flex items-center gap-2 transition" title="Autonomous Monday Morning S&R Scanner (Pillars 2, 3, 4, 7)">
+                            <i data-lucide="scan-line" class="w-4 h-4"></i>
+                            Monday S&R Scanner
+                        </button>
                         <button onclick="syncTestingLabLive()" class="px-3.5 py-2 rounded-xl bg-dark-900 hover:bg-slate-800 text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center gap-2 transition">
                             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                             Sync Live Feeds
@@ -3253,6 +3261,100 @@
             }
         }
 
+        async function openDailyLedgersModal() {
+            const modal = document.getElementById('dailyLedgersModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                await loadDailyLedgersList();
+            }
+        }
+
+        function closeDailyLedgersModal() {
+            const modal = document.getElementById('dailyLedgersModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        async function loadDailyLedgersList() {
+            const tbody = document.getElementById('dailyLedgersTableBody');
+            if (!tbody) return;
+            tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400">Loading ledger files...</td></tr>';
+            try {
+                const res = await fetch('/api/testing-lab/daily-ledgers');
+                if (!res.ok) throw new Error('Failed to load ledgers');
+                const list = await res.json();
+                if (!list || list.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-500 italic">No historical ledgers found yet.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = '';
+                list.forEach(item => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-800/40 border-b border-slate-800/60 font-mono text-xs';
+                    tr.innerHTML = `
+                        <td class="p-3 text-white font-bold flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            ${item.date}
+                        </td>
+                        <td class="p-3 text-slate-300 font-sans">${item.filename}</td>
+                        <td class="p-3 text-right text-slate-400">${item.size_kb} KB</td>
+                        <td class="p-3 text-center">
+                            <a href="/api/testing-lab/download-ledger/${encodeURIComponent(item.filename)}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold inline-flex items-center gap-1 transition">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+                            </a>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-400 font-sans">Error loading archive: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function syncCloudLedgersNow() {
+            const btn = document.getElementById('syncCloudLedgersBtn');
+            const statusEl = document.getElementById('syncCloudLedgersStatus');
+            if (btn) btn.disabled = true;
+            if (statusEl) statusEl.innerText = 'Syncing cloud ledgers to local drive...';
+            try {
+                const res = await fetch('/api/testing-lab/sync-cloud-ledgers');
+                const data = await res.json();
+                if (data.status === 'SUCCESS') {
+                    if (statusEl) statusEl.innerText = `Synced ${data.synced_count} missing ledger(s). Total local: ${data.total_local_ledgers}`;
+                    await loadDailyLedgersList();
+                } else {
+                    if (statusEl) statusEl.innerText = `Sync failed: ${data.message || 'Unknown error'}`;
+                }
+            } catch (err) {
+                if (statusEl) statusEl.innerText = `Network error: ${err.message}`;
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function triggerMondayScannerUI() {
+            if (!confirm('Run the 10-Pillar Autonomous Monday Morning S&R Scanner now?\\n\\nThis checks strict gates (Pillar 2 Volume, Pillar 4 Airway >=4.5%, Pillar 7 R:R >=1.5) and scans the liquid Nifty universe.')) {
+                return;
+            }
+            try {
+                const res = await fetch('/api/testing-lab/run-monday-scanner?force=true', { method: 'POST' });
+                const data = await res.json();
+                if (data.status === 'DEPLOYED') {
+                    alert(`✅ Autonomous Monday S&R Scanner Deployed ${data.count} Setup(s):\\n\\n` + 
+                          data.deployed.map(d => `• ${d.name} (${d.symbol}): Qty ${d.qty} @ Rs.${d.invested.toLocaleString('en-IN')} (R:R 1:${d.rr_ratio})`).join('\\n'));
+                    await loadTestingData();
+                } else {
+                    alert(`ℹ️ Scanner Status: ${data.status}\\nReason: ${data.reason || data.message || 'Complete'}`);
+                }
+            } catch (err) {
+                alert(`Scanner error: ${err.message}`);
+            }
+        }
+
         async function loadTestingData() {
             try {
                 const [pRes, ubRes, btRes, eodRes] = await Promise.all([
@@ -5266,6 +5368,59 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- Pillar 10: Institutional Daily Testing Ledgers Archive Modal -->
+    <div id="dailyLedgersModal" class="fixed inset-0 z-50 bg-dark-950/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-3xl rounded-2xl border border-slate-800 bg-dark-900/95 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center font-bold">
+                        <i data-lucide="archive" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">📅 Institutional Daily Testing Ledgers Archive</h3>
+                        <p class="text-xs text-slate-400">Pillar 10 Immutable Dated Audit History (Zero data loss even during laptop downtime)</p>
+                    </div>
+                </div>
+                <button onclick="closeDailyLedgersModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            
+            <div class="p-4 bg-dark-950/50 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button id="syncCloudLedgersBtn" onclick="syncCloudLedgersNow()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-2 transition">
+                        <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Sync Cloud Ledgers to Local Drive
+                    </button>
+                    <button onclick="window.open('/api/testing-lab/export-daily-excel')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-2 transition">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Generate Today's Fresh Ledger
+                    </button>
+                </div>
+                <span id="syncCloudLedgersStatus" class="text-xs text-slate-400 font-mono"></span>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-dark-950/80 text-slate-400 font-bold text-[11px] uppercase tracking-wider border-b border-slate-800">
+                            <th class="p-3">Date</th>
+                            <th class="p-3">File Name</th>
+                            <th class="p-3 text-right">Size</th>
+                            <th class="p-3 text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dailyLedgersTableBody">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="p-4 border-t border-slate-800 bg-dark-950/60 flex items-center justify-between text-xs text-slate-400">
+                <span>Permanent Local Archive: <code class="text-slate-300">2. Output Generated/Daily Testing Ledgers/</code></span>
+                <button onclick="closeDailyLedgersModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold transition">Close</button>
+            </div>
         </div>
     </div>
 

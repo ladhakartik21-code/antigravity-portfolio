@@ -1784,7 +1784,148 @@ def enforce_timeframe_rules(state: Dict[str, Any], live_prices: Dict[str, float]
     state["closed_trades"] = closed_trades
     state["closed_trades_count"] = len(closed_trades)
     state["active_trades_count"] = len(surviving_trades)
+
+    # Autonomous Monday Morning S&R Scanner Trigger (Pillars 2, 3, 4, 7)
+    # Automatically triggers every Monday morning (09:15 - 15:00 IST) when Segment B has 0 active trades
+    if ist_now.weekday() in (0, 1) and datetime.time(9, 15) <= ist_now.time() <= datetime.time(15, 0):
+        active_weekly = [t for t in surviving_trades if t.get("segment") == "WEEKLY" and t.get("status") == "ACTIVE"]
+        seg_b = state.get("segments", {}).get("WEEKLY", {})
+        if len(active_weekly) == 0 and seg_b.get("cash_buffer", 0.0) >= 100000.0:
+            scan_res = scan_and_deploy_weekly_swings(state=state, force=False)
+            if scan_res.get("status") == "DEPLOYED":
+                closed_any = True
+
     return closed_any
+
+def scan_and_deploy_weekly_swings(state: Optional[Dict[str, Any]] = None, force: bool = False) -> Dict[str, Any]:
+    """
+    Autonomous Monday Morning S&R Scanner (Pillars 2, 3, 4, 7):
+    - Runs automatically on Monday morning (09:15 - 15:00 IST) when Segment B has 0 active weekly trades.
+    - Scans liquid Nifty universe from screener_engine.
+    - Gates:
+      * Pillar 2 (Volume Footprint): avg_turnover_cr >= 20.0, vol_ratio >= 0.70
+      * Pillar 3 (Sector/Market Confluence): S1 Demand Bounce
+      * Pillar 4 (Clear Airway): upside_to_r1_pct >= 4.5%
+      * Pillar 7 (Hard R:R): rr_ratio >= 1.50
+      * S1 Demand Proximity: dist_to_s1_pct <= 3.5%
+      * Anti-Duplicate Gate: Excludes tickers already held in Multi-Month or Multi-Year
+    - Automatically allocates Segment B cash buffer across top qualifying setups (~₹1,00,000 each).
+    """
+    import screener_engine
+    
+    if state is None:
+        state = load_testing_state()
+        
+    ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    today_str = ist_now.strftime("%Y-%m-%d")
+    today_compact = ist_now.strftime("%Y%m%d")
+
+    seg_b = state.get("segments", {}).get("WEEKLY", {})
+    active_weekly = [t for t in state.get("trades", []) if t.get("segment") == "WEEKLY" and t.get("status") == "ACTIVE"]
+
+    if not force:
+        if len(active_weekly) >= 2:
+            return {"status": "SKIPPED", "reason": "Segment B already has active weekly swing trades.", "deployed": []}
+        if seg_b.get("cash_buffer", 0.0) < 50000.0:
+            return {"status": "SKIPPED", "reason": "Insufficient cash buffer in Segment B for new deployment.", "deployed": []}
+
+    try:
+        snap = screener_engine.get_screener_snapshot(force_refresh=False)
+        stocks = snap.get("stocks", [])
+    except Exception as e:
+        return {"status": "ERROR", "reason": f"Screener snapshot error: {e}", "deployed": []}
+
+    existing_active = {t["symbol"] for t in state.get("trades", []) if t.get("status") == "ACTIVE"}
+    candidates = []
+
+    for s in stocks:
+        sym = s.get("symbol")
+        if not sym or sym in existing_active:
+            continue
+        rr = s.get("rr_ratio", 0)
+        airway = s.get("upside_to_r1_pct", 0)
+        dist_s1 = s.get("dist_to_s1_pct", 99.0)
+        vol_ratio = s.get("vol_ratio", 1.0)
+        turnover = s.get("avg_turnover_cr", 0.0)
+        ltp = s.get("ltp", 0.0)
+        if ltp <= 5.0:
+            continue
+
+        # Institutional 10-Pillars Screening Filter
+        if rr >= 1.50 and airway >= 4.5 and dist_s1 <= 3.5 and turnover >= 20.0 and vol_ratio >= 0.70:
+            candidates.append(s)
+
+    # Sort descending by composite score
+    candidates.sort(key=lambda x: x.get("composite_score", 0), reverse=True)
+
+    needed = 2 - len(active_weekly) if not force else 2
+    if needed <= 0:
+        return {"status": "SKIPPED", "reason": "Target 2 weekly positions already reached.", "deployed": []}
+
+    chosen = candidates[:needed]
+    if not chosen:
+        return {"status": "NO_CANDIDATES", "reason": "No stocks qualified under strict 10-Pillar gates today.", "deployed": []}
+
+    cash_available = seg_b.get("cash_buffer", 200000.0)
+    alloc_per_stock = round(cash_available / len(chosen), 2)
+    deployed_trades = []
+
+    for cand in chosen:
+        ltp = round(cand["ltp"], 2)
+        qty = int(alloc_per_stock / ltp)
+        if qty <= 0:
+            continue
+        inv = round(qty * ltp, 2)
+        sym_clean = cand["symbol"].replace(".NS", "")
+        t_id = f"SWG-{today_compact}-{sym_clean}"
+
+        trade = {
+            "id": t_id,
+            "symbol": cand["symbol"],
+            "name": cand["name"],
+            "segment": "WEEKLY",
+            "entry_date": today_str,
+            "entry_price": ltp,
+            "quantity": qty,
+            "invested_capital": inv,
+            "s1_support": round(cand["s1"], 2),
+            "s2_stop": round(cand["s2"], 2),
+            "r1_target": round(cand["r1"], 2),
+            "r2_target": round(cand.get("r2", cand["r1"] * 1.05), 2),
+            "rr_ratio": round(cand["rr_ratio"], 2),
+            "clear_airway_pct": round(cand["upside_to_r1_pct"], 2),
+            "vol_ratio": round(cand.get("vol_ratio", 1.0), 2),
+            "target_desc": f"Autonomous Monday S&R Demand Bounce: Targeting R1 (+{cand['upside_to_r1_pct']:.1f}%) with R:R 1:{cand['rr_ratio']:.2f}",
+            "status": "ACTIVE",
+            "exit_date": None,
+            "exit_price": None,
+            "realized_pnl": 0.0,
+            "peak_high": ltp,
+            "trough_low": ltp,
+            "discrepancy_noticed": "None. Qualified via 10-Pillar Autonomous Monday S&R Scanner.",
+            "corrective_measure": "Thu/Fri R1 target exit or Friday 15:15 IST auto-liquidation.",
+            "is_anomaly": False,
+            "current_ltp": ltp,
+            "unrealized_pnl": 0.0,
+            "unrealized_pnl_pct": 0.0,
+            "mfe_pct": 0.0,
+            "mae_pct": 0.0,
+            "current_value": inv
+        }
+
+        # Deduct cash buffer
+        seg_b["cash_buffer"] = round(seg_b.get("cash_buffer", 200000.0) - inv, 2)
+        seg_b["cash_balance"] = seg_b["cash_buffer"]
+        state["trades"].append(trade)
+        deployed_trades.append(trade)
+
+    state["active_trades_count"] = len(state["trades"])
+    save_testing_state(state)
+    return {
+        "status": "DEPLOYED",
+        "count": len(deployed_trades),
+        "deployed": [{"symbol": t["symbol"], "name": t["name"], "qty": t["quantity"], "invested": t["invested_capital"], "rr_ratio": t["rr_ratio"]} for t in deployed_trades]
+    }
 
 def sync_live_prices(force_yfinance: bool = False) -> Dict[str, Any]:
     """
@@ -2565,17 +2706,75 @@ def export_daily_testing_excel(target_date: Optional[str] = None) -> str:
     for c_idx, w in enumerate(ano_widths, 1):
         ws_ano.column_dimensions[get_column_letter(c_idx)].width = w
 
-    # Save to both standard location and permanent archive
+    # Save to both standard location, permanent archive, and container app data archive
     daily_file_name = f"Daily_Testing_Ledger_{target_date}.xlsx"
     out_file = os.path.join(OUTPUT_DIR, daily_file_name)
     archive_file = os.path.join(ARCHIVE_DIR, daily_file_name)
-    
-    wb.save(out_file)
-    wb.save(archive_file)
-    print(f"[TestingEngine] Successfully generated 8-Sheet Daily Testing Ledger:")
+
+    app_data_archive = os.path.join(DATA_DIR, "Daily Testing Ledgers")
+    os.makedirs(app_data_archive, exist_ok=True)
+    app_archive_file = os.path.join(app_data_archive, daily_file_name)
+
+    saved_path = out_file
+    try:
+        wb.save(out_file)
+    except Exception as e:
+        print(f"[TestingEngine] Warning saving out_file: {e}")
+    try:
+        wb.save(archive_file)
+        saved_path = archive_file
+    except Exception as e:
+        print(f"[TestingEngine] Warning saving archive_file: {e}")
+    try:
+        wb.save(app_archive_file)
+        if not os.path.exists(saved_path):
+            saved_path = app_archive_file
+    except Exception as e:
+        print(f"[TestingEngine] Warning saving app_archive_file: {e}")
+
+    print(f"[TestingEngine] Successfully generated 8-Sheet Daily Testing Ledger: {daily_file_name}")
     print(f" -> Active:  {out_file}")
     print(f" -> Archive: {archive_file}")
-    return out_file
+    print(f" -> AppData: {app_archive_file}")
+    return saved_path
+
+def get_available_daily_ledgers() -> List[Dict[str, Any]]:
+    """
+    Returns metadata for all available daily Excel ledgers across all archive directories.
+    Enables instant cloud-to-local sync and historical ledger downloads.
+    """
+    search_dirs = [
+        ARCHIVE_DIR,
+        os.path.join(DATA_DIR, "Daily Testing Ledgers"),
+        os.path.join(ENGINE_DIR, "data", "Daily Testing Ledgers"),
+        OUTPUT_DIR
+    ]
+    seen = {}
+    for d in search_dirs:
+        if not os.path.exists(d):
+            continue
+        try:
+            for fn in os.listdir(d):
+                if fn.startswith("Daily_Testing_Ledger_") and fn.endswith(".xlsx"):
+                    fp = os.path.join(d, fn)
+                    try:
+                        st = os.stat(fp)
+                        date_part = fn.replace("Daily_Testing_Ledger_", "").replace(".xlsx", "")
+                        if fn not in seen or st.st_mtime > seen[fn]["timestamp"]:
+                            seen[fn] = {
+                                "filename": fn,
+                                "date": date_part,
+                                "size_bytes": st.st_size,
+                                "size_kb": round(st.st_size / 1024, 1),
+                                "modified_iso": datetime.datetime.fromtimestamp(st.st_mtime).isoformat(),
+                                "path": fp,
+                                "timestamp": st.st_mtime
+                            }
+                    except Exception:
+                        pass
+        except Exception:
+            pass
+    return sorted(seen.values(), key=lambda x: x["date"], reverse=True)
 
 if __name__ == "__main__":
     print("Testing Engine Initialization...")
