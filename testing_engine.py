@@ -2706,23 +2706,17 @@ def export_daily_testing_excel(target_date: Optional[str] = None) -> str:
     for c_idx, w in enumerate(ano_widths, 1):
         ws_ano.column_dimensions[get_column_letter(c_idx)].width = w
 
-    # Save to both standard location, permanent archive, and container app data archive
+    # Save exclusively to permanent archive folder and container app data archive
     daily_file_name = f"Daily_Testing_Ledger_{target_date}.xlsx"
-    out_file = os.path.join(OUTPUT_DIR, daily_file_name)
     archive_file = os.path.join(ARCHIVE_DIR, daily_file_name)
 
     app_data_archive = os.path.join(DATA_DIR, "Daily Testing Ledgers")
     os.makedirs(app_data_archive, exist_ok=True)
     app_archive_file = os.path.join(app_data_archive, daily_file_name)
 
-    saved_path = out_file
-    try:
-        wb.save(out_file)
-    except Exception as e:
-        print(f"[TestingEngine] Warning saving out_file: {e}")
+    saved_path = archive_file
     try:
         wb.save(archive_file)
-        saved_path = archive_file
     except Exception as e:
         print(f"[TestingEngine] Warning saving archive_file: {e}")
     try:
@@ -2733,7 +2727,6 @@ def export_daily_testing_excel(target_date: Optional[str] = None) -> str:
         print(f"[TestingEngine] Warning saving app_archive_file: {e}")
 
     print(f"[TestingEngine] Successfully generated 8-Sheet Daily Testing Ledger: {daily_file_name}")
-    print(f" -> Active:  {out_file}")
     print(f" -> Archive: {archive_file}")
     print(f" -> AppData: {app_archive_file}")
     return saved_path
@@ -2746,8 +2739,7 @@ def get_available_daily_ledgers() -> List[Dict[str, Any]]:
     search_dirs = [
         ARCHIVE_DIR,
         os.path.join(DATA_DIR, "Daily Testing Ledgers"),
-        os.path.join(ENGINE_DIR, "data", "Daily Testing Ledgers"),
-        OUTPUT_DIR
+        os.path.join(ENGINE_DIR, "data", "Daily Testing Ledgers")
     ]
     seen = {}
     for d in search_dirs:
