@@ -1038,6 +1038,18 @@ def trigger_monday_scanner(force: bool = False):
     result = testing_engine.scan_and_deploy_weekly_swings(force=force)
     return result
 
+@app.get("/api/testing-lab/institutional-suite")
+def get_institutional_suite():
+    """
+    Returns the 5-Pillar Scientific Validation Suite:
+    1. Real-World Friction Audit (STT, Brokerage, GST, Slippage)
+    2. A/B Control Group Benchmark (Alpha vs Nifty 50 over identical windows)
+    3. Statistical Sample Size Milestones & Expectancy Engine (Expectancy per ₹1, Wilson 95% CI)
+    4. MFE / MAE Execution Diagnostics (Stop-hunt and greedy target audits)
+    5. Macro Crisis Regime Stress-Testing (2020 Crash, 2021 Expansion, 2022 Chop)
+    """
+    return testing_engine.get_institutional_testing_suite()
+
 @app.get("/api/testing-lab/sync-cloud-ledgers")
 async def sync_cloud_ledgers_endpoint():
     """
