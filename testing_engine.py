@@ -1771,8 +1771,10 @@ def enforce_timeframe_rules(state: Dict[str, Any], live_prices: Dict[str, float]
     """
     ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
     today_str = ist_now.strftime("%Y-%m-%d")
+    today_date = ist_now.date()
     is_eod_squareoff_time = (ist_now.time() >= datetime.time(15, 15))
     is_friday = (ist_now.weekday() == 4)
+    is_weekend = (ist_now.weekday() in (5, 6))
 
     closed_any = False
     surviving_trades = []
@@ -1798,9 +1800,23 @@ def enforce_timeframe_rules(state: Dict[str, Any], live_prices: Dict[str, float]
         elif seg == "INTRADAY" and (entry_dt != today_str or is_eod_squareoff_time):
             should_close = True
             exit_reason = "15:15 IST Hard Intraday Square-Off (Zero Overnight Carry)"
-        elif seg == "WEEKLY" and is_friday and is_eod_squareoff_time:
-            should_close = True
-            exit_reason = "Friday 15:15 IST Weekly Swing Expiry Liquidation"
+        elif seg == "WEEKLY":
+            try:
+                entry_date_obj = datetime.date.fromisoformat(entry_dt[:10])
+            except Exception:
+                entry_date_obj = today_date
+
+            days_held = (today_date - entry_date_obj).days
+            calendar_week_passed = (today_date.isocalendar()[:2] > entry_date_obj.isocalendar()[:2])
+
+            # Mandatory Weekly Swing Liquidation Mandates:
+            # 1. Friday at or after 15:15 IST (Market Close)
+            # 2. Weekend hold violation: Any Saturday or Sunday (Mon-Thu carry only, zero weekend carry!)
+            # 3. Rollover into a subsequent calendar week (calendar_week_passed)
+            # 4. Holding duration threshold: days_held >= 5
+            if (is_friday and is_eod_squareoff_time) or is_weekend or calendar_week_passed or days_held >= 5:
+                should_close = True
+                exit_reason = "Friday 15:15 IST Weekly Swing Expiry Liquidation (Pillar 1: Zero Weekend Carry)"
 
         if should_close:
             closed_any = True
