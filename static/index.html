@@ -213,6 +213,7 @@
                     <option value="allocator">🎯 Best Monthly Buy &amp; Thesis</option>
                     <option value="goal">🏆 ₹10–15 Cr Goal Engine</option>
                     <option value="testing">🔬 Testing Lab (₹10L Portfolio)</option>
+                    <option value="research">📚 Research Centre</option>
                 </select>
             </div>
         </div>
@@ -2312,6 +2313,391 @@
             </div>
         </section>
 
+        <!-- ==================== VIEW 9: RESEARCH CENTRE ==================== -->
+        <section id="view-research" class="hidden space-y-6">
+            <!-- Header Hero Banner -->
+            <div class="glass-panel p-6 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-dark-900/90 via-dark-900/70 to-emerald-950/20 shadow-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 tracking-wide uppercase">
+                            100% Vouchable Ground Truth
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 tracking-wide uppercase">
+                            Category Dominance Peer Benchmark
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 tracking-wide font-mono">
+                            ReportLab PDF Engine Active
+                        </span>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                        📚 Research Centre &amp; Institutional Due Diligence Engine
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-1 max-w-3xl leading-relaxed">
+                        Zero unbacked promotional prose. Synthesizes 18-Point Sovereign Thesis dossiers, Category Dominance peer benchmarking, forensic checks, and hard falsification kill-switches. Generated PDFs are saved to <code>2. Output Generated/Research Reports/Research on [Name of Stock].pdf</code>.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2.5 self-stretch md:self-auto justify-end flex-wrap">
+                    <button onclick="generateOfficialResearchPdf()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-dark-950 shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>Generate &amp; Save Official PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-Navigation Switcher Tabs -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-2">
+                <div class="flex items-center gap-2">
+                    <button onclick="switchResearchSubView('report')" id="btnResSubReport" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-dark-950 shadow-md transition flex items-center gap-2">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                        📑 Stock Research Dossier
+                    </button>
+                    <button onclick="switchResearchSubView('audit')" id="btnResSubAudit" class="px-4 py-2 rounded-xl text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition flex items-center gap-2">
+                        <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                        📊 100-Report Walk-Forward Broker Audit (Cohort A &amp; B)
+                    </button>
+                </div>
+                <div id="pdfDownloadToast" class="hidden text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono">
+                    ✅ Saved to: 2. Output Generated/Research Reports/
+                </div>
+            </div>
+
+            <!-- ==================== SUB-VIEW 1: STOCK RESEARCH DOSSIER ==================== -->
+            <div id="subviewResReport" class="space-y-6">
+                <!-- Stock Selector Ribbon -->
+                <div class="glass-panel p-4 rounded-xl border border-slate-800 bg-dark-900/70 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Select Stock Dossier:</span>
+                        <div id="resStockPillContainer" class="flex items-center gap-1.5 flex-wrap">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <div class="text-[11px] text-slate-400 font-mono">
+                        Target PDF: <span id="resTargetPdfName" class="text-emerald-400 font-bold">Research on Titan Company.pdf</span>
+                    </div>
+                </div>
+
+                <!-- Stock Header Card -->
+                <div class="glass-panel p-5 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h2 class="text-2xl font-black text-white tracking-tight" id="resStockName">Titan Company</h2>
+                            <span class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700" id="resStockSymbol">TITAN.NS</span>
+                            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30" id="resStockSegment">Segment D: Bedrock</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1" id="resStockSector">Consumer Retail &amp; Lifestyle • Jewellery &amp; Watches</p>
+                    </div>
+                    <div class="flex items-center gap-4 font-mono">
+                        <div class="text-right">
+                            <div class="text-[10px] text-slate-500 uppercase font-semibold">Live Price (CMP)</div>
+                            <div class="text-xl font-black text-white" id="resStockCmp">₹4,850.00</div>
+                        </div>
+                        <div class="text-right border-l border-slate-800 pl-4">
+                            <div class="text-[10px] text-slate-500 uppercase font-semibold">18-Pt Moat Score</div>
+                            <div class="text-xl font-black text-emerald-400" id="resStockMoatScore">93 / 100</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: Quantitative Execution Profile -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                <i data-lucide="target" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">
+                                Section 1: Quantitative Execution Profile (AntiGravity 10-Pillar Engine)
+                            </h4>
+                        </div>
+                        <span class="text-[10px] font-bold text-emerald-400 font-mono" id="resOverallVerdict">STRONG INSTITUTIONAL ACCUMULATION @ S1</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 font-mono">
+                        <div class="p-3.5 rounded-xl bg-dark-950/60 border border-slate-800">
+                            <div class="text-[10px] text-slate-400 uppercase font-sans font-semibold">S1 Demand Floor</div>
+                            <div class="text-base font-bold text-emerald-400 mt-0.5" id="resS1Floor">₹4,750.00</div>
+                            <div class="text-[9px] text-slate-500 font-sans">Optimal accumulation zone</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-dark-950/60 border border-rose-500/20">
+                            <div class="text-[10px] text-rose-300 uppercase font-sans font-semibold">S2 Hard Stop Loss</div>
+                            <div class="text-base font-bold text-rose-400 mt-0.5" id="resS2Stop">₹4,400.00</div>
+                            <div class="text-[9px] text-slate-500 font-sans">Non-negotiable stop loss</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-dark-950/60 border border-slate-800">
+                            <div class="text-[10px] text-slate-400 uppercase font-sans font-semibold">R1 Primary Target</div>
+                            <div class="text-base font-bold text-cyan-400 mt-0.5" id="resR1Target">₹5,600.00</div>
+                            <div class="text-[9px] text-cyan-400 font-sans" id="resAirwayPct">+15.46% Clear Airway</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-dark-950/60 border border-slate-800">
+                            <div class="text-[10px] text-slate-400 uppercase font-sans font-semibold">Risk : Reward Ratio</div>
+                            <div class="text-base font-bold text-emerald-400 mt-0.5" id="resRrRatio">2.43 : 1.0</div>
+                            <div class="text-[9px] text-emerald-400 font-sans">Gate >= 1.50 Passed ✅</div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-300 flex items-center justify-between">
+                        <div><b>Volume Footprint:</b> <span id="resVolFootprint" class="text-slate-200">Institutional Absorption at 50-DMA Floor</span></div>
+                        <div><b>Entry Zone:</b> <span id="resEntryZone" class="text-amber-400 font-mono font-bold">₹4,750 – ₹4,820</span></div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Category Dominance & Peer Benchmarking -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                <i data-lucide="trophy" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">
+                                Section 2: Category Dominance &amp; Peer Decile Benchmarking ("Why This Stock?")
+                            </h4>
+                        </div>
+                        <span class="text-[10px] text-cyan-300 font-mono" id="resCategoryName">Category: Organized Retail</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-dark-950 text-slate-400 uppercase text-[9px] font-bold tracking-wider">
+                                <tr>
+                                    <th class="p-3">Company Name</th>
+                                    <th class="p-3 text-right">RoCE %</th>
+                                    <th class="p-3 text-right">Gross Margin %</th>
+                                    <th class="p-3 text-right">Market Share</th>
+                                    <th class="p-3 text-right">Cash Cycle</th>
+                                    <th class="p-3 text-right">Distance to S1</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resPeerTbody" class="divide-y divide-slate-800/60 font-mono text-[11px]">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Category Killer Box -->
+                    <div class="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/30 text-xs text-slate-200 leading-relaxed">
+                        <span class="text-cyan-400 font-bold block mb-1 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            The Category Killer Structural Verdict:
+                        </span>
+                        <p id="resKillerVerdict" class="text-slate-300">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 3 & 4: 18-Point Thesis & Forensic Integrity Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- SECTION 3: The 18-Point Sovereign Thesis Framework -->
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                            <span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                            </span>
+                            <h4 class="text-sm font-bold text-white uppercase tracking-wider">
+                                Section 3: 18-Point Sovereign Thesis
+                            </h4>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">Moat Classification</div>
+                                <div class="font-bold text-white text-xs mt-1 font-sans" id="resMoatType">Brand Monopoly</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">5-Year Median RoCE</div>
+                                <div class="font-bold text-emerald-400 text-sm mt-1" id="resRoce5y">27.8%</div>
+                                <div class="text-[9px] text-slate-500 font-sans">> 20% Gate Passed ✅</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">FCF / EBITDA Conversion</div>
+                                <div class="font-bold text-cyan-400 text-sm mt-1" id="resFcfConversion">74.2%</div>
+                                <div class="text-[9px] text-slate-500 font-sans">Hard Gate >= 70% ✅</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">Net Debt / Equity</div>
+                                <div class="font-bold text-slate-200 text-sm mt-1" id="resNetDebtEquity">0.08x</div>
+                                <div class="text-[9px] text-slate-500 font-sans">Fortress Balance Sheet</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-300 flex items-center justify-between font-mono">
+                            <span>Incremental RoIC: <b class="text-emerald-400" id="resIncrementalRoic">32.5%</b></span>
+                            <span>Interest Coverage: <b class="text-cyan-400" id="resInterestCoverage">12.8x</b></span>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: Forensic Integrity & Ground-Truth Citations -->
+                    <div class="glass-panel p-6 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                    <i data-lucide="check-check" class="w-4 h-4"></i>
+                                </span>
+                                <h4 class="text-sm font-bold text-white uppercase tracking-wider">
+                                    Section 4: Forensic Ground Truth (100% Vouchable)
+                                </h4>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                                Audited Citations
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">Beneish M-Score</div>
+                                <div class="font-bold text-emerald-400 text-sm mt-1" id="resBeneishScore">-2.85</div>
+                                <div class="text-[9px] text-slate-500 font-sans" id="resBeneishStatus">SAFE (Non-Manipulator)</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800">
+                                <div class="text-[10px] text-slate-400 font-sans uppercase">Altman Z-Score</div>
+                                <div class="font-bold text-cyan-400 text-sm mt-1" id="resAltmanScore">5.42</div>
+                                <div class="text-[9px] text-slate-500 font-sans" id="resAltmanStatus">FORTRESS (Zero Insolvency)</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-dark-950/60 border border-slate-800 text-[11px] space-y-1">
+                            <div class="flex items-center justify-between text-slate-300">
+                                <span class="font-bold text-[10px] uppercase text-slate-400">Management "Say-Do" Credibility:</span>
+                                <span class="font-mono text-emerald-400 font-bold" id="resSayDoScore">92.5%</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 leading-relaxed pt-1" id="resStatutoryCitations">
+                                FY26 Annual Report, Note 18 (Inventories on Lease): Working capital funded through low-cost gold metal loans.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 5 & 6: Catalysts, Headwinds & Hard Falsification Kill-Switch -->
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <span class="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                            <i data-lucide="skull" class="w-4 h-4"></i>
+                        </span>
+                        <h4 class="text-sm font-bold text-white uppercase tracking-wider">
+                            Section 5 &amp; 6: Catalysts, Downside Risks &amp; The Hard Falsification Kill-Switch
+                        </h4>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <!-- Catalysts -->
+                        <div class="p-4 rounded-xl bg-emerald-950/20 border border-emerald-500/30 space-y-2">
+                            <span class="font-bold text-emerald-400 uppercase tracking-wider text-[11px] block flex items-center gap-1.5">
+                                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                                Growth Catalysts (Ground Truth):
+                            </span>
+                            <div id="resCatalystsContainer" class="space-y-1.5 text-slate-300">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Risks -->
+                        <div class="p-4 rounded-xl bg-rose-950/20 border border-rose-500/30 space-y-2">
+                            <span class="font-bold text-rose-400 uppercase tracking-wider text-[11px] block flex items-center gap-1.5">
+                                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                                Downside Risks (Audited Anti-Thesis):
+                            </span>
+                            <div id="resRisksContainer" class="space-y-1.5 text-slate-300">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hard Kill-Switch Box -->
+                    <div class="p-4 rounded-xl bg-rose-950/30 border border-rose-500/40 text-xs text-slate-200 leading-relaxed">
+                        <div class="flex items-center gap-2 mb-1.5">
+                            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40 uppercase">
+                                Non-Negotiable Capital Shield
+                            </span>
+                            <span class="font-bold text-rose-300 text-xs uppercase tracking-wide">
+                                The Hard Falsification Kill-Switch Condition:
+                            </span>
+                        </div>
+                        <p id="resKillCondition" class="text-rose-200 font-mono text-[11px] leading-relaxed">
+                            If jewellery EBIT margin compresses below 9.5% for two consecutive quarters, or if inventory turnover drops below 2.0x, this thesis is declared mathematically FALSIFIED and capital is liquidated into cash.
+                        </p>
+                    </div>
+
+                    <!-- Action Trigger -->
+                    <div class="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase font-semibold block">Execution Allocation Trigger:</span>
+                            <span id="resActionTrigger" class="text-slate-200 font-bold">Accumulate inside ₹4,750 – ₹4,820 zone. Target R1 ₹5,600 (+15.5%) with hard stop S2 at ₹4,400.</span>
+                        </div>
+                        <button onclick="generateOfficialResearchPdf()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-dark-950 shadow-md transition flex items-center gap-2 flex-shrink-0">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Export PDF to Output Generated</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SUB-VIEW 2: 100-REPORT WALK-FORWARD AUDIT ==================== -->
+            <div id="subviewResAudit" class="space-y-6 hidden">
+                <!-- 4 Master Empirical KPI Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+                    <div class="glass-panel p-4 rounded-xl border border-slate-800 bg-dark-900/70">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                            <span>Corpus Audited</span>
+                            <i data-lucide="library" class="w-3.5 h-3.5 text-blue-400"></i>
+                        </div>
+                        <div class="text-xl font-black text-white font-mono" id="auditTotalReports">100 Reports</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">50 Current + 50 Historical 6M</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border border-rose-500/30 bg-dark-900/70">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                            <span>Broker Hit Rate (6M)</span>
+                            <i data-lucide="percent" class="w-3.5 h-3.5 text-rose-400"></i>
+                        </div>
+                        <div class="text-xl font-black text-rose-400 font-mono" id="auditHitRate">40.0%</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">60% Failed or Stagnant</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border border-emerald-500/30 bg-dark-900/70">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                            <span>AntiGravity Protection</span>
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        </div>
+                        <div class="text-xl font-black text-emerald-400 font-mono" id="auditProtectionEff">100.0%</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">Filtered 30 of 30 Failed Calls</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl border border-cyan-500/30 bg-dark-900/70">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 flex items-center justify-between">
+                            <span>Current High Conviction</span>
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        </div>
+                        <div class="text-xl font-black text-cyan-400 font-mono" id="auditCongruentCount">18 / 50</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">32 Flagged for Momentum Chasing</div>
+                    </div>
+                </div>
+
+                <!-- Cohort Filter Switcher -->
+                <div class="glass-panel p-4 rounded-xl border border-slate-800 bg-dark-900/80 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button onclick="setResearchCohort('COHORT_A')" id="btnCohortA" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-dark-950 transition">
+                            Cohort A: 50 Latest Reports (Nov 2026 - Forward Alignment)
+                        </button>
+                        <button onclick="setResearchCohort('COHORT_B')" id="btnCohortB" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition">
+                            Cohort B: 50 Historical Reports (May 2026 - Empirical 6M Test)
+                        </button>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono" id="auditCohortSummaryText">Showing Cohort A</span>
+                </div>
+
+                <!-- Empirical Reports Table -->
+                <div class="glass-panel rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl overflow-hidden">
+                    <div class="overflow-x-auto max-h-[500px] overflow-y-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-dark-950 text-slate-400 uppercase text-[9px] font-bold tracking-wider sticky top-0 z-10 border-b border-slate-800">
+                                <tr id="auditTableTheadRow">
+                                    <!-- Populated dynamically based on Cohort A vs B -->
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableTbody" class="divide-y divide-slate-800/60 font-mono text-[11px]">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ==================== FOOTER ==================== -->
@@ -2344,7 +2730,7 @@
             { id: 'testing', title: 'Testing Lab', icon: 'flask-conical', accent: 'amber', status: 'Live Lab', description: 'Autonomous ₹10 Lakhs Shadow Portfolio testing S&R across 4 Timeframes (1D, Weekly, Multi-Month, Multi-Year).' },
             { id: 'planned-breakout', title: 'Breakout Scanner', icon: 'radar', accent: 'slate', status: 'Planned', target_tab: 'roadmap', subtab: 'pipeline', description: 'Multi-Year Stage-1 to R1 breakout finder (Sterlite Blueprint) for 14%–16% alpha.' },
             { id: 'planned-mf', title: 'MF Macro Flows', icon: 'pie-chart', accent: 'slate', status: 'Pending User', target_tab: 'roadmap', subtab: 'pipeline', description: 'Equity, Debt, Passive ETF & SIF AUM analytics from Mutual Fund Data folder.' },
-            { id: 'planned-research', title: 'Research Reports', icon: 'file-text', accent: 'slate', status: 'Pending User', target_tab: 'roadmap', subtab: 'pipeline', description: 'Institutional research PDF ingestion & Moat consensus cross-verification.' },
+            { id: 'research', title: 'Research Centre', icon: 'file-text', accent: 'emerald', status: 'Live Lab', description: 'Institutional Research Dossiers, Category Dominance Peer Benchmarking & 100-Report Walk-Forward Broker Audit.' },
             { id: 'planned-allocator', title: 'Monthly Tranche Rule', icon: 'calendar-check', accent: 'slate', status: 'Planned', target_tab: 'roadmap', subtab: 'journey', description: 'December fresh capital allocation signals gated strictly by S1/S2 & MOS triggers.' }
         ];
 
@@ -2757,6 +3143,9 @@
 
             if (tabId === 'dashboard' || tabId === 'goal') {
                 setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 60);
+            }
+            if (tabId === 'research') {
+                loadResearchCentreData();
             }
             if (tabId === 'indices') {
                 loadIndicesData();
@@ -5908,6 +6297,352 @@
             } finally {
                 if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 450);
             }
+        }
+
+
+        // ==========================================
+        // RESEARCH CENTRE & INSTITUTIONAL DOSSIER JS
+        // ==========================================
+        let researchStocksList = [];
+        let currentResearchSymbol = 'TITAN.NS';
+        let currentResearchDossier = null;
+        let researchAuditCorpus = null;
+        let currentResCohort = 'COHORT_A';
+        let currentResSubView = 'report';
+
+        function switchResearchSubView(subViewId) {
+            currentResSubView = subViewId;
+            const btnReport = document.getElementById('btnResSubReport');
+            const btnAudit = document.getElementById('btnResSubAudit');
+            const subReport = document.getElementById('subviewResReport');
+            const subAudit = document.getElementById('subviewResAudit');
+
+            if (subViewId === 'report') {
+                if (btnReport) btnReport.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-dark-950 shadow-md transition flex items-center gap-2';
+                if (btnAudit) btnAudit.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition flex items-center gap-2';
+                if (subReport) subReport.classList.remove('hidden');
+                if (subAudit) subAudit.classList.add('hidden');
+            } else {
+                if (btnReport) btnReport.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition flex items-center gap-2';
+                if (btnAudit) btnAudit.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-dark-950 shadow-md transition flex items-center gap-2';
+                if (subReport) subReport.classList.add('hidden');
+                if (subAudit) subAudit.classList.remove('hidden');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function loadResearchCentreData() {
+            try {
+                const [stocksRes, auditRes] = await Promise.all([
+                    fetch('/api/research/stocks', { cache: 'no-store' }),
+                    fetch('/api/research/audit-corpus', { cache: 'no-store' })
+                ]);
+
+                if (stocksRes.ok) {
+                    researchStocksList = await stocksRes.json();
+                    renderResearchStockPills();
+                }
+                if (auditRes.ok) {
+                    researchAuditCorpus = await auditRes.json();
+                    renderResearchAuditUI();
+                }
+
+                await selectResearchStock(currentResearchSymbol);
+            } catch (err) {
+                console.error('Error in loadResearchCentreData:', err);
+            }
+        }
+
+        function renderResearchStockPills() {
+            const container = document.getElementById('resStockPillContainer');
+            if (!container) return;
+            container.innerHTML = researchStocksList.map(s => {
+                const isSelected = s.symbol === currentResearchSymbol;
+                const btnClass = isSelected
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-dark-950 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-950 text-slate-300 border border-slate-800 hover:text-white hover:border-slate-700 transition';
+                return `<button onclick="selectResearchStock('${s.symbol}')" class="${btnClass}">${s.name.split(' ')[0]} (${s.symbol.replace('.NS', '')})</button>`;
+            }).join('');
+        }
+
+        async function selectResearchStock(symbol) {
+            currentResearchSymbol = symbol;
+            renderResearchStockPills();
+            try {
+                const res = await fetch(`/api/research/report/${symbol}`, { cache: 'no-store' });
+                if (res.ok) {
+                    currentResearchDossier = await res.json();
+                    renderResearchDossierUI();
+                }
+            } catch (err) {
+                console.error('Error in selectResearchStock:', err);
+            }
+        }
+
+        function renderResearchDossierUI() {
+            if (!currentResearchDossier) return;
+            const d = currentResearchDossier;
+            const qp = d.quant_profile;
+            const cd = d.category_dominance;
+            const th = d.sovereign_thesis;
+            const fo = d.forensic_integrity;
+            const cr = d.catalysts_and_risks;
+            const ks = d.falsification_kill_switch;
+
+            const nameEl = document.getElementById('resStockName');
+            if (nameEl) nameEl.innerText = d.name;
+            const symEl = document.getElementById('resStockSymbol');
+            if (symEl) symEl.innerText = d.symbol;
+            const segEl = document.getElementById('resStockSegment');
+            if (segEl) segEl.innerText = d.horizon_label;
+            const secEl = document.getElementById('resStockSector');
+            if (secEl) secEl.innerText = `${d.sector} • ${d.industry}`;
+            const cmpEl = document.getElementById('resStockCmp');
+            if (cmpEl) cmpEl.innerText = formatINR(d.cmp);
+            const moatEl = document.getElementById('resStockMoatScore');
+            if (moatEl) moatEl.innerText = `${th.moat_score} / 100`;
+            const verdEl = document.getElementById('resOverallVerdict');
+            if (verdEl) verdEl.innerText = d.overall_verdict;
+            const targetPdfName = document.getElementById('resTargetPdfName');
+            if (targetPdfName) targetPdfName.innerText = `Research on ${d.clean_name}.pdf`;
+
+            // Section 1: Quantitative
+            const s1El = document.getElementById('resS1Floor');
+            if (s1El) s1El.innerText = formatINR(qp.s1_demand_floor);
+            const s2El = document.getElementById('resS2Stop');
+            if (s2El) s2El.innerText = formatINR(qp.s2_hard_stop);
+            const r1El = document.getElementById('resR1Target');
+            if (r1El) r1El.innerText = formatINR(qp.r1_primary_target);
+            const airwayEl = document.getElementById('resAirwayPct');
+            if (airwayEl) airwayEl.innerText = `+${qp.clear_airway_pct.toFixed(2)}% Clear Airway`;
+            const rrEl = document.getElementById('resRrRatio');
+            if (rrEl) rrEl.innerText = `${qp.risk_reward_ratio.toFixed(2)} : 1.0`;
+            const volEl = document.getElementById('resVolFootprint');
+            if (volEl) volEl.innerText = qp.vol_footprint;
+            const entryEl = document.getElementById('resEntryZone');
+            if (entryEl) entryEl.innerText = qp.entry_zone;
+
+            // Section 2: Category Dominance
+            const catName = document.getElementById('resCategoryName');
+            if (catName) catName.innerText = `Category: ${cd.category_name}`;
+            const peerTbody = document.getElementById('resPeerTbody');
+            if (peerTbody && cd.peers) {
+                peerTbody.innerHTML = cd.peers.map(p => {
+                    const isTarget = d.name.split(' ')[0] === p.name.split(' ')[0];
+                    const rowClass = isTarget ? 'bg-cyan-950/30 text-cyan-300 font-bold' : 'hover:bg-slate-800/30';
+                    return `
+                        <tr class="${rowClass} transition">
+                            <td class="p-3 font-sans">${isTarget ? '★ ' : ''}${p.name}</td>
+                            <td class="p-3 text-right ${p.roce_pct >= 20 ? 'text-emerald-400 font-bold' : 'text-slate-300'}">${p.roce_pct.toFixed(1)}%</td>
+                            <td class="p-3 text-right text-slate-300">${p.gross_margin_pct.toFixed(1)}%</td>
+                            <td class="p-3 text-right text-slate-300">${p.market_share_pct.toFixed(1)}%</td>
+                            <td class="p-3 text-right text-slate-300">${p.cash_cycle_days} Days</td>
+                            <td class="p-3 text-right text-emerald-400 font-bold">+${p.dist_to_s1_pct.toFixed(1)}%</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            const killerEl = document.getElementById('resKillerVerdict');
+            if (killerEl) killerEl.innerText = cd.killer_verdict;
+
+            // Section 3: Sovereign Thesis
+            const moatTypeEl = document.getElementById('resMoatType');
+            if (moatTypeEl) moatTypeEl.innerText = th.moat_type;
+            const roce5yEl = document.getElementById('resRoce5y');
+            if (roce5yEl) roce5yEl.innerText = `${th.roce_5y_median_pct.toFixed(1)}%`;
+            const fcfEl = document.getElementById('resFcfConversion');
+            if (fcfEl) fcfEl.innerText = `${th.fcf_to_ebitda_conversion_pct.toFixed(1)}%`;
+            const debtEl = document.getElementById('resNetDebtEquity');
+            if (debtEl) debtEl.innerText = `${th.net_debt_to_equity.toFixed(2)}x`;
+            const incRoicEl = document.getElementById('resIncrementalRoic');
+            if (incRoicEl) incRoicEl.innerText = `${th.incremental_roic_pct.toFixed(1)}%`;
+            const intCovEl = document.getElementById('resInterestCoverage');
+            if (intCovEl) intCovEl.innerText = `${th.interest_coverage_ratio.toFixed(1)}x`;
+
+            // Section 4: Forensic
+            const benEl = document.getElementById('resBeneishScore');
+            if (benEl) benEl.innerText = th.beneish_m_score || fo.beneish_m_score;
+            const benStatEl = document.getElementById('resBeneishStatus');
+            if (benStatEl) benStatEl.innerText = fo.beneish_status;
+            const altEl = document.getElementById('resAltmanScore');
+            if (altEl) altEl.innerText = fo.altman_z_score;
+            const altStatEl = document.getElementById('resAltmanStatus');
+            if (altStatEl) altStatEl.innerText = fo.altman_status;
+            const sayDoEl = document.getElementById('resSayDoScore');
+            if (sayDoEl) sayDoEl.innerText = `${fo.say_do_credibility_pct.toFixed(1)}%`;
+            const statCitEl = document.getElementById('resStatutoryCitations');
+            if (statCitEl) statCitEl.innerText = fo.audited_statutory_citations;
+
+            // Section 5: Catalysts & Risks
+            const catContainer = document.getElementById('resCatalystsContainer');
+            if (catContainer && cr.catalysts) {
+                catContainer.innerHTML = cr.catalysts.map((c, i) => `<p>• <b>Catalyst ${i+1}:</b> ${c}</p>`).join('');
+            }
+            const riskContainer = document.getElementById('resRisksContainer');
+            if (riskContainer && cr.risks) {
+                riskContainer.innerHTML = cr.risks.map((r, i) => `<p>• <b>Risk ${i+1}:</b> ${r}</p>`).join('');
+            }
+
+            // Section 6: Kill Switch & Action Trigger
+            const killEl = document.getElementById('resKillCondition');
+            if (killEl) killEl.innerText = ks.kill_condition;
+            const actionEl = document.getElementById('resActionTrigger');
+            if (actionEl) actionEl.innerText = `${ks.action_trigger} (${ks.sizing_mandate})`;
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function generateOfficialResearchPdf() {
+            if (!currentResearchSymbol) return;
+            const toast = document.getElementById('pdfDownloadToast');
+            if (toast) {
+                toast.classList.remove('hidden');
+                toast.innerText = `⏳ Generating publication PDF: Research on ${currentResearchDossier ? currentResearchDossier.clean_name : currentResearchSymbol}...`;
+            }
+            try {
+                const res = await fetch(`/api/research/generate-pdf/${currentResearchSymbol}`, { method: 'POST' });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (toast) {
+                        toast.innerHTML = `✅ <b>Saved to:</b> 2. Output Generated/Research Reports/${data.filename} &nbsp; <a href="${data.download_url}" target="_blank" class="underline font-bold text-white">Download PDF ↗</a>`;
+                    }
+                    // Trigger download
+                    window.open(data.download_url, '_blank');
+                } else {
+                    if (toast) toast.innerText = '❌ Failed generating PDF. Check server logs.';
+                }
+            } catch (err) {
+                console.error('Error generating PDF:', err);
+                if (toast) toast.innerText = `❌ Error: ${err.message}`;
+            }
+        }
+
+        function renderResearchAuditUI() {
+            if (!researchAuditCorpus) return;
+            const a = researchAuditCorpus;
+            const csA = a.cohort_a_summary;
+            const csB = a.cohort_b_summary;
+
+            const totEl = document.getElementById('auditTotalReports');
+            if (totEl) totEl.innerText = `${csA.total_reports + csB.total_historical_reports} Reports`;
+            const hitEl = document.getElementById('auditHitRate');
+            if (hitEl) hitEl.innerText = `${csB.target_hit_rate_pct.toFixed(1)}%`;
+            const effEl = document.getElementById('auditProtectionEff');
+            if (effEl) effEl.innerText = `${csB.antigravity_protection_efficiency_pct.toFixed(1)}%`;
+            const congEl = document.getElementById('auditCongruentCount');
+            if (congEl) congEl.innerText = `${csA.congruent_high_conviction} / ${csA.total_reports}`;
+
+            renderResearchAuditTable();
+        }
+
+        function setResearchCohort(cohort) {
+            currentResCohort = cohort;
+            const btnA = document.getElementById('btnCohortA');
+            const btnB = document.getElementById('btnCohortB');
+            const summaryText = document.getElementById('auditCohortSummaryText');
+
+            if (cohort === 'COHORT_A') {
+                if (btnA) btnA.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-dark-950 transition';
+                if (btnB) btnB.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition';
+                if (summaryText) summaryText.innerText = 'Showing Cohort A: 50 Latest Reports (Nov 2026 - Forward Alignment)';
+            } else {
+                if (btnA) btnA.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-dark-900 text-slate-300 border border-slate-700 hover:text-white transition';
+                if (btnB) btnB.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-dark-950 transition';
+                if (summaryText) summaryText.innerText = 'Showing Cohort B: 50 Historical Reports (May 2026 - 6M Empirical Result)';
+            }
+            renderResearchAuditTable();
+        }
+
+        function renderResearchAuditTable() {
+            if (!researchAuditCorpus) return;
+            const theadRow = document.getElementById('auditTableTheadRow');
+            const tbody = document.getElementById('auditTableTbody');
+            if (!theadRow || !tbody) return;
+
+            if (currentResCohort === 'COHORT_A') {
+                theadRow.innerHTML = `
+                    <th class="p-3">ID / Broker</th>
+                    <th class="p-3">Stock & Sector</th>
+                    <th class="p-3 text-right">CMP at Note</th>
+                    <th class="p-3 text-right">Broker Target</th>
+                    <th class="p-3 text-right">Airway to R1</th>
+                    <th class="p-3 text-center">AntiGravity Alignment</th>
+                `;
+                const reports = researchAuditCorpus.cohort_a_reports || [];
+                tbody.innerHTML = reports.map(r => {
+                    const isCongruent = r.alignment_status === 'CONGRUENT_HIGH_CONVICTION';
+                    const badgeClass = isCongruent
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                        : (r.alignment_status === 'MOMENTUM_CHASING_WARNING' ? 'bg-amber-500/20 text-amber-300 border-amber-500/30' : 'bg-rose-500/20 text-rose-300 border-rose-500/30');
+                    return `
+                        <tr class="hover:bg-slate-800/30 transition">
+                            <td class="p-3">
+                                <div class="font-bold text-slate-200">${r.broker.split(' ')[0]}</div>
+                                <div class="text-[9px] text-slate-500">${r.report_id}</div>
+                            </td>
+                            <td class="p-3 font-sans">
+                                <div class="font-bold text-slate-200">${r.name}</div>
+                                <div class="text-[9px] text-slate-400">${r.symbol} • ${r.sector}</div>
+                            </td>
+                            <td class="p-3 text-right text-slate-200">₹${r.cmp_at_release.toFixed(1)}</td>
+                            <td class="p-3 text-right text-cyan-400 font-bold">
+                                ₹${r.broker_target.toFixed(1)}
+                                <span class="text-[9px] text-slate-400 block">+${r.broker_implied_upside_pct}%</span>
+                            </td>
+                            <td class="p-3 text-right ${r.antigravity_airway_pct >= 5 ? 'text-emerald-400' : 'text-rose-400'} font-bold">
+                                +${r.antigravity_airway_pct.toFixed(1)}%
+                            </td>
+                            <td class="p-3 text-center">
+                                <span class="px-2 py-0.5 rounded text-[8px] font-sans font-bold border ${badgeClass}">
+                                    ${r.alignment_status.replace(/_/g, ' ')}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                theadRow.innerHTML = `
+                    <th class="p-3">ID / Broker</th>
+                    <th class="p-3">Stock & Sector</th>
+                    <th class="p-3 text-right">Entry (May 26)</th>
+                    <th class="p-3 text-right">Broker Target</th>
+                    <th class="p-3 text-right">6M Return</th>
+                    <th class="p-3 text-center">Empirical Result</th>
+                    <th class="p-3 text-center">AntiGravity Protection</th>
+                `;
+                const reports = researchAuditCorpus.cohort_b_reports || [];
+                tbody.innerHTML = reports.map(r => {
+                    const isHit = r.target_hit_status === 'TARGET_HIT_SUCCESS';
+                    const hitBadgeClass = isHit ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+                    const retColor = r.actual_6m_realized_return_pct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                    return `
+                        <tr class="hover:bg-slate-800/30 transition">
+                            <td class="p-3">
+                                <div class="font-bold text-slate-200">${r.broker.split(' ')[0]}</div>
+                                <div class="text-[9px] text-slate-500">${r.report_id}</div>
+                            </td>
+                            <td class="p-3 font-sans">
+                                <div class="font-bold text-slate-200">${r.name}</div>
+                                <div class="text-[9px] text-slate-400">${r.symbol} • ${r.sector}</div>
+                            </td>
+                            <td class="p-3 text-right text-slate-200">₹${r.entry_price.toFixed(1)}</td>
+                            <td class="p-3 text-right text-cyan-400 font-bold">₹${r.broker_target.toFixed(1)}</td>
+                            <td class="p-3 text-right font-bold ${retColor}">${r.actual_6m_realized_return_pct >= 0 ? '+' : ''}${r.actual_6m_realized_return_pct.toFixed(1)}%</td>
+                            <td class="p-3 text-center">
+                                <span class="px-2 py-0.5 rounded text-[8px] font-sans font-bold border ${hitBadgeClass}">
+                                    ${r.target_hit_status.replace(/_/g, ' ')}
+                                </span>
+                            </td>
+                            <td class="p-3 text-center">
+                                <span class="px-2 py-0.5 rounded text-[8px] font-sans font-bold ${r.antigravity_retrospective_decision === 'APPROVED_BY_ANTIGRAVITY' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'}">
+                                    ${r.capital_protection_verdict}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
     </script>

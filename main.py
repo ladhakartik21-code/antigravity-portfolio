@@ -22,6 +22,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import yfinance as yf
 import screener_engine
 import thesis_engine
+import research_engine
 
 # Set stdout encoding
 try:
@@ -1093,6 +1094,53 @@ def get_universe_bench():
 @app.get("/api/testing-lab/executive-summary")
 def get_exec_summary():
     return testing_engine.get_executive_eod_summary()
+
+# ==========================================
+# INSTITUTIONAL RESEARCH CENTRE ENDPOINTS
+# ==========================================
+
+@app.get("/api/research/stocks")
+def get_research_stocks():
+    """Returns list of supported stocks with curated research dossiers."""
+    return research_engine.get_supported_stocks()
+
+@app.get("/api/research/report/{symbol}")
+def get_research_report(symbol: str):
+    """Returns structured research dossier for a stock."""
+    dossier = research_engine.get_stock_research_dossier(symbol)
+    if not dossier:
+        raise HTTPException(status_code=404, detail=f"Research dossier not found for {symbol}")
+    return dossier
+
+@app.post("/api/research/generate-pdf/{symbol}")
+def generate_research_pdf_endpoint(symbol: str):
+    """Generates official publication-grade research report PDF in 2. Output Generated/Research Reports."""
+    try:
+        res = research_engine.generate_stock_research_pdf(symbol)
+        return res
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to generate research PDF: {str(e)}")
+
+@app.get("/api/research/audit-corpus")
+def get_audit_corpus():
+    """Returns the 100-report empirical broker audit (Cohort A 50 Latest vs Cohort B 50 Historical 6M)."""
+    return research_engine.get_research_corpus_audit()
+
+@app.get("/api/research/download/{filename}")
+def download_research_pdf(filename: str):
+    """Downloads a generated research report PDF."""
+    local_fp = os.path.join(research_engine.OUTPUT_DIR, filename)
+    app_fp = os.path.join(research_engine.APP_PDF_DIR, filename)
+    
+    target_fp = local_fp if os.path.exists(local_fp) else app_fp
+    if not os.path.exists(target_fp):
+        raise HTTPException(status_code=404, detail="Requested research PDF report not found.")
+    
+    return FileResponse(
+        target_fp,
+        filename=filename,
+        media_type="application/pdf"
+    )
 
 @app.get("/api/sr-backtest")
 def get_sr_backtest():
