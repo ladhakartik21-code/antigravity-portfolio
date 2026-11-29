@@ -4785,7 +4785,6 @@
             const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
             setTxt('trackerVisibleCount', list.length);
             setTxt('trackerTotalCount', alphaGapTrackerData.stocks.length);
-            if (typeof lucide !== 'undefined') lucide.createIcons();
         }
 
         function auditStockFromTracker(symbol, ticker) {
