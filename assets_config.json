@@ -368,14 +368,12 @@
       "description": "Equity, Debt, Passive ETF & SIF AUM analytics from Mutual Fund Data folder."
     },
     {
-      "id": "planned-research",
-      "title": "Research Reports",
+      "id": "research",
+      "title": "Research Centre",
       "icon": "file-text",
-      "accent": "slate",
-      "status": "Pending User",
-      "target_tab": "roadmap",
-      "subtab": "pipeline",
-      "description": "Institutional research PDF ingestion & Moat consensus cross-verification."
+      "accent": "emerald",
+      "status": "Live Lab",
+      "description": "Institutional Research Dossiers, Category Dominance Peer Benchmarking & 100-Report Walk-Forward Broker Audit."
     },
     {
       "id": "planned-allocator",

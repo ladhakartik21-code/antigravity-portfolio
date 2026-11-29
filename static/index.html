@@ -3261,6 +3261,9 @@
                     }
                     return { text: '₹10L Shadow Portfolio Active', cls: 'text-amber-300' };
                 }
+                if (modId === 'research') {
+                    return { text: '18-Pt Sovereign & 100-Audit Live', cls: 'text-emerald-400 font-bold' };
+                }
             } catch (e) {}
             if (modId.startsWith('planned-')) return { text: 'Open in Master Tracker →', cls: 'text-slate-400' };
             return { text: 'Open Workspace →', cls: 'text-slate-300' };
