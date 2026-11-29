@@ -5002,6 +5002,7 @@
 
         function renderInstitutionalSuiteUI(data) {
             if (!data) return;
+            const safeFixed = (v, d = 2) => (v != null && !isNaN(v) ? Number(v).toFixed(d) : '0.00');
             const fric = data.friction_audit;
             const ab = data.ab_control_benchmark;
             const exp = data.statistical_expectancy;
@@ -5011,87 +5012,87 @@
             // 1. Demat Takeaway
             const sciNetPnl = document.getElementById('sciNetPnl');
             if (sciNetPnl && fric) {
-                const isP = fric.total_net_pnl_inr >= 0;
-                sciNetPnl.innerText = `${isP ? '+' : ''}${formatINR(fric.total_net_pnl_inr)}`;
+                const isP = (fric.total_net_pnl_inr || 0) >= 0;
+                sciNetPnl.innerText = `${isP ? '+' : ''}${formatINR(fric.total_net_pnl_inr || 0)}`;
                 sciNetPnl.className = `text-lg font-black font-mono ${isP ? 'text-emerald-400' : 'text-rose-400'}`;
             }
             const sciGrossVsFriction = document.getElementById('sciGrossVsFriction');
             if (sciGrossVsFriction && fric) {
-                sciGrossVsFriction.innerText = `Gross: +${formatINR(fric.total_gross_pnl_inr)} | Drag: -${formatINR(fric.total_portfolio_friction_inr)}`;
+                sciGrossVsFriction.innerText = `Gross: +${formatINR(fric.total_gross_pnl_inr || 0)} | Drag: -${formatINR(fric.total_portfolio_friction_inr || 0)}`;
             }
 
             // 2. Friction Drag %
             const sciFrictionImpact = document.getElementById('sciFrictionImpact');
             if (sciFrictionImpact && fric) {
-                sciFrictionImpact.innerText = `-${fric.friction_impact_pct.toFixed(2)}%`;
+                sciFrictionImpact.innerText = `-${safeFixed(fric.friction_impact_pct, 2)}%`;
             }
             const sciTotalFrictionInr = document.getElementById('sciTotalFrictionInr');
             if (sciTotalFrictionInr && fric) {
-                sciTotalFrictionInr.innerText = `Total Drag: -${formatINR(fric.total_portfolio_friction_inr)}`;
+                sciTotalFrictionInr.innerText = `Total Drag: -${formatINR(fric.total_portfolio_friction_inr || 0)}`;
             }
 
             // 3. Mathematical Expectancy
             const sciExpectancy = document.getElementById('sciExpectancy');
             if (sciExpectancy && exp) {
-                sciExpectancy.innerText = `+₹${exp.mathematical_expectancy_per_rupee.toFixed(3)}`;
+                sciExpectancy.innerText = `+₹${safeFixed(exp.mathematical_expectancy_per_rupee, 3)}`;
             }
             const sciPayoffWinRate = document.getElementById('sciPayoffWinRate');
             if (sciPayoffWinRate && exp) {
-                sciPayoffWinRate.innerText = `Win: ${exp.win_rate_pct.toFixed(1)}% | Payoff: ${exp.payoff_ratio.toFixed(2)}:1`;
+                sciPayoffWinRate.innerText = `Win: ${safeFixed(exp.win_rate_pct, 1)}% | Payoff: ${safeFixed(exp.payoff_ratio, 2)}:1`;
             }
 
             // 4. Sample Progress
             const sciSampleProgress = document.getElementById('sciSampleProgress');
             if (sciSampleProgress && exp) {
-                sciSampleProgress.innerText = `${exp.closed_sample_size} / ${exp.next_milestone_target} Trades`;
+                sciSampleProgress.innerText = `${exp.closed_sample_size || 0} / ${exp.next_milestone_target || 50} Trades`;
             }
             const sciMilestoneBar = document.getElementById('sciMilestoneBar');
             if (sciMilestoneBar && exp) {
-                sciMilestoneBar.style.width = `${exp.milestone_progress_pct}%`;
+                sciMilestoneBar.style.width = `${exp.milestone_progress_pct || 0}%`;
             }
 
             // 5. Crisis Survival Rate
             const sciCrisisSurvival = document.getElementById('sciCrisisSurvival');
             if (sciCrisisSurvival && macro) {
-                sciCrisisSurvival.innerText = `${macro.stress_test_survival_rate_pct.toFixed(1)}%`;
+                sciCrisisSurvival.innerText = `${safeFixed(macro.stress_test_survival_rate_pct, 1)}%`;
             }
             const sciCrisisDrawdown = document.getElementById('sciCrisisDrawdown');
             if (sciCrisisDrawdown && macro) {
-                sciCrisisDrawdown.innerText = `Max DD: ${macro.max_historical_stress_drawdown_pct}% | Alpha: +${macro.avg_alpha_across_regimes_pct.toFixed(1)}%`;
+                sciCrisisDrawdown.innerText = `Max DD: ${macro.max_historical_stress_drawdown_pct || 0}% | Alpha: +${safeFixed(macro.avg_alpha_across_regimes_pct, 1)}%`;
             }
 
             // GAP 1: Friction Audit
             if (fric) {
                 const fricGrossPnl = document.getElementById('fricGrossPnl');
-                if (fricGrossPnl) fricGrossPnl.innerText = `+${formatINR(fric.total_gross_pnl_inr)}`;
+                if (fricGrossPnl) fricGrossPnl.innerText = `+${formatINR(fric.total_gross_pnl_inr || 0)}`;
                 const fricTotalFriction = document.getElementById('fricTotalFriction');
-                if (fricTotalFriction) fricTotalFriction.innerText = `-${formatINR(fric.total_portfolio_friction_inr)}`;
+                if (fricTotalFriction) fricTotalFriction.innerText = `-${formatINR(fric.total_portfolio_friction_inr || 0)}`;
                 const fricImpactPct = document.getElementById('fricImpactPct');
-                if (fricImpactPct) fricImpactPct.innerText = `${fric.friction_impact_pct.toFixed(1)}% haircut off gross`;
+                if (fricImpactPct) fricImpactPct.innerText = `${safeFixed(fric.friction_impact_pct, 1)}% haircut off gross`;
                 const fricNetTakeaway = document.getElementById('fricNetTakeaway');
-                if (fricNetTakeaway) fricNetTakeaway.innerText = `+${formatINR(fric.total_net_pnl_inr)}`;
+                if (fricNetTakeaway) fricNetTakeaway.innerText = `+${formatINR(fric.total_net_pnl_inr || 0)}`;
                 const fricClosedTrades = document.getElementById('fricClosedTrades');
-                if (fricClosedTrades) fricClosedTrades.innerText = `-${formatINR(fric.total_closed_friction_inr)}`;
+                if (fricClosedTrades) fricClosedTrades.innerText = `-${formatINR(fric.total_closed_friction_inr || 0)}`;
                 const fricOpenTrades = document.getElementById('fricOpenTrades');
-                if (fricOpenTrades) fricOpenTrades.innerText = `-${formatINR(fric.total_open_friction_inr)}`;
+                if (fricOpenTrades) fricOpenTrades.innerText = `-${formatINR(fric.total_open_friction_inr || 0)}`;
             }
 
             // GAP 2: A/B Control Group
             if (ab) {
                 const abSigBadge = document.getElementById('abSigBadge');
-                if (abSigBadge) abSigBadge.innerText = `p-value: ${ab.p_value.toFixed(4)}`;
+                if (abSigBadge) abSigBadge.innerText = `p-value: ${safeFixed(ab.p_value, 4)}`;
                 const abStrategyReturn = document.getElementById('abStrategyReturn');
-                if (abStrategyReturn) abStrategyReturn.innerText = `${ab.avg_strategy_return_pct >= 0 ? '+' : ''}${ab.avg_strategy_return_pct.toFixed(2)}%`;
+                if (abStrategyReturn) abStrategyReturn.innerText = `${(ab.avg_strategy_return_pct || 0) >= 0 ? '+' : ''}${safeFixed(ab.avg_strategy_return_pct, 2)}%`;
                 const abControlReturn = document.getElementById('abControlReturn');
-                if (abControlReturn) abControlReturn.innerText = `${ab.avg_control_return_pct >= 0 ? '+' : ''}${ab.avg_control_return_pct.toFixed(2)}%`;
+                if (abControlReturn) abControlReturn.innerText = `${(ab.avg_control_return_pct || 0) >= 0 ? '+' : ''}${safeFixed(ab.avg_control_return_pct, 2)}%`;
                 const abExcessAlpha = document.getElementById('abExcessAlpha');
                 if (abExcessAlpha) {
-                    const isPos = ab.avg_excess_alpha_pct >= 0;
-                    abExcessAlpha.innerText = `${isPos ? '+' : ''}${ab.avg_excess_alpha_pct.toFixed(2)}%`;
+                    const isPos = (ab.avg_excess_alpha_pct || 0) >= 0;
+                    abExcessAlpha.innerText = `${isPos ? '+' : ''}${safeFixed(ab.avg_excess_alpha_pct, 2)}%`;
                     abExcessAlpha.className = `text-sm font-bold font-mono mt-0.5 ${isPos ? 'text-emerald-400' : 'text-amber-400'}`;
                 }
                 const abTStat = document.getElementById('abTStat');
-                if (abTStat) abTStat.innerText = `t = ${ab.t_statistic.toFixed(2)} | p = ${ab.p_value.toFixed(3)}`;
+                if (abTStat) abTStat.innerText = `t = ${safeFixed(ab.t_statistic, 2)} | p = ${safeFixed(ab.p_value, 3)}`;
                 const abVerdictText = document.getElementById('abVerdictText');
                 if (abVerdictText) abVerdictText.innerText = ab.verdict;
 
