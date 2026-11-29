@@ -1,7 +1,7 @@
 {
   "starting_capital": 1000000.0,
   "created_at": "2026-11-13T09:15:00+05:30",
-  "last_sync": "2026-11-29T19:59:49.100645",
+  "last_sync": "2026-11-29T20:42:04.538467",
   "segments": {
     "INTRADAY": {
       "name": "Intraday S&R Precision",

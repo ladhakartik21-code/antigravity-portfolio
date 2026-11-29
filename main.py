@@ -24,6 +24,7 @@ import screener_engine
 import thesis_engine
 import research_engine
 import alpha_tracker
+import moat_calculator
 
 # Set stdout encoding
 try:
@@ -1279,7 +1280,7 @@ def get_daily_audit():
 MOAT_PATH = resolve_file_path("fundamental_moat.json", candidate_paths)
 
 @app.get("/api/fundamental-moat")
-def get_fundamental_moat():
+def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
     if os.path.exists(MOAT_PATH):
         try:
             with open(MOAT_PATH, "r", encoding="utf-8") as f:
@@ -1288,10 +1289,35 @@ def get_fundamental_moat():
             try:
                 snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
                 screener_map = {s["symbol"]: s for s in snap.get("stocks", [])}
+                for s in snap.get("stocks", []):
+                    screener_map[s["ticker"]] = s
             except Exception:
                 pass
 
             assets = data.get("assets", [])
+
+            # Also ensure top recommendations (COALINDIA, ONGC, INDUSINDBK) are pre-evaluated
+            recom_syms = ["COALINDIA.NS", "ONGC.NS", "INDUSINDBK.NS"]
+            for rsym in recom_syms:
+                if not any(a.get("symbol") == rsym for a in assets):
+                    try:
+                        r_item = moat_calculator.evaluate_moat_valuation(rsym, screener_map)
+                        assets.append(r_item)
+                    except Exception:
+                        pass
+
+            # If user requested a specific security evaluation via query param
+            if evaluate:
+                clean_sym = evaluate.strip().upper()
+                if not clean_sym.endswith(".NS") and not clean_sym.endswith(".BO") and not clean_sym.startswith("^"):
+                    clean_sym = f"{clean_sym}.NS"
+                if not any(a.get("symbol") == clean_sym or a.get("ticker") == clean_sym.replace(".NS", "") for a in assets):
+                    try:
+                        new_item = moat_calculator.evaluate_moat_valuation(clean_sym, screener_map)
+                        assets.append(new_item)
+                    except Exception as e:
+                        print(f"[Moat Valuation Eval Warning] {clean_sym}: {e}", flush=True)
+
             mos_list = []
             aggressive_count = 0
             for a in assets:
@@ -1312,7 +1338,7 @@ def get_fundamental_moat():
                 if live_p and live_p > 0 and a.get("blended_fair_value", 0) > 0:
                     a["ltp"] = round(live_p, 2)
                     a["margin_of_safety_pct"] = round((a["blended_fair_value"] - live_p) / a["blended_fair_value"] * 100.0, 2)
-                    a["action_rating"] = "AGGRESSIVE BUY" if a["margin_of_safety_pct"] >= 15 else ("ACCUMULATE ON DIPS" if a["margin_of_safety_pct"] >= 0 else "HOLD / ACCUMULATE ON DIP")
+                    a["action_rating"] = "AGGRESSIVE BUY" if a["margin_of_safety_pct"] >= 18 else ("ACCUMULATE ON DIPS" if a["margin_of_safety_pct"] >= 5 else ("HOLD / FAIR VALUE" if a["margin_of_safety_pct"] >= -8 else "OVERVALUED — WAIT"))
                 if sym in screener_map:
                     a["zone_signal"] = screener_map[sym].get("zone_signal")
                     a["s1"] = screener_map[sym].get("s1")
@@ -1334,6 +1360,19 @@ def get_fundamental_moat():
         except Exception as e:
             return {"error": f"Error loading fundamental moat: {e}"}
     return {"error": "fundamental_moat.json not found"}
+
+@app.get("/api/fundamental-moat/evaluate/{symbol}")
+def evaluate_single_moat_security(symbol: str):
+    """Dynamically evaluates Margin of Safety and DCF/PE Fair Value for any NSE ticker."""
+    screener_map = {}
+    try:
+        snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+        screener_map = {s["symbol"]: s for s in snap.get("stocks", [])}
+        for s in snap.get("stocks", []):
+            screener_map[s["ticker"]] = s
+    except Exception:
+        pass
+    return moat_calculator.evaluate_moat_valuation(symbol, screener_map)
 
 
 # ==============================================================================

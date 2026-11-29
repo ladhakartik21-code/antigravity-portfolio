@@ -1110,6 +1110,110 @@
                     </div>
                 </div>
 
+                <!-- 350+ Security Search & Valuation Omnibar -->
+                <div class="bg-dark-950/70 p-4 rounded-xl border border-emerald-500/25 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+                                ⚡ UNIVERSAL VALUATION ENGINE
+                            </span>
+                            <span class="text-xs text-slate-400">Search any of 350+ NSE securities to calculate 10Y DCF, 5Y Median P/E &amp; Margin of Safety live:</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="resetMoatRadarTable()" class="px-3 py-1.5 rounded-lg bg-dark-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 text-xs font-mono transition flex items-center gap-1.5" title="Reset table to default sovereign universe">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                <span>Reset Radar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Dynamic 350+ Universe Select -->
+                        <select id="moatSecuritySelect" onchange="onMoatSelectChange()" class="bg-dark-900 border border-slate-700 hover:border-emerald-500/60 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none max-w-xs transition font-mono">
+                            <option value="">-- Select from 350+ Universe --</option>
+                            <option value="COALINDIA">Coal India (COALINDIA) • Rec Buy (+60% MoS)</option>
+                            <option value="ONGC">ONGC (ONGC) • Rec Buy (+68% MoS)</option>
+                            <option value="INDUSINDBK">IndusInd Bank (INDUSINDBK) • Rec Buy (+18% MoS)</option>
+                            <option value="TCS">TCS (TCS) • Wide Moat (+27% MoS)</option>
+                            <option value="HDFCBANK">HDFC Bank (HDFCBANK) • Wide Moat (+21% MoS)</option>
+                            <option value="CDSL">CDSL (CDSL) • Monopoly Toll-Gate (+16% MoS)</option>
+                            <option value="TITAN">Titan Company (TITAN) • Consumer Trust (Moat 92)</option>
+                            <option value="POLYCAB">Polycab India (POLYCAB) • Scale Moat (Moat 100)</option>
+                            <option value="ANGELONE">Angel One (ANGELONE) • Momentum Outlier</option>
+                            <option value="INFY">Infosys (INFY) • Tech Moat</option>
+                        </select>
+
+                        <!-- Live Autocomplete Search Omnibar -->
+                        <div class="relative flex-1 min-w-[260px] flex items-center bg-dark-900 border border-slate-700 hover:border-emerald-500/60 focus-within:border-emerald-400 rounded-xl overflow-visible transition">
+                            <div class="pl-3 text-slate-400">
+                                <i data-lucide="search" class="w-4 h-4 text-emerald-400"></i>
+                            </div>
+                            <input id="moatSearchInput" type="text" placeholder="Search 350+ tickers (e.g. COALINDIA, ONGC, INDUSINDBK, ANGELONE, TCS)..."
+                                autocomplete="off"
+                                oninput="handleMoatSearchInput(this.value)"
+                                onfocus="handleMoatSearchInput(this.value)"
+                                onkeydown="handleMoatSearchKeyDown(event)"
+                                class="w-full bg-transparent px-3 py-2.5 text-xs text-white font-mono placeholder-slate-500 focus:outline-none">
+                            <button onclick="evaluateMoatFromInput()"
+                                class="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold font-mono transition flex items-center gap-1.5 shrink-0 shadow-md">
+                                <span>Calculate MoS</span>
+                                <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <!-- Live Search Autocomplete Floating Dropdown -->
+                            <div id="moatSearchDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-dark-900/98 backdrop-blur-2xl border border-slate-700 rounded-xl shadow-2xl z-50 max-h-72 overflow-y-auto divide-y divide-slate-800">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Recommendation & Valuation Alpha Pills -->
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        <span class="text-[10px] font-mono uppercase text-slate-400 mr-1 flex items-center gap-1">
+                            <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> Quick Check MoS:
+                        </span>
+                        <button onclick="evaluateAndShowMoat('COALINDIA')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                            <span>COALINDIA</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-200">Rec Buy +60%</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('ONGC')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                            <span>ONGC</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-200">Rec Buy +68%</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('INDUSINDBK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                            <span>INDUSINDBK</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-200">Rec Buy +18%</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('TCS')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                            <span>TCS</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">+27% MoS</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('HDFCBANK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                            <span>HDFCBANK</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">+21% MoS</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('CDSL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                            <span>CDSL</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300">+16% MoS</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('TITAN')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            <span>TITAN (Moat 92)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('POLYCAB')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            <span>POLYCAB (Moat 100)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('ANGELONE')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-1">
+                            <span>ANGELONE</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-200">Outlier Check</span>
+                        </button>
+                    </div>
+
+                    <!-- Live Valuation Status Banner -->
+                    <div id="moatEvalStatusBanner" class="hidden px-3.5 py-2 rounded-xl text-xs font-mono flex items-center justify-between">
+                        <span id="moatEvalStatusMsg" class="flex items-center gap-2"></span>
+                        <span id="moatEvalStatusDetail" class="text-[11px] text-slate-400"></span>
+                    </div>
+                </div>
+
                 <!-- Dynamic 3 Top Valuation Alpha Cards (Populated live from /api/fundamental-moat) -->
                 <div id="moatTopCards" class="grid grid-cols-1 md:grid-cols-3 gap-3 font-sans">
                     <div class="col-span-full text-xs text-slate-400 py-2 text-center">Hydrating live Margin of Safety leaders...</div>
@@ -1129,6 +1233,7 @@
                                 <th class="p-3.5 text-center">Moat Score</th>
                                 <th class="p-3.5">Algorithmic Rating</th>
                                 <th class="p-3.5">Key Moat &amp; Catalyst</th>
+                                <th class="p-3.5 text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody id="moatRadarTableBody" class="divide-y divide-slate-800 font-mono">
@@ -4230,6 +4335,7 @@
                     const data = await res.json();
                     allUniverseStocks = data.stocks || [];
                     populateScorecardDropdown(allUniverseStocks);
+                    populateMoatSecurityDropdown(allUniverseStocks);
                 }
             } catch (e) {
                 console.error('Failed to load universe stocks:', e);
@@ -4282,12 +4388,20 @@
             }
 
             if (matches.length === 0) {
+                const isMoatEval = onSelectFnName === 'evaluateAndShowMoat';
+                const btnLabel = isMoatEval 
+                    ? `⚡ Calculate 10Y DCF & Margin of Safety for <b>"${q}"</b> live`
+                    : `⚡ Audit custom ticker <b>"${q}"</b> live via yfinance`;
+                const btnCls = isMoatEval
+                    ? 'bg-emerald-600/30 hover:bg-emerald-600 text-emerald-200 hover:text-white'
+                    : 'bg-violet-600/30 hover:bg-violet-600 text-violet-200 hover:text-white';
+
                 container.innerHTML = `
                     <div class="p-3 text-xs text-slate-400">
                         No matching stock in 350+ universe for "<b class="text-white">${query}</b>".
                         <div class="mt-2">
-                            <button onclick="${onSelectFnName}('${q}')" class="w-full px-3 py-1.5 rounded-lg bg-violet-600/30 hover:bg-violet-600 text-violet-200 hover:text-white font-bold text-xs transition flex items-center justify-between">
-                                <span>⚡ Audit custom ticker <b>"${q}"</b> live via yfinance</span>
+                            <button onclick="${onSelectFnName}('${q}')" class="w-full px-3 py-1.5 rounded-lg ${btnCls} font-bold text-xs transition flex items-center justify-between">
+                                <span>${btnLabel}</span>
                                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
@@ -4334,10 +4448,18 @@
             }).join('');
 
             if (q) {
+                const isMoatEval = onSelectFnName === 'evaluateAndShowMoat';
+                const bottomBtnLabel = isMoatEval
+                    ? `⚡ Calculate 10Y DCF & MoS for custom ticker <b>"${q}"</b> live`
+                    : `⚡ Audit custom ticker <b>"${q}"</b> live`;
+                const bottomBtnCls = isMoatEval
+                    ? 'bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-200'
+                    : 'bg-violet-600/20 hover:bg-violet-600/40 text-violet-200';
+
                 html += `
                     <div class="p-2 bg-dark-950/80 border-t border-slate-800">
-                        <button onclick="${onSelectFnName}('${q}')" class="w-full px-2.5 py-1.5 rounded-lg bg-violet-600/20 hover:bg-violet-600/40 text-violet-200 text-[11px] font-bold transition flex items-center justify-between">
-                            <span>⚡ Audit custom ticker <b>"${q}"</b> live</span>
+                        <button onclick="${onSelectFnName}('${q}')" class="w-full px-2.5 py-1.5 rounded-lg ${bottomBtnCls} text-[11px] font-bold transition flex items-center justify-between">
+                            <span>${bottomBtnLabel}</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -4396,6 +4518,9 @@
             }
             if (!e.target.closest('#scorecardCustomInput') && !e.target.closest('#scorecardSearchDropdown')) {
                 document.getElementById('scorecardSearchDropdown')?.classList.add('hidden');
+            }
+            if (!e.target.closest('#moatSearchInput') && !e.target.closest('#moatSearchDropdown')) {
+                document.getElementById('moatSearchDropdown')?.classList.add('hidden');
             }
         });
 
@@ -6215,6 +6340,10 @@
         // ========================================================
         // OPTION 3: FUNDAMENTAL MOAT & INTRINSIC VALUATION RADAR JS
         // ========================================================
+        let fundamentalMoatData = null;
+        let defaultMoatAssets = [];
+        let evaluatedMoatAssets = [];
+
         async function loadFundamentalMoat() {
             try {
                 const res = await fetch('/api/fundamental-moat');
@@ -6222,92 +6351,281 @@
                 const data = await res.json();
                 if (data.error) return;
 
-                if (data.summary) {
-                    const s = data.summary;
-                    const avgMos = Number(s.portfolio_average_mos_pct || 0);
-                    const avgMosElem = document.getElementById('moatAvgMos');
-                    if (avgMosElem) {
-                        avgMosElem.innerText = `${avgMos >= 0 ? '+' : ''}${avgMos.toFixed(2)}%`;
-                        avgMosElem.className = `font-bold ${avgMos >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
-                    }
-                    const avgScoreElem = document.getElementById('moatAvgScore');
-                    if (avgScoreElem) avgScoreElem.innerText = `${s.portfolio_average_moat_score} / 100`;
-                }
+                fundamentalMoatData = data;
+                defaultMoatAssets = Array.isArray(data.assets) ? [...data.assets] : [];
 
-                // Hydrate Top 3 Live Valuation Alpha Cards (no hardcoded stale Oct prices)
-                const cardsContainer = document.getElementById('moatTopCards');
-                if (cardsContainer && Array.isArray(data.assets)) {
-                    const topThree = data.assets.slice(0, 3);
-                    cardsContainer.innerHTML = topThree.map((a, idx) => {
-                        const mos = Number(a.margin_of_safety_pct || 0);
-                        const isPos = mos >= 0;
-                        const badgeCls = isPos ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300';
-                        const borderCls = isPos ? 'border-emerald-500/30' : 'border-amber-500/30';
-                        return `
-                            <div class="p-3.5 bg-dark-900/80 rounded-xl border ${borderCls}">
-                                <div class="flex justify-between items-start">
-                                    <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold font-mono">${a.action_rating || 'MOAT WATCH'}</span>
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeCls} font-mono">${mos >= 0 ? '+' : ''}${mos.toFixed(1)}% MoS</span>
-                                </div>
-                                <div class="font-black text-white text-base mt-1">${a.name} (${a.symbol})</div>
-                                <p class="text-[11px] text-slate-300 mt-1">Fair Value: <b>${formatINR(a.blended_fair_value)}</b> vs Live LTP: <b>${formatINR(a.ltp)}</b>. ${a.catalyst || ''}</p>
-                            </div>
-                        `;
-                    }).join('');
-                }
-
-                const tbody = document.getElementById('moatRadarTableBody');
-                if (tbody && data.assets) {
-                    tbody.innerHTML = '';
-                    data.assets.forEach(a => {
-                        const isMoSPos = (a.margin_of_safety_pct || 0) >= 0;
-                        const prefix = isMoSPos ? '+' : '';
-                        let actionColor = 'bg-slate-800 text-slate-300 border-slate-700';
-                        if (a.action_rating === 'AGGRESSIVE BUY') {
-                            actionColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-                        } else if (a.action_rating === 'ACCUMULATE ON DIPS') {
-                            actionColor = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
-                        } else {
-                            actionColor = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-                        }
-
-                        const tr = document.createElement('tr');
-                        tr.className = 'hover:bg-slate-800/40 transition border-b border-slate-800/60';
-                        tr.innerHTML = `
-                            <td class="p-3.5 font-sans">
-                                <div class="font-bold text-white text-xs">${a.name}</div>
-                                <span class="text-[10px] text-slate-400 font-mono">${a.symbol} • ${a.sector}</span>
-                            </td>
-                            <td class="p-3.5 text-right font-bold text-white">${formatINR(a.ltp)}</td>
-                            <td class="p-3.5 text-right text-slate-300">${formatINR(a.dcf_10y_value)}</td>
-                            <td class="p-3.5 text-right text-slate-300">${formatINR(a.pe_median_value)}</td>
-                            <td class="p-3.5 text-right font-bold text-cyan-300">${formatINR(a.blended_fair_value)}</td>
-                            <td class="p-3.5 text-right font-bold ${isMoSPos ? 'text-emerald-400' : 'text-amber-400'}">
-                                ${prefix}${a.margin_of_safety_pct.toFixed(1)}%
-                            </td>
-                            <td class="p-3.5 text-center">
-                                <span class="px-2 py-0.5 rounded font-bold text-[10px] bg-slate-800 text-cyan-400 border border-slate-700 font-mono">
-                                    ${a.moat_score}/100
-                                </span>
-                            </td>
-                            <td class="p-3.5 font-sans">
-                                <span class="px-2 py-0.5 rounded font-bold text-[10px] border ${actionColor}">
-                                    ${a.action_rating}
-                                </span>
-                            </td>
-                            <td class="p-3.5 font-sans text-slate-300 text-[11px] max-w-xs leading-relaxed">
-                                <div class="text-cyan-400 font-semibold mb-0.5 text-[10px] uppercase">${a.moat_rating}</div>
-                                ${a.catalyst}
-                            </td>
-                        `;
-                        tbody.appendChild(tr);
-                    });
-                }
-
-                if (window.lucide) lucide.createIcons();
+                renderMoatRadarUI();
             } catch (e) {
                 console.error('Error loading fundamental moat data:', e);
             }
+        }
+
+        function renderMoatRadarUI(highlightTicker = null) {
+            if (!fundamentalMoatData) return;
+
+            // Combine evaluatedMoatAssets (prepended) with defaultMoatAssets
+            let combined = [];
+            const seen = new Set();
+            evaluatedMoatAssets.forEach(a => {
+                const tk = (a.ticker || a.symbol || '').toUpperCase().replace('.NS', '');
+                if (!seen.has(tk)) {
+                    seen.add(tk);
+                    combined.push(a);
+                }
+            });
+            defaultMoatAssets.forEach(a => {
+                const tk = (a.ticker || a.symbol || '').toUpperCase().replace('.NS', '');
+                if (!seen.has(tk)) {
+                    seen.add(tk);
+                    combined.push(a);
+                }
+            });
+
+            // Summary calculations
+            const avgMoS = combined.length > 0 
+                ? combined.reduce((acc, a) => acc + (a.margin_of_safety_pct || 0), 0) / combined.length 
+                : 0;
+            const avgMoat = combined.length > 0
+                ? Math.round(combined.reduce((acc, a) => acc + (a.moat_score || 0), 0) / combined.length)
+                : 85;
+
+            const avgMosElem = document.getElementById('moatAvgMos');
+            if (avgMosElem) {
+                avgMosElem.innerText = `${avgMoS >= 0 ? '+' : ''}${avgMoS.toFixed(2)}%`;
+                avgMosElem.className = `font-bold ${avgMoS >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+            }
+            const avgScoreElem = document.getElementById('moatAvgScore');
+            if (avgScoreElem) avgScoreElem.innerText = `${avgMoat} / 100`;
+
+            // Hydrate Top 3 Live Valuation Alpha Cards
+            const cardsContainer = document.getElementById('moatTopCards');
+            if (cardsContainer) {
+                // Sort copy by margin_of_safety_pct desc to feature true highest MoS
+                const sortedByMos = [...combined].sort((a, b) => (b.margin_of_safety_pct || 0) - (a.margin_of_safety_pct || 0));
+                const topThree = sortedByMos.slice(0, 3);
+                cardsContainer.innerHTML = topThree.map((a) => {
+                    const mos = Number(a.margin_of_safety_pct || 0);
+                    const isPos = mos >= 0;
+                    const badgeCls = isPos ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300';
+                    const borderCls = isPos ? 'border-emerald-500/30' : 'border-amber-500/30';
+                    const cleanTicker = a.ticker || (a.symbol ? a.symbol.replace('.NS', '') : 'STOCK');
+                    return `
+                        <div class="p-3.5 bg-dark-900/80 rounded-xl border ${borderCls} hover:border-emerald-400/60 transition group cursor-pointer" onclick="evaluateAndShowMoat('${cleanTicker}')">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold font-mono">${a.action_rating || 'MOAT WATCH'}</span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeCls} font-mono">${mos >= 0 ? '+' : ''}${mos.toFixed(1)}% MoS</span>
+                            </div>
+                            <div class="font-black text-white text-base mt-1 flex items-center justify-between">
+                                <span>${a.name} (${cleanTicker})</span>
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 transition"></i>
+                            </div>
+                            <p class="text-[11px] text-slate-300 mt-1">Fair Value: <b>${formatINR(a.blended_fair_value)}</b> vs Live LTP: <b>${formatINR(a.ltp)}</b>. ${a.catalyst || ''}</p>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const tbody = document.getElementById('moatRadarTableBody');
+            if (tbody) {
+                tbody.innerHTML = '';
+                combined.forEach(a => {
+                    const isMoSPos = (a.margin_of_safety_pct || 0) >= 0;
+                    const prefix = isMoSPos ? '+' : '';
+                    let actionColor = 'bg-slate-800 text-slate-300 border-slate-700';
+                    if (a.action_rating === 'AGGRESSIVE BUY') {
+                        actionColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                    } else if (a.action_rating === 'ACCUMULATE ON DIPS') {
+                        actionColor = 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
+                    } else {
+                        actionColor = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
+                    }
+
+                    const cleanTicker = a.ticker || (a.symbol ? a.symbol.replace('.NS', '') : '');
+                    const isTarget = highlightTicker && (cleanTicker.toUpperCase() === highlightTicker.toUpperCase() || (a.symbol && a.symbol.toUpperCase() === highlightTicker.toUpperCase()));
+                    const rowClass = isTarget 
+                        ? 'bg-emerald-500/20 ring-2 ring-emerald-400 border-b border-emerald-500/50 transition-all duration-500' 
+                        : 'hover:bg-slate-800/40 transition border-b border-slate-800/60';
+
+                    const tr = document.createElement('tr');
+                    tr.id = `moat-row-${cleanTicker}`;
+                    tr.className = rowClass;
+                    tr.innerHTML = `
+                        <td class="p-3.5 font-sans">
+                            <div class="font-bold text-white text-xs flex items-center gap-1.5">
+                                <span>${a.name}</span>
+                                ${isTarget ? '<span class="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500 text-dark-950 font-bold uppercase font-mono">Evaluated</span>' : ''}
+                            </div>
+                            <span class="text-[10px] text-slate-400 font-mono">${a.symbol} • ${a.sector || 'NSE Core'}</span>
+                        </td>
+                        <td class="p-3.5 text-right font-bold text-white">${formatINR(a.ltp)}</td>
+                        <td class="p-3.5 text-right text-slate-300">${formatINR(a.dcf_10y_value)}</td>
+                        <td class="p-3.5 text-right text-slate-300">${formatINR(a.pe_median_value)}</td>
+                        <td class="p-3.5 text-right font-bold text-cyan-300">${formatINR(a.blended_fair_value)}</td>
+                        <td class="p-3.5 text-right font-bold ${isMoSPos ? 'text-emerald-400' : 'text-amber-400'}">
+                            ${prefix}${Number(a.margin_of_safety_pct || 0).toFixed(1)}%
+                        </td>
+                        <td class="p-3.5 text-center">
+                            <span class="px-2 py-0.5 rounded font-bold text-[10px] bg-slate-800 text-cyan-400 border border-slate-700 font-mono">
+                                ${a.moat_score}/100
+                            </span>
+                        </td>
+                        <td class="p-3.5 font-sans">
+                            <span class="px-2 py-0.5 rounded font-bold text-[10px] border ${actionColor}">
+                                ${a.action_rating}
+                            </span>
+                        </td>
+                        <td class="p-3.5 font-sans text-slate-300 text-[11px] max-w-xs leading-relaxed">
+                            <div class="text-cyan-400 font-semibold mb-0.5 text-[10px] uppercase">${a.moat_rating || 'SOVEREIGN MOAT'}</div>
+                            ${a.catalyst || ''}
+                        </td>
+                        <td class="p-3.5 text-center font-mono">
+                            <button onclick="auditInScorecard('${cleanTicker}')" class="px-2 py-1 rounded bg-violet-600/25 hover:bg-violet-600 text-violet-300 hover:text-white border border-violet-500/40 text-[10px] font-bold transition flex items-center gap-1 mx-auto" title="Audit against 18-Point Criteria">
+                                <span>18-Pt</span>
+                                <i data-lucide="shield-check" class="w-3 h-3"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+
+                if (highlightTicker) {
+                    const targetEl = document.getElementById(`moat-row-${highlightTicker.toUpperCase()}`);
+                    if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function evaluateAndShowMoat(symbolOrTicker) {
+            if (!symbolOrTicker) return;
+            const cleanSym = symbolOrTicker.trim().toUpperCase().replace('.NS', '');
+            const banner = document.getElementById('moatEvalStatusBanner');
+            const msg = document.getElementById('moatEvalStatusMsg');
+            const detail = document.getElementById('moatEvalStatusDetail');
+
+            if (banner && msg) {
+                banner.className = 'px-3.5 py-2 rounded-xl text-xs font-mono flex items-center justify-between bg-emerald-500/10 border border-emerald-500/30 text-emerald-300';
+                msg.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin text-emerald-400"></i> Calculating 10Y DCF + 5Y Median P/E for <b>${cleanSym}</b>...`;
+                if (detail) detail.innerText = 'Evaluating live LTP against Cash Flow & Historical Valuation consensus...';
+                banner.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            }
+
+            // Hide search dropdown if open
+            document.getElementById('moatSearchDropdown')?.classList.add('hidden');
+
+            try {
+                const res = await fetch(`/api/fundamental-moat/evaluate/${encodeURIComponent(cleanSym)}`);
+                if (!res.ok) throw new Error('Evaluation request failed');
+                const asset = await res.json();
+                if (asset.error) throw new Error(asset.error);
+
+                // Prepend to evaluatedMoatAssets
+                evaluatedMoatAssets = evaluatedMoatAssets.filter(x => (x.ticker || x.symbol || '').toUpperCase().replace('.NS', '') !== cleanSym);
+                evaluatedMoatAssets.unshift(asset);
+
+                // Re-render UI and highlight
+                renderMoatRadarUI(cleanSym);
+
+                if (banner && msg) {
+                    const isPos = (asset.margin_of_safety_pct || 0) >= 0;
+                    banner.className = `px-3.5 py-2 rounded-xl text-xs font-mono flex items-center justify-between ${isPos ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-500/40 text-amber-300'}`;
+                    msg.innerHTML = `<span>✓ Evaluated <b>${asset.name} (${cleanSym})</b>: Blended Fair Value <b>${formatINR(asset.blended_fair_value)}</b> vs LTP <b>${formatINR(asset.ltp)}</b> → <b>${isPos ? '+' : ''}${asset.margin_of_safety_pct.toFixed(1)}% MoS</b> (${asset.action_rating})</span>`;
+                    if (detail) detail.innerHTML = `<button onclick="auditInScorecard('${cleanSym}')" class="underline hover:text-white flex items-center gap-1 font-bold">Audit in 18-Pt Scorecard →</button>`;
+                    if (window.lucide) lucide.createIcons();
+                }
+            } catch (err) {
+                console.error('Error evaluating moat:', err);
+                if (banner && msg) {
+                    banner.className = 'px-3.5 py-2 rounded-xl text-xs font-mono flex items-center justify-between bg-rose-500/15 border border-rose-500/40 text-rose-300';
+                    msg.innerHTML = `<span>⚠ Could not evaluate valuation for <b>${cleanSym}</b>: ${err.message}</span>`;
+                    if (detail) detail.innerText = '';
+                }
+            }
+        }
+
+        function onMoatSelectChange() {
+            const sel = document.getElementById('moatSecuritySelect');
+            if (sel && sel.value) {
+                evaluateAndShowMoat(sel.value);
+            }
+        }
+
+        function evaluateMoatFromInput() {
+            const input = document.getElementById('moatSearchInput');
+            if (input && input.value) {
+                evaluateAndShowMoat(input.value.trim());
+            }
+        }
+
+        function handleMoatSearchInput(val) {
+            if (allUniverseStocks.length === 0) {
+                loadUniverseStocks().then(st => renderAutocompleteMatches(st, val, 'moatSearchDropdown', 'evaluateAndShowMoat'));
+            } else {
+                renderAutocompleteMatches(allUniverseStocks, val, 'moatSearchDropdown', 'evaluateAndShowMoat');
+            }
+        }
+
+        function handleMoatSearchKeyDown(e) {
+            if (e.key === 'Enter') {
+                const val = document.getElementById('moatSearchInput')?.value;
+                if (val) evaluateAndShowMoat(val);
+            }
+            if (e.key === 'Escape') {
+                document.getElementById('moatSearchDropdown')?.classList.add('hidden');
+            }
+        }
+
+        function resetMoatRadarTable() {
+            evaluatedMoatAssets = [];
+            const banner = document.getElementById('moatEvalStatusBanner');
+            if (banner) banner.classList.add('hidden');
+            const sel = document.getElementById('moatSecuritySelect');
+            if (sel) sel.value = '';
+            const inp = document.getElementById('moatSearchInput');
+            if (inp) inp.value = '';
+            renderMoatRadarUI();
+        }
+
+        function populateMoatSecurityDropdown(stocks) {
+            const sel = document.getElementById('moatSecuritySelect');
+            if (!sel || !stocks || stocks.length === 0) return;
+
+            const currentVal = sel.value || '';
+            const curatedList = [
+                { ticker: 'COALINDIA', note: 'Monthly Rec Buy • Deep Value (+60% MoS)' },
+                { ticker: 'ONGC', note: 'Monthly Rec Buy • Deep Value (+68% MoS)' },
+                { ticker: 'INDUSINDBK', note: 'Monthly Rec Buy • Banking Value (+18% MoS)' },
+                { ticker: 'TCS', note: 'Core Bluechip • Wide Moat (+27% MoS)' },
+                { ticker: 'HDFCBANK', note: 'Core Bluechip • Wide Moat (+21% MoS)' },
+                { ticker: 'CDSL', note: 'Monopoly Toll-Gate (+16% MoS)' },
+                { ticker: 'TITAN', note: 'Consumer Trust Halo (Moat 92)' },
+                { ticker: 'POLYCAB', note: 'Scale & Cables Leader (Moat 100)' },
+                { ticker: 'INFY', note: 'IT Services Leader (Moat 88)' },
+                { ticker: 'ANGELONE', note: 'Momentum Outlier Check' }
+            ];
+
+            let html = '<option value="">-- Quick Select from 350+ Universe --</option>';
+            html += '<optgroup label="⭐ Core Recommendations & Sovereign Moats">';
+            curatedList.forEach(item => {
+                const s = stocks.find(x => x.ticker === item.ticker);
+                const name = s ? s.name : item.ticker;
+                html += `<option value="${item.ticker}">${name} (${item.ticker}) • ${item.note}</option>`;
+            });
+            html += '</optgroup>';
+
+            html += '<optgroup label="🏛️ All 350+ NSE Securities">';
+            const sorted = [...stocks].sort((a, b) => a.name.localeCompare(b.name));
+            sorted.forEach(s => {
+                html += `<option value="${s.ticker}">${s.name} (${s.ticker}) • ${s.cap_tier} (${s.sector})</option>`;
+            });
+            html += '</optgroup>';
+
+            sel.innerHTML = html;
+            if (currentVal) sel.value = currentVal;
         }
 
 
