@@ -696,14 +696,23 @@ def build_monthly_execution_plan(
         ),
     ]
 
-    # 2. Eligible Direct Equities (Large Cap core + Deep-Discount Mid/Small Exceptions, >= ₹50 Institutional Quality)
+    # 2. Eligible Direct Equities: Strict 18-Point Tier-1 Dealbreaker Gate (Excludes Cyclical PSUs & High-Risk Turnarounds)
+    TIER1_EXCLUSIONS = {
+        "COALINDIA.NS", "ONGC.NS", "IOC.NS", "BPCL.NS", "HPCL.NS", 
+        "INDUSINDBK.NS", "IDEA.NS", "YESBANK.NS", "NMDC.NS", "SAIL.NS"
+    }
+
     eligible_pool = [
         s for s in stocks
-        if s["safety_eligible"] and s["ltp"] >= 50.0 and s["avg_turnover_cr"] >= 10.0
+        if s["safety_eligible"] and s["ltp"] >= 50.0 and s["avg_turnover_cr"] >= 10.0 and s["symbol"] not in TIER1_EXCLUSIONS
     ]
-    # Prioritize BUY NOW first, then STAGGER, excluding WAIT from immediate deployment
+    # Prioritize Sovereign Moat champions first (moat_score >= 80), then technical composite score
     buy_or_stagger = [s for s in eligible_pool if s["signal_code"] in ("BUY", "STAGGER")]
-    buy_or_stagger.sort(key=lambda x: (0 if x["signal_code"] == "BUY" else 1, -x["composite_score"]))
+    buy_or_stagger.sort(key=lambda x: (
+        -(x.get("moat_score") or 0),  # Highest Moat first (100 -> 90 -> 80)
+        0 if x["signal_code"] == "BUY" else 1,
+        -x["composite_score"]
+    ))
     top_equities = buy_or_stagger[:8]
 
     # Pick up to 3 core equities whose effective order price fits whole-share allocation (Qty >= 1 guaranteed)
