@@ -5260,46 +5260,48 @@
         function renderExecutiveEodCard() {
             if (!execSummaryData) return;
             const e = execSummaryData;
+            const safeF = (val, dec = 2) => (val != null && !isNaN(val) ? Number(val).toFixed(dec) : '0.00');
 
             const dH = document.getElementById('eodDateHeader');
-            if (dH) dH.innerText = `📅 EOD Briefing (${e.date_ist} | Market Closed 15:30 IST)`;
+            if (dH) dH.innerText = `📅 EOD Briefing (${e.date_ist || 'Live'} | Market Closed 15:30 IST)`;
 
             const nwEl = document.getElementById('eodNetWorth');
-            if (nwEl) nwEl.innerText = formatINR(e.portfolio_net_worth);
+            if (nwEl) nwEl.innerText = formatINR(e.portfolio_net_worth || 0);
 
             const pnlEl = document.getElementById('eodNetPnl');
             if (pnlEl) {
-                const isP = e.total_net_pnl >= 0;
-                pnlEl.innerText = `${isP ? '+' : ''}${formatINR(e.total_net_pnl)} (${isP ? '+' : ''}${e.total_net_pnl_pct.toFixed(2)}%)`;
+                const isP = (e.total_net_pnl || 0) >= 0;
+                pnlEl.innerText = `${isP ? '+' : ''}${formatINR(e.total_net_pnl || 0)} (${isP ? '+' : ''}${safeF(e.total_net_pnl_pct, 2)}%)`;
                 pnlEl.className = `text-[10px] ${isP ? 'text-emerald-400' : 'text-rose-400'}`;
             }
 
             const winEl = document.getElementById('eodBenchWinRate');
-            if (winEl) winEl.innerText = `${e.universe_bench_win_rate.toFixed(1)}%`;
+            if (winEl) winEl.innerText = `${safeF(e.universe_bench_win_rate, 1)}%`;
 
             const statsEl = document.getElementById('eodBenchStats');
-            if (statsEl) statsEl.innerText = `${e.universe_target_hits} Hits / ${e.universe_stop_losses} Stops (${e.universe_bench_tracked} Tracked)`;
+            if (statsEl) statsEl.innerText = `${e.universe_target_hits || 0} Hits / ${e.universe_stop_losses || 0} Stops (${e.universe_bench_tracked || 0} Tracked)`;
 
             const aEl = document.getElementById('eodAlphaNifty');
             if (aEl) {
-                const isA = e.universe_bench_alpha_vs_nifty >= 0;
-                aEl.innerText = `${isA ? '+' : ''}${e.universe_bench_alpha_vs_nifty.toFixed(2)}%`;
+                const isA = (e.universe_bench_alpha_vs_nifty || 0) >= 0;
+                aEl.innerText = `${isA ? '+' : ''}${safeF(e.universe_bench_alpha_vs_nifty, 2)}%`;
                 aEl.className = `text-base font-black mt-0.5 block ${isA ? 'text-cyan-400' : 'text-amber-400'}`;
             }
 
             const ddEl = document.getElementById('eodDrawdown');
-            if (ddEl) ddEl.innerText = `-${e.current_drawdown_pct.toFixed(2)}%`;
+            if (ddEl) ddEl.innerText = `-${safeF(e.current_drawdown_pct, 2)}%`;
 
             const ddStatEl = document.getElementById('eodDrawdownStatus');
-            if (ddStatEl) ddStatEl.innerText = e.drawdown_status;
+            if (ddStatEl) ddStatEl.innerText = e.drawdown_status || 'Capital Safe';
 
             const swEl = document.getElementById('eodWaterfallSwept');
-            if (swEl) swEl.innerText = formatINR(e.one_way_waterfall_swept_inr);
+            if (swEl) swEl.innerText = formatINR(e.one_way_waterfall_swept_inr || 0);
 
             const nEl = document.getElementById('eodNoiseTier');
             if (nEl) {
-                nEl.innerText = e.noise_filter_status.includes('TIER 1') ? 'TIER 1 (<5% NOISE)' : (e.noise_filter_status.includes('TIER 2') ? 'TIER 2 (WATCHLIST)' : 'TIER 3 (DEFECT)');
-                nEl.className = `text-xs font-bold mt-1 block ${e.noise_filter_status.includes('TIER 1') ? 'text-emerald-400' : (e.noise_filter_status.includes('TIER 2') ? 'text-amber-400' : 'text-rose-400')}`;
+                const ns = e.noise_filter_status || '';
+                nEl.innerText = ns.includes('TIER 1') ? 'TIER 1 (<5% NOISE)' : (ns.includes('TIER 2') ? 'TIER 2 (WATCHLIST)' : 'TIER 3 (DEFECT)');
+                nEl.className = `text-xs font-bold mt-1 block ${ns.includes('TIER 1') ? 'text-emerald-400' : (ns.includes('TIER 2') ? 'text-amber-400' : 'text-rose-400')}`;
             }
         }
 
