@@ -947,6 +947,55 @@ def get_nse_screener(
         "stocks": filtered[:limit],
     }
 
+@app.get("/api/universe/stocks")
+def get_universe_stocks(q: str = Query("")):
+    """
+    Returns the comprehensive list of 350+ NSE/BSE securities for instant search & autocomplete.
+    Includes ticker, clean name, sector, cap tier, LTP, 52W discount, and zone signals.
+    """
+    meta = screener_engine.load_universe_metadata()
+    snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+    stock_map = {s["ticker"]: s for s in snap.get("stocks", [])}
+    
+    q_clean = (q or "").strip().upper()
+    results = []
+    for m in meta:
+        tk = m.get("ticker", "")
+        sn = stock_map.get(tk, {})
+        name = m.get("name", tk)
+        sector = m.get("sector", "Diversified")
+        symbol = m.get("symbol", f"{tk}.NS")
+        
+        if q_clean:
+            match_tk = q_clean in tk.upper()
+            match_nm = q_clean in name.upper()
+            match_sc = q_clean in sector.upper()
+            match_sy = q_clean in symbol.upper()
+            if not (match_tk or match_nm or match_sc or match_sy):
+                continue
+                
+        results.append({
+            "symbol": symbol,
+            "ticker": tk,
+            "name": name,
+            "sector": sector,
+            "cap_tier": m.get("cap_tier", "Large Cap"),
+            "indices": m.get("indices", []),
+            "ltp": sn.get("ltp"),
+            "ath_discount_pct": sn.get("ath_discount_pct"),
+            "zone_signal": sn.get("zone_signal", "INSPECT"),
+            "signal_code": sn.get("signal_code", "WAIT"),
+            "s1": sn.get("s1"),
+            "r1": sn.get("r1"),
+            "composite_score": sn.get("composite_score", 0),
+            "safety_eligible": sn.get("safety_eligible", True)
+        })
+    
+    return {
+        "total": len(results),
+        "stocks": results
+    }
+
 @app.get("/api/scorecard/{symbol}")
 def get_scorecard(symbol: str, refresh: bool = False):
     port_data = CACHE.get("portfolio")
