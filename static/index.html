@@ -1394,6 +1394,10 @@
                         <i data-lucide="microscope" class="w-3.5 h-3.5"></i>
                         🔬 Tier 4: Scientific Edge & 5-Gap Validation Suite
                     </button>
+                    <button onclick="switchTestingSubView('tracker')" id="btnTlabSubTracker" class="px-4 py-2 rounded-xl text-xs font-bold bg-dark-900 text-purple-300 border border-purple-500/40 hover:text-white hover:bg-purple-500/10 transition flex items-center gap-2">
+                        <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
+                        🎯 Tier 5: 350+ Performance vs Thesis Gap Tracker
+                    </button>
                 </div>
                 <span class="text-xs text-slate-400 font-mono" id="tLabMasterSyncTime">Last Evaluated: Live Feed Active</span>
             </div>
@@ -2133,6 +2137,262 @@
                                 Strategy demonstrates an average alpha of <b>+21.73%</b> across extreme shock regimes. When the benchmark plummeted -38.4% during the Covid-19 liquidity shock, the Pillar 9 Drawdown Shield halted entries at -3.5%, preserving <b>₹9,65,000</b> in hard capital while retail buy-and-hold was devastated.
                             </p>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SUB-VIEW 5: 350+ PERFORMANCE VS THESIS ALPHA GAP TRACKER ==================== -->
+            <div id="subviewTlabTracker" class="space-y-6 hidden">
+                <!-- Header Diagnostic Banner -->
+                <div class="glass-panel p-6 rounded-2xl border border-purple-500/40 bg-gradient-to-r from-purple-950/40 via-dark-900 to-indigo-950/30 shadow-2xl">
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse"></span>
+                                <span class="text-xs font-bold uppercase tracking-widest text-purple-400">🎯 Universe Alpha Gap Intelligence</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">350+ Monitored Securities</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">18-Point Audit + 100-Scorecard vs 1Y Return</span>
+                            </div>
+                            <h2 class="text-2xl font-black text-white">🎯 350+ Stock Performance vs Thesis Alpha Gap Tracker</h2>
+                            <p class="text-xs text-slate-300 mt-1 max-w-4xl leading-relaxed">
+                                Systematically cross-examines all 350+ securities to uncover the <b>Alpha Gap</b> between fundamental business quality (18-Point Audit &amp; Moat Score) and actual 1-Year Market Returns. 
+                                Unveils why momentum cyclicals (e.g. <b>Angel One</b>) can surge in bull runs while failing core gates, and why high-moat compounders (e.g. <b>TCS</b>) compress before explosive multi-year re-ratings.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="loadAlphaGapTrackerData(true)" class="px-3.5 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-500/40 font-bold text-xs flex items-center gap-2 shadow-lg transition">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                Refresh Alpha Gap Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Diagnostic Quadrants Pulse Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Card 1: Coiled Springs -->
+                    <div onclick="setTrackerQuadrant('COILED_SPRING')" class="glass-panel p-5 rounded-2xl border border-amber-500/40 bg-gradient-to-br from-amber-950/20 via-dark-900 to-amber-950/10 cursor-pointer hover:border-amber-400 transition-all hover:scale-[1.01] shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
+                                ⏳ COILED SPRINGS
+                            </span>
+                            <span id="trackerCoiledCount" class="text-2xl font-black text-amber-400 font-mono">26</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mt-2">Deep-Value Compounding Bargains</h4>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                            High Moat &amp; 18-Pt Score (<span id="trackerAvgCoiledScore" class="text-amber-300 font-bold">70.5</span>) trading at severe discount (<span id="trackerAvgCoiledDisc" class="text-amber-300 font-bold">-18.4%</span> off 52W High).
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500 font-bold uppercase">Stance:</span>
+                            <span class="text-amber-400 font-bold font-mono">85% CORE ACCUMULATE</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Momentum Outliers (The Angel One Paradox) -->
+                    <div onclick="setTrackerQuadrant('MOMENTUM_OUTLIER')" class="glass-panel p-5 rounded-2xl border border-purple-500/40 bg-gradient-to-br from-purple-950/20 via-dark-900 to-purple-950/10 cursor-pointer hover:border-purple-400 transition-all hover:scale-[1.01] shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">
+                                ⚡ MOMENTUM OUTLIERS
+                            </span>
+                            <span id="trackerMomentumCount" class="text-2xl font-black text-purple-400 font-mono">90</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mt-2">The Angel One Paradox Class</h4>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                            Surging 1Y Return (<span id="trackerAvgMomentumRet" class="text-purple-300 font-bold">+53.5%</span>) despite failing 18-Point Dealbreakers or low score (<span id="trackerAvgMomentumScore" class="text-purple-300 font-bold">42.3</span>).
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500 font-bold uppercase">Stance:</span>
+                            <span class="text-purple-400 font-bold font-mono">15% SATELLITE ONLY</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Proven Sovereigns -->
+                    <div onclick="setTrackerQuadrant('PROVEN_SOVEREIGN')" class="glass-panel p-5 rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/20 via-dark-900 to-emerald-950/10 cursor-pointer hover:border-emerald-400 transition-all hover:scale-[1.01] shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+                                🏆 PROVEN SOVEREIGNS
+                            </span>
+                            <span id="trackerSovereignCount" class="text-2xl font-black text-emerald-400 font-mono">4</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mt-2">Aligned Core Compounders</h4>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                            High fundamental score (Score &ge; 65, Moat &ge; 75) where market returns are confirmed and in sync with intrinsic business growth.
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500 font-bold uppercase">Stance:</span>
+                            <span class="text-emerald-400 font-bold font-mono">HOLD &amp; COMPOUND</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Value Traps Avoided -->
+                    <div onclick="setTrackerQuadrant('VALUE_TRAP')" class="glass-panel p-5 rounded-2xl border border-rose-500/40 bg-gradient-to-br from-rose-950/20 via-dark-900 to-rose-950/10 cursor-pointer hover:border-rose-400 transition-all hover:scale-[1.01] shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">
+                                ⚠️ VALUE TRAPS AVOIDED
+                            </span>
+                            <span id="trackerTrapCount" class="text-2xl font-black text-rose-400 font-mono">230</span>
+                        </div>
+                        <h4 class="text-xs font-bold text-white uppercase tracking-wider mt-2">Capital Shielded by Audit Gates</h4>
+                        <p class="text-[11px] text-slate-400 mt-1 leading-snug">
+                            Low-conviction businesses with sluggish or negative market returns. 18-Point Dealbreaker rules successfully prevented capital destruction.
+                        </p>
+                        <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500 font-bold uppercase">Stance:</span>
+                            <span class="text-rose-400 font-bold font-mono">CAPITAL SHIELDED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spotlight Comparative Case Study: The Angel One Paradox vs TCS Coiled Spring -->
+                <div class="glass-panel p-5 rounded-2xl border border-slate-800 bg-dark-900/80 shadow-xl">
+                    <div class="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-800">
+                        <i data-lucide="split" class="w-4 h-4 text-amber-400"></i>
+                        <h3 class="text-sm font-black text-white uppercase tracking-wider">🔬 Case Study Spotlight: Deconstructing the "Angel One Paradox" vs "TCS Coiled Spring"</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Left: Angel One -->
+                        <div class="p-4 rounded-xl bg-purple-950/20 border border-purple-500/30">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-extrabold text-white text-base">Angel One Ltd.</span>
+                                    <span class="text-xs font-mono text-purple-300">(ANGELONE.NS)</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/30 text-purple-200 border border-purple-500/40">⚡ MOMENTUM OUTLIER</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 my-2.5 text-center font-mono">
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">Thesis Score</span>
+                                    <span class="text-sm font-bold text-rose-400">20.1 / 100</span>
+                                </div>
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">1Y Market Return</span>
+                                    <span class="text-sm font-bold text-emerald-400">+39.3%</span>
+                                </div>
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">Alpha Gap</span>
+                                    <span class="text-sm font-bold text-purple-400">+54.3%</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed mt-2">
+                                <b>Why the Gap Exists:</b> Angel One operates in a high-beta retail trading boom with extreme operating leverage. However, its volatile cyclical earnings, lack of a pricing moat, and regulatory fee caps cause it to fail conservative 18-point criteria.
+                            </p>
+                            <div class="mt-2.5 p-2 rounded bg-purple-900/30 border border-purple-500/20 text-[10px] text-purple-200">
+                                ⚖️ <b>Fiduciary Law:</b> Permitted strictly as a <b>15% Breakout Satellite</b> with a tight trailing stop-loss. <b>STRICTLY BARRED</b> from the 85% Core allocation to protect lifelong retirement capital.
+                            </div>
+                        </div>
+
+                        <!-- Right: TCS -->
+                        <div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-extrabold text-white text-base">Tata Consultancy Services</span>
+                                    <span class="text-xs font-mono text-amber-300">(TCS.NS)</span>
+                                </div>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/30 text-amber-200 border border-amber-500/40">⏳ COILED SPRING</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 my-2.5 text-center font-mono">
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">Thesis Score</span>
+                                    <span class="text-sm font-bold text-emerald-400">77.2 / 100</span>
+                                </div>
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">1Y Market Return</span>
+                                    <span class="text-sm font-bold text-rose-400">-14.4%</span>
+                                </div>
+                                <div class="p-2 rounded bg-dark-900 border border-slate-800">
+                                    <span class="text-[9px] text-slate-400 block uppercase font-sans">Alpha Gap</span>
+                                    <span class="text-sm font-bold text-amber-400">-28.0%</span>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed mt-2">
+                                <b>Why the Gap Exists:</b> Global IT discretionary spending pause and FII selling compressed valuations to -21.3% off 52W High. Yet TCS retains pristine balance sheet safety, 90/100 Moat, and 45%+ ROCE.
+                            </p>
+                            <div class="mt-2.5 p-2 rounded bg-amber-900/30 border border-amber-500/20 text-[10px] text-amber-200">
+                                💎 <b>Fiduciary Law:</b> Prime <b>85% Core Accumulation</b> candidate. Negative alpha gap marks deep margin-of-safety at S1 structural demand (₹2,500). Accumulate aggressively for 5Y compounding.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Filters & Search Toolbar -->
+                <div class="glass-panel p-4 rounded-xl border border-slate-800 bg-dark-900/60 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Quadrant Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-1.5" id="trackerQuadrantFilterGroup">
+                        <button onclick="setTrackerQuadrant('ALL')" id="qbtn-ALL" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-dark-950 transition">
+                            All (350)
+                        </button>
+                        <button onclick="setTrackerQuadrant('COILED_SPRING')" id="qbtn-COILED_SPRING" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-800 text-amber-400 border border-amber-500/30 hover:bg-dark-700 transition">
+                            ⏳ Coiled Springs (<span id="pillCoiledCount">26</span>)
+                        </button>
+                        <button onclick="setTrackerQuadrant('MOMENTUM_OUTLIER')" id="qbtn-MOMENTUM_OUTLIER" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-800 text-purple-400 border border-purple-500/30 hover:bg-dark-700 transition">
+                            ⚡ Momentum Outliers (<span id="pillMomentumCount">90</span>)
+                        </button>
+                        <button onclick="setTrackerQuadrant('PROVEN_SOVEREIGN')" id="qbtn-PROVEN_SOVEREIGN" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-800 text-emerald-400 border border-emerald-500/30 hover:bg-dark-700 transition">
+                            🏆 Proven Sovereigns (<span id="pillSovereignCount">4</span>)
+                        </button>
+                        <button onclick="setTrackerQuadrant('VALUE_TRAP')" id="qbtn-VALUE_TRAP" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-800 text-rose-400 border border-rose-500/30 hover:bg-dark-700 transition">
+                            ⚠️ Value Traps (<span id="pillTrapCount">230</span>)
+                        </button>
+                    </div>
+
+                    <!-- Secondary Filters: Cap, Sort, Search -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="trackerCapSelect" onchange="applyTrackerFilters()" class="bg-dark-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                            <option value="ALL">All Market Caps</option>
+                            <option value="Large Cap">Large Cap</option>
+                            <option value="Mid Cap">Mid Cap</option>
+                            <option value="Small Cap">Small Cap</option>
+                        </select>
+
+                        <select id="trackerSortSelect" onchange="applyTrackerFilters()" class="bg-dark-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                            <option value="alpha_gap_desc">Sort by Alpha Gap (Highest First)</option>
+                            <option value="alpha_gap_asc">Sort by Alpha Gap (Lowest First - Coiled)</option>
+                            <option value="return_1y_desc">Sort by 1Y Return (Highest First)</option>
+                            <option value="thesis_score_desc">Sort by Thesis Score (Highest First)</option>
+                            <option value="discount_desc">Sort by 52W Discount (Deepest First)</option>
+                        </select>
+
+                        <div class="relative">
+                            <input type="text" id="trackerSearchInput" oninput="applyTrackerFilters()" placeholder="Search stock or sector..." class="bg-dark-800 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 w-52">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2.5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 350+ Universe Alpha Gap Table -->
+                <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-dark-900/90 text-slate-400 font-mono text-[10px] uppercase border-b border-slate-800 tracking-wider">
+                                <tr>
+                                    <th class="py-3 px-3 w-10 text-center">#</th>
+                                    <th class="py-3 px-3">Security &amp; Sector</th>
+                                    <th class="py-3 px-3">Cap Tier</th>
+                                    <th class="py-3 px-3 text-right">LTP (₹)</th>
+                                    <th class="py-3 px-3 text-right">52W High &amp; Disc</th>
+                                    <th class="py-3 px-3 text-center">Thesis Score</th>
+                                    <th class="py-3 px-3 text-right">1Y Return</th>
+                                    <th class="py-3 px-3 text-right">Alpha Gap</th>
+                                    <th class="py-3 px-3 text-center">Quadrant</th>
+                                    <th class="py-3 px-3">Fiduciary Stance</th>
+                                    <th class="py-3 px-3 text-center">Audit</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trackerTableBody" class="divide-y divide-slate-800/60 font-sans">
+                                <tr>
+                                    <td colspan="11" class="text-center py-12 text-slate-500">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <span class="inline-block w-4 h-4 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></span>
+                                            Loading 350+ Universe Performance vs Thesis Alpha Gap Data...
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-3 bg-dark-900/60 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <span>Showing <b id="trackerVisibleCount" class="text-white">0</b> of <b id="trackerTotalCount" class="text-white">350</b> securities</span>
+                        <span id="trackerLastSyncLabel">Empirical Cache Synchronized</span>
                     </div>
                 </div>
             </div>
@@ -4286,7 +4546,8 @@
                 portfolio: { btn: 'btnTlabSubPortfolio', sub: 'subviewTlabPortfolio' },
                 universe: { btn: 'btnTlabSubUniverse', sub: 'subviewTlabUniverse' },
                 backtest: { btn: 'btnTlabSubBacktest', sub: 'subviewTlabBacktest' },
-                scientific: { btn: 'btnTlabSubScientific', sub: 'subviewTlabScientific' }
+                scientific: { btn: 'btnTlabSubScientific', sub: 'subviewTlabScientific' },
+                tracker: { btn: 'btnTlabSubTracker', sub: 'subviewTlabTracker' }
             };
 
             Object.entries(views).forEach(([k, v]) => {
@@ -4305,7 +4566,247 @@
                 loadInstitutionalSuite();
             } else if (viewId === 'scientific' && institutionalSuiteData) {
                 renderInstitutionalSuiteUI(institutionalSuiteData);
+            } else if (viewId === 'tracker') {
+                if (!alphaGapTrackerData) {
+                    loadAlphaGapTrackerData();
+                } else {
+                    renderAlphaGapTrackerUI();
+                }
             }
+        }
+
+        // ==================== TIER 5: 350+ PERFORMANCE VS THESIS ALPHA GAP TRACKER JS ====================
+        let alphaGapTrackerData = null;
+        let currentTrackerQuadrant = 'ALL';
+        let currentTrackerCap = 'ALL';
+        let currentTrackerSort = 'alpha_gap_desc';
+        let currentTrackerSearch = '';
+
+        async function loadAlphaGapTrackerData(forceSync = false) {
+            const tbody = document.getElementById('trackerTableBody');
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-12 text-slate-500"><div class="flex items-center justify-center gap-2"><span class="inline-block w-4 h-4 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></span> Synchronizing 350+ securities across 18-Point Thesis & 1Y Returns...</div></td></tr>`;
+            }
+            try {
+                const res = await fetch('/api/testing-lab/alpha-gap-tracker');
+                const data = await res.json();
+                alphaGapTrackerData = data;
+
+                // Update summary stats
+                const s = data.summary || {};
+                const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+                setTxt('trackerCoiledCount', s.coiled_springs ?? '--');
+                setTxt('trackerMomentumCount', s.momentum_outliers ?? '--');
+                setTxt('trackerSovereignCount', s.proven_sovereigns ?? '--');
+                setTxt('trackerTrapCount', s.value_traps ?? '--');
+
+                setTxt('pillCoiledCount', s.coiled_springs ?? '--');
+                setTxt('pillMomentumCount', s.momentum_outliers ?? '--');
+                setTxt('pillSovereignCount', s.proven_sovereigns ?? '--');
+                setTxt('pillTrapCount', s.value_traps ?? '--');
+
+                setTxt('trackerAvgCoiledScore', s.avg_coiled_score ?? '--');
+                setTxt('trackerAvgCoiledDisc', (s.avg_coiled_discount ? `-${s.avg_coiled_discount}%` : '--'));
+                setTxt('trackerAvgMomentumRet', (s.avg_momentum_return ? `+${s.avg_momentum_return}%` : '--'));
+                setTxt('trackerAvgMomentumScore', s.avg_momentum_score ?? '--');
+
+                const syncEl = document.getElementById('trackerLastSyncLabel');
+                if (syncEl) syncEl.innerText = `Synchronized at ${data.updated_at || 'Just Now'}`;
+
+                renderAlphaGapTrackerUI();
+            } catch (err) {
+                console.error('Error loading alpha gap tracker:', err);
+                if (tbody) {
+                    tbody.innerHTML = `<tr><td colspan="11" class="text-center py-8 text-rose-400 font-mono">Failed to load Alpha Gap Tracker data: ${err.message}</td></tr>`;
+                }
+            }
+        }
+
+        function setTrackerQuadrant(quadrant) {
+            currentTrackerQuadrant = quadrant;
+            const buttons = ['ALL', 'COILED_SPRING', 'MOMENTUM_OUTLIER', 'PROVEN_SOVEREIGN', 'VALUE_TRAP'];
+            buttons.forEach(q => {
+                const btn = document.getElementById(`qbtn-${q}`);
+                if (!btn) return;
+                if (q === quadrant) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-dark-950 shadow transition';
+                } else {
+                    const colorClasses = {
+                        ALL: 'text-slate-300 border-slate-700',
+                        COILED_SPRING: 'text-amber-400 border-amber-500/30',
+                        MOMENTUM_OUTLIER: 'text-purple-400 border-purple-500/30',
+                        PROVEN_SOVEREIGN: 'text-emerald-400 border-emerald-500/30',
+                        VALUE_TRAP: 'text-rose-400 border-rose-500/30'
+                    };
+                    btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold bg-dark-800 ${colorClasses[q] || 'text-slate-300 border-slate-700'} border hover:bg-dark-700 transition`;
+                }
+            });
+            renderAlphaGapTrackerUI();
+        }
+
+        function applyTrackerFilters() {
+            currentTrackerCap = document.getElementById('trackerCapSelect')?.value || 'ALL';
+            currentTrackerSort = document.getElementById('trackerSortSelect')?.value || 'alpha_gap_desc';
+            currentTrackerSearch = (document.getElementById('trackerSearchInput')?.value || '').trim().toLowerCase();
+            renderAlphaGapTrackerUI();
+        }
+
+        function renderAlphaGapTrackerUI() {
+            if (!alphaGapTrackerData || !alphaGapTrackerData.stocks) return;
+
+            let list = [...alphaGapTrackerData.stocks];
+
+            // 1. Filter by Quadrant
+            if (currentTrackerQuadrant !== 'ALL') {
+                list = list.filter(s => s.quadrant === currentTrackerQuadrant);
+            }
+
+            // 2. Filter by Cap Tier
+            if (currentTrackerCap !== 'ALL') {
+                list = list.filter(s => (s.cap_tier || '').toUpperCase() === currentTrackerCap.toUpperCase());
+            }
+
+            // 3. Filter by Search Query
+            if (currentTrackerSearch) {
+                list = list.filter(s =>
+                    (s.ticker || '').toLowerCase().includes(currentTrackerSearch) ||
+                    (s.name || '').toLowerCase().includes(currentTrackerSearch) ||
+                    (s.sector || '').toLowerCase().includes(currentTrackerSearch)
+                );
+            }
+
+            // 4. Sort
+            if (currentTrackerSort === 'alpha_gap_desc') {
+                list.sort((a, b) => (b.alpha_gap_pct || 0) - (a.alpha_gap_pct || 0));
+            } else if (currentTrackerSort === 'alpha_gap_asc') {
+                list.sort((a, b) => (a.alpha_gap_pct || 0) - (b.alpha_gap_pct || 0));
+            } else if (currentTrackerSort === 'return_1y_desc') {
+                list.sort((a, b) => (b.return_1y_pct || 0) - (a.return_1y_pct || 0));
+            } else if (currentTrackerSort === 'thesis_score_desc') {
+                list.sort((a, b) => (b.thesis_score || 0) - (a.thesis_score || 0));
+            } else if (currentTrackerSort === 'discount_desc') {
+                list.sort((a, b) => (b.ath_discount_pct || 0) - (a.ath_discount_pct || 0));
+            }
+
+            const tbody = document.getElementById('trackerTableBody');
+            if (!tbody) return;
+
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-10 text-slate-500 font-mono">No securities matched the selected quadrant / cap / search filters.</td></tr>`;
+                const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+                setTxt('trackerVisibleCount', '0');
+                return;
+            }
+
+            const badgeStyles = {
+                COILED_SPRING: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                MOMENTUM_OUTLIER: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+                PROVEN_SOVEREIGN: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                VALUE_TRAP: 'bg-rose-500/15 text-rose-300 border-rose-500/25'
+            };
+
+            const stanceStyles = {
+                amber: 'text-amber-400 font-semibold',
+                purple: 'text-purple-300 font-semibold',
+                emerald: 'text-emerald-400 font-semibold',
+                rose: 'text-slate-400'
+            };
+
+            const capBadge = (cap) => {
+                if (cap === 'Large Cap') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30 font-mono">Large</span>';
+                if (cap === 'Mid Cap') return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono">Mid</span>';
+                return '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30 font-mono">Small</span>';
+            };
+
+            tbody.innerHTML = list.map((s, idx) => {
+                const ret1y = s.return_1y_pct ?? 0;
+                const ret1yColor = ret1y >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                const ret1ySign = ret1y >= 0 ? '+' : '';
+
+                const gap = s.alpha_gap_pct ?? 0;
+                const gapSign = gap >= 0 ? '+' : '';
+                let gapBadgeStyle = 'text-slate-300';
+                if (gap >= 35) gapBadgeStyle = 'text-purple-300 font-bold';
+                else if (gap <= -15) gapBadgeStyle = 'text-amber-300 font-bold';
+
+                const scoreColor = s.thesis_score >= 70 ? 'text-emerald-400' : (s.thesis_score >= 55 ? 'text-amber-300' : 'text-rose-400');
+                const moatPill = s.moat_score ? `<span class="ml-1 text-[9px] px-1 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-800" title="Moat Score">M:${s.moat_score}</span>` : '';
+
+                return `
+                    <tr class="hover:bg-slate-800/40 transition">
+                        <td class="py-2.5 px-3 text-center text-slate-500 font-mono text-[11px]">${idx + 1}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-black text-white text-xs">${s.ticker}</span>
+                                ${s.is_tier1_excluded ? '<span class="text-[9px] px-1 py-0.2 rounded bg-rose-950 text-rose-300 border border-rose-800 font-mono" title="Tier-1 Dealbreaker Excluded">TIER-1 EXCLUDED</span>' : ''}
+                            </div>
+                            <div class="text-[10px] text-slate-400 truncate max-w-[170px]" title="${s.name}">${s.name}</div>
+                            <div class="text-[9px] text-slate-500">${s.sector}</div>
+                        </td>
+                        <td class="py-2.5 px-3">${capBadge(s.cap_tier)}</td>
+                        <td class="py-2.5 px-3 text-right font-mono">
+                            <div class="text-white font-bold">₹${Number(s.ltp).toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 2 })}</div>
+                            <div class="text-[10px] ${s.day_chg_pct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${s.day_chg_pct >= 0 ? '+' : ''}${s.day_chg_pct}%</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono text-[11px]">
+                            <div class="text-slate-300">₹${s.high_52w}</div>
+                            <div class="text-[10px] text-amber-400">-${s.ath_discount_pct}% off high</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center font-mono">
+                            <div class="font-black ${scoreColor} text-sm">${s.thesis_score} ${moatPill}</div>
+                            <div class="text-[9px] text-slate-500 font-sans">out of 100</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono text-xs">
+                            <div class="font-bold ${ret1yColor}">${ret1ySign}${ret1y.toFixed(1)}%</div>
+                            <div class="text-[9px] text-slate-500">6M: ${s.return_6m_pct >= 0 ? '+' : ''}${s.return_6m_pct}%</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono text-xs">
+                            <div class="${gapBadgeStyle}">${gapSign}${gap.toFixed(1)}%</div>
+                            <div class="text-[9px] text-slate-500">vs Thesis</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                            <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-black border font-mono ${badgeStyles[s.quadrant] || 'bg-slate-800 text-slate-300 border-slate-700'}">
+                                ${s.quadrant_badge}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-3 text-[11px] leading-snug">
+                            <div class="${stanceStyles[s.stance_theme] || 'text-slate-300'} font-bold">${s.stance}</div>
+                            <div class="text-[10px] text-slate-400 line-clamp-1" title="${s.fiduciary_role}">${s.fiduciary_role}</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                            <button onclick="auditStockFromTracker('${s.symbol}', '${s.ticker}')" class="px-2.5 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/40 text-[10px] font-bold font-mono transition shadow" title="Audit ${s.ticker} in 18-Point Scorecard">
+                                Audit 18-Pt
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            setTxt('trackerVisibleCount', list.length);
+            setTxt('trackerTotalCount', alphaGapTrackerData.stocks.length);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function auditStockFromTracker(symbol, ticker) {
+            const sym = (symbol || ticker || '').trim();
+            if (!sym) return;
+            switchTab('allocator');
+            setTimeout(() => {
+                const scSelect = document.getElementById('scorecardSelect');
+                if (scSelect) {
+                    scSelect.value = sym;
+                }
+                const scInput = document.getElementById('scorecardCustomInput');
+                if (scInput) {
+                    scInput.value = sym.replace('.NS', '');
+                }
+                loadScorecard(sym);
+                const targetHeader = document.getElementById('scorecardScoreBadge');
+                if (targetHeader) {
+                    targetHeader.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 120);
         }
 
         function setTestingFilter(filter) {

@@ -23,6 +23,7 @@ import yfinance as yf
 import screener_engine
 import thesis_engine
 import research_engine
+import alpha_tracker
 
 # Set stdout encoding
 try:
@@ -1099,6 +1100,28 @@ def get_institutional_suite():
     5. Macro Crisis Regime Stress-Testing (2020 Crash, 2021 Expansion, 2022 Chop)
     """
     return testing_engine.get_institutional_testing_suite()
+
+@app.get("/api/testing-lab/alpha-gap-tracker")
+def get_alpha_gap_tracker_endpoint(
+    quadrant: str = Query("ALL"),
+    cap: str = Query("ALL"),
+    sector: str = Query("ALL"),
+    q: str = Query(""),
+    sort: str = Query("alpha_gap_desc"),
+):
+    """
+    350+ Stock Performance vs Thesis Alpha Gap Tracker:
+    Tracks the empirical alpha gap between institutional 18-Point / Scorecard thesis and 1Y market returns.
+    """
+    snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+    return alpha_tracker.get_alpha_gap_snapshot(
+        screener_snap=snap,
+        quadrant_filter=quadrant,
+        cap_filter=cap,
+        sector_filter=sector,
+        query=q,
+        sort_by=sort,
+    )
 
 @app.get("/api/testing-lab/sync-cloud-ledgers")
 async def sync_cloud_ledgers_endpoint():

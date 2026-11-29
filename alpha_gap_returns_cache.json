@@ -1,0 +1,2102 @@
+{
+  "POLYCAB.NS": {
+    "ret_1y": -0.2,
+    "ret_6m": -22.76,
+    "start_1y": 7443.68,
+    "latest": 7429.0
+  },
+  "SHRIRAMFIN.NS": {
+    "ret_1y": 7.88,
+    "ret_6m": -2.82,
+    "start_1y": 856.03,
+    "latest": 923.5
+  },
+  "HINDALCO.NS": {
+    "ret_1y": 14.89,
+    "ret_6m": -19.3,
+    "start_1y": 803.36,
+    "latest": 923.0
+  },
+  "BAJAJ-AUTO.NS": {
+    "ret_1y": 17.84,
+    "ret_6m": -1.63,
+    "start_1y": 8897.29,
+    "latest": 10485.0
+  },
+  "COALINDIA.NS": {
+    "ret_1y": 9.7,
+    "ret_6m": -11.6,
+    "start_1y": 354.46,
+    "latest": 388.85
+  },
+  "JIOFIN.NS": {
+    "ret_1y": -27.19,
+    "ret_6m": -8.14,
+    "start_1y": 305.73,
+    "latest": 222.6
+  },
+  "ADANIENT.NS": {
+    "ret_1y": 17.14,
+    "ret_6m": -11.15,
+    "start_1y": 2253.99,
+    "latest": 2640.4
+  },
+  "ONGC.NS": {
+    "ret_1y": -2.17,
+    "ret_6m": -14.9,
+    "start_1y": 229.29,
+    "latest": 224.31
+  },
+  "NESTLEIND.NS": {
+    "ret_1y": 5.06,
+    "ret_6m": -7.3,
+    "start_1y": 1253.57,
+    "latest": 1317.0
+  },
+  "NTPC.NS": {
+    "ret_1y": 0.43,
+    "ret_6m": -18.05,
+    "start_1y": 318.38,
+    "latest": 319.75
+  },
+  "INFY.NS": {
+    "ret_1y": -23.19,
+    "ret_6m": 3.73,
+    "start_1y": 1498.89,
+    "latest": 1151.3
+  },
+  "ASIANPAINT.NS": {
+    "ret_1y": -11.06,
+    "ret_6m": -4.17,
+    "start_1y": 2847.6,
+    "latest": 2532.6
+  },
+  "IOC.NS": {
+    "ret_1y": -7.3,
+    "ret_6m": 1.08,
+    "start_1y": 155.57,
+    "latest": 144.21
+  },
+  "TITAN.NS": {
+    "ret_1y": 20.17,
+    "ret_6m": 13.36,
+    "start_1y": 3890.53,
+    "latest": 4675.3
+  },
+  "APARINDS.NS": {
+    "ret_1y": 55.37,
+    "ret_6m": 5.83,
+    "start_1y": 9113.86,
+    "latest": 14160.0
+  },
+  "CANBK.NS": {
+    "ret_1y": -10.76,
+    "ret_6m": 0.95,
+    "start_1y": 146.91,
+    "latest": 131.11
+  },
+  "SBILIFE.NS": {
+    "ret_1y": -7.28,
+    "ret_6m": -0.46,
+    "start_1y": 2001.72,
+    "latest": 1856.0
+  },
+  "GRASIM.NS": {
+    "ret_1y": 14.38,
+    "ret_6m": -1.14,
+    "start_1y": 2731.49,
+    "latest": 3124.2
+  },
+  "HINDUNILVR.NS": {
+    "ret_1y": -11.94,
+    "ret_6m": -1.79,
+    "start_1y": 2404.21,
+    "latest": 2117.2
+  },
+  "ENRIN.NS": {
+    "ret_1y": -0.15,
+    "ret_6m": -17.63,
+    "start_1y": 3106.58,
+    "latest": 3102.0
+  },
+  "SOLARINDS.NS": {
+    "ret_1y": 45.75,
+    "ret_6m": 4.33,
+    "start_1y": 13345.12,
+    "latest": 19450.0
+  },
+  "CUMMINSIND.NS": {
+    "ret_1y": -4.26,
+    "ret_6m": -29.65,
+    "start_1y": 4392.82,
+    "latest": 4205.5
+  },
+  "TCS.NS": {
+    "ret_1y": -14.44,
+    "ret_6m": 13.84,
+    "start_1y": 3006.83,
+    "latest": 2572.5
+  },
+  "PFC.NS": {
+    "ret_1y": -5.61,
+    "ret_6m": -21.89,
+    "start_1y": 347.27,
+    "latest": 327.8
+  },
+  "BPCL.NS": {
+    "ret_1y": -13.01,
+    "ret_6m": 0.46,
+    "start_1y": 354.69,
+    "latest": 308.55
+  },
+  "ASHOKLEY.NS": {
+    "ret_1y": -3.01,
+    "ret_6m": -5.31,
+    "start_1y": 156.13,
+    "latest": 151.42
+  },
+  "POWERINDIA.NS": {
+    "ret_1y": 42.8,
+    "ret_6m": -17.1,
+    "start_1y": 21792.8,
+    "latest": 31120.0
+  },
+  "TATASTEEL.NS": {
+    "ret_1y": -0.48,
+    "ret_6m": -22.07,
+    "start_1y": 164.73,
+    "latest": 163.94
+  },
+  "LTM.NS": {
+    "ret_1y": -26.92,
+    "ret_6m": 8.95,
+    "start_1y": 5911.04,
+    "latest": 4320.0
+  },
+  "DMART.NS": {
+    "ret_1y": -11.62,
+    "ret_6m": -14.14,
+    "start_1y": 4007.1,
+    "latest": 3541.3
+  },
+  "ADANIENSOL.NS": {
+    "ret_1y": 35.83,
+    "ret_6m": -13.19,
+    "start_1y": 984.35,
+    "latest": 1337.0
+  },
+  "WIPRO.NS": {
+    "ret_1y": -20.14,
+    "ret_6m": -3.61,
+    "start_1y": 240.53,
+    "latest": 192.1
+  },
+  "LT.NS": {
+    "ret_1y": 1.65,
+    "ret_6m": 1.51,
+    "start_1y": 4041.82,
+    "latest": 4108.5
+  },
+  "NMDC.NS": {
+    "ret_1y": -4.36,
+    "ret_6m": -25.35,
+    "start_1y": 71.06,
+    "latest": 67.96
+  },
+  "JUBLFOOD.NS": {
+    "ret_1y": -30.11,
+    "ret_6m": -0.77,
+    "start_1y": 604.93,
+    "latest": 422.8
+  },
+  "ADANIGREEN.NS": {
+    "ret_1y": 28.76,
+    "ret_6m": -10.89,
+    "start_1y": 1031.1,
+    "latest": 1327.6
+  },
+  "TATACAP.NS": {
+    "ret_1y": 4.89,
+    "ret_6m": 9.75,
+    "start_1y": 324.26,
+    "latest": 340.1
+  },
+  "HDFCLIFE.NS": {
+    "ret_1y": -24.07,
+    "ret_6m": -3.13,
+    "start_1y": 775.04,
+    "latest": 588.45
+  },
+  "BAJAJFINSV.NS": {
+    "ret_1y": -12.01,
+    "ret_6m": 2.29,
+    "start_1y": 2101.41,
+    "latest": 1849.0
+  },
+  "SIEMENS.NS": {
+    "ret_1y": 9.07,
+    "ret_6m": -6.86,
+    "start_1y": 3295.9,
+    "latest": 3595.0
+  },
+  "HYUNDAI.NS": {
+    "ret_1y": -12.54,
+    "ret_6m": 5.83,
+    "start_1y": 2293.6,
+    "latest": 2006.0
+  },
+  "AUBANK.NS": {
+    "ret_1y": 4.08,
+    "ret_6m": -1.91,
+    "start_1y": 946.23,
+    "latest": 984.85
+  },
+  "HCLTECH.NS": {
+    "ret_1y": -8.54,
+    "ret_6m": 24.57,
+    "start_1y": 1557.01,
+    "latest": 1424.1
+  },
+  "CGPOWER.NS": {
+    "ret_1y": 17.0,
+    "ret_6m": -15.17,
+    "start_1y": 677.75,
+    "latest": 793.0
+  },
+  "POWERGRID.NS": {
+    "ret_1y": 0.71,
+    "ret_6m": -9.18,
+    "start_1y": 266.31,
+    "latest": 268.2
+  },
+  "VBL.NS": {
+    "ret_1y": -8.66,
+    "ret_6m": -20.32,
+    "start_1y": 465.2,
+    "latest": 424.9
+  },
+  "HFCL.NS": {
+    "ret_1y": 141.66,
+    "ret_6m": -0.74,
+    "start_1y": 71.37,
+    "latest": 172.48
+  },
+  "HINDZINC.NS": {
+    "ret_1y": 16.94,
+    "ret_6m": -16.01,
+    "start_1y": 466.04,
+    "latest": 545.0
+  },
+  "TRENT.NS": {
+    "ret_1y": -23.17,
+    "ret_6m": 15.73,
+    "start_1y": 4259.81,
+    "latest": 3273.0
+  },
+  "INDUSINDBK.NS": {
+    "ret_1y": 11.95,
+    "ret_6m": 2.97,
+    "start_1y": 856.06,
+    "latest": 958.4
+  },
+  "MARUTI.NS": {
+    "ret_1y": -12.57,
+    "ret_6m": 4.04,
+    "start_1y": 15744.87,
+    "latest": 13765.0
+  },
+  "DALBHARAT.NS": {
+    "ret_1y": -25.93,
+    "ret_6m": -16.54,
+    "start_1y": 2007.58,
+    "latest": 1487.1
+  },
+  "HSCL.NS": {
+    "ret_1y": 23.55,
+    "ret_6m": -9.54,
+    "start_1y": 444.55,
+    "latest": 549.25
+  },
+  "TMCV.NS": {
+    "ret_1y": 24.96,
+    "ret_6m": 11.96,
+    "start_1y": 340.06,
+    "latest": 424.95
+  },
+  "GODREJIND.NS": {
+    "ret_1y": 0.08,
+    "ret_6m": -7.61,
+    "start_1y": 1047.0,
+    "latest": 1047.8
+  },
+  "JSWSTEEL.NS": {
+    "ret_1y": 14.49,
+    "ret_6m": 1.49,
+    "start_1y": 1153.97,
+    "latest": 1321.2
+  },
+  "BEL.NS": {
+    "ret_1y": 0.17,
+    "ret_6m": -1.69,
+    "start_1y": 410.74,
+    "latest": 411.45
+  },
+  "CROMPTON.NS": {
+    "ret_1y": -19.92,
+    "ret_6m": -25.92,
+    "start_1y": 263.48,
+    "latest": 211.0
+  },
+  "RELIANCE.NS": {
+    "ret_1y": -11.16,
+    "ret_6m": 2.85,
+    "start_1y": 1556.2,
+    "latest": 1382.6
+  },
+  "BSE.NS": {
+    "ret_1y": 35.04,
+    "ret_6m": -6.9,
+    "start_1y": 2921.4,
+    "latest": 3945.0
+  },
+  "M&MFIN.NS": {
+    "ret_1y": -20.2,
+    "ret_6m": -4.92,
+    "start_1y": 355.65,
+    "latest": 283.8
+  },
+  "HEXT.NS": {
+    "ret_1y": -30.75,
+    "ret_6m": -0.23,
+    "start_1y": 720.39,
+    "latest": 498.9
+  },
+  "HDFCBANK.NS": {
+    "ret_1y": -13.68,
+    "ret_6m": 14.87,
+    "start_1y": 993.08,
+    "latest": 857.25
+  },
+  "M&M.NS": {
+    "ret_1y": -5.3,
+    "ret_6m": 11.68,
+    "start_1y": 3642.94,
+    "latest": 3450.0
+  },
+  "WAAREEENER.NS": {
+    "ret_1y": -26.06,
+    "ret_6m": -23.98,
+    "start_1y": 3214.57,
+    "latest": 2377.0
+  },
+  "OFSS.NS": {
+    "ret_1y": 16.74,
+    "ret_6m": -10.19,
+    "start_1y": 7923.5,
+    "latest": 9250.0
+  },
+  "TIINDIA.NS": {
+    "ret_1y": -20.81,
+    "ret_6m": -30.09,
+    "start_1y": 2832.86,
+    "latest": 2243.2
+  },
+  "SUNDARMFIN.NS": {
+    "ret_1y": -10.01,
+    "ret_6m": -3.66,
+    "start_1y": 4637.58,
+    "latest": 4173.4
+  },
+  "ABB.NS": {
+    "ret_1y": 36.86,
+    "ret_6m": -1.05,
+    "start_1y": 5158.43,
+    "latest": 7060.0
+  },
+  "TECHM.NS": {
+    "ret_1y": 24.28,
+    "ret_6m": 28.91,
+    "start_1y": 729.75,
+    "latest": 906.95
+  },
+  "TATACONSUM.NS": {
+    "ret_1y": -1.1,
+    "ret_6m": -4.12,
+    "start_1y": 1167.82,
+    "latest": 1155.0
+  },
+  "ICICIBANK.NS": {
+    "ret_1y": 15.42,
+    "ret_6m": 26.25,
+    "start_1y": 1380.56,
+    "latest": 1593.4
+  },
+  "SBIN.NS": {
+    "ret_1y": 17.61,
+    "ret_6m": 16.13,
+    "start_1y": 955.62,
+    "latest": 1123.9
+  },
+  "BRITANNIA.NS": {
+    "ret_1y": -11.62,
+    "ret_6m": -3.49,
+    "start_1y": 5731.05,
+    "latest": 5065.0
+  },
+  "CHOLAHLDNG.NS": {
+    "ret_1y": -23.94,
+    "ret_6m": -16.33,
+    "start_1y": 1799.28,
+    "latest": 1368.5
+  },
+  "GODREJCP.NS": {
+    "ret_1y": -18.03,
+    "ret_6m": -10.99,
+    "start_1y": 1120.98,
+    "latest": 918.9
+  },
+  "ULTRACEMCO.NS": {
+    "ret_1y": 10.48,
+    "ret_6m": 9.8,
+    "start_1y": 11384.62,
+    "latest": 12578.0
+  },
+  "VMM.NS": {
+    "ret_1y": -28.99,
+    "ret_6m": -20.83,
+    "start_1y": 135.4,
+    "latest": 96.15
+  },
+  "CIPLA.NS": {
+    "ret_1y": -4.71,
+    "ret_6m": 2.48,
+    "start_1y": 1511.02,
+    "latest": 1439.9
+  },
+  "DRREDDY.NS": {
+    "ret_1y": 11.3,
+    "ret_6m": 5.42,
+    "start_1y": 1241.43,
+    "latest": 1381.7
+  },
+  "ITC.NS": {
+    "ret_1y": -20.96,
+    "ret_6m": 4.37,
+    "start_1y": 385.5,
+    "latest": 304.7
+  },
+  "TATAPOWER.NS": {
+    "ret_1y": -17.86,
+    "ret_6m": -24.37,
+    "start_1y": 389.64,
+    "latest": 320.05
+  },
+  "MUTHOOTFIN.NS": {
+    "ret_1y": -30.02,
+    "ret_6m": -21.09,
+    "start_1y": 3728.97,
+    "latest": 2609.5
+  },
+  "BDL.NS": {
+    "ret_1y": -28.1,
+    "ret_6m": -15.94,
+    "start_1y": 1498.66,
+    "latest": 1077.5
+  },
+  "TMPV.NS": {
+    "ret_1y": -27.29,
+    "ret_6m": -35.12,
+    "start_1y": 354.86,
+    "latest": 258.0
+  },
+  "APOLLOHOSP.NS": {
+    "ret_1y": 24.97,
+    "ret_6m": 10.47,
+    "start_1y": 7304.29,
+    "latest": 9128.0
+  },
+  "CMPDI.NS": {
+    "ret_1y": 21.02,
+    "ret_6m": -24.87,
+    "start_1y": 151.91,
+    "latest": 183.84
+  },
+  "GALLANTT.NS": {
+    "ret_1y": -8.98,
+    "ret_6m": -21.44,
+    "start_1y": 592.82,
+    "latest": 539.6
+  },
+  "SBICARD.NS": {
+    "ret_1y": -35.51,
+    "ret_6m": -9.51,
+    "start_1y": 877.33,
+    "latest": 565.8
+  },
+  "GODFRYPHLP.NS": {
+    "ret_1y": -37.54,
+    "ret_6m": -20.66,
+    "start_1y": 2877.09,
+    "latest": 1797.0
+  },
+  "NATCOPHARM.NS": {
+    "ret_1y": -8.96,
+    "ret_6m": -31.76,
+    "start_1y": 878.45,
+    "latest": 799.75
+  },
+  "BANKBARODA.NS": {
+    "ret_1y": -1.43,
+    "ret_6m": 4.74,
+    "start_1y": 278.88,
+    "latest": 274.9
+  },
+  "HUDCO.NS": {
+    "ret_1y": -32.7,
+    "ret_6m": -22.83,
+    "start_1y": 231.26,
+    "latest": 155.64
+  },
+  "BOSCHLTD.NS": {
+    "ret_1y": 36.27,
+    "ret_6m": 37.35,
+    "start_1y": 36082.55,
+    "latest": 49170.0
+  },
+  "MTARTECH.NS": {
+    "ret_1y": 133.25,
+    "ret_6m": -26.48,
+    "start_1y": 2486.8,
+    "latest": 5800.5
+  },
+  "BHARTIARTL.NS": {
+    "ret_1y": -1.02,
+    "ret_6m": 13.05,
+    "start_1y": 2089.31,
+    "latest": 2067.9
+  },
+  "HINDCOPPER.NS": {
+    "ret_1y": 29.15,
+    "ret_6m": -24.36,
+    "start_1y": 324.05,
+    "latest": 418.5
+  },
+  "IDBI.NS": {
+    "ret_1y": -23.57,
+    "ret_6m": 5.24,
+    "start_1y": 101.19,
+    "latest": 77.34
+  },
+  "CESC.NS": {
+    "ret_1y": -22.67,
+    "ret_6m": -28.92,
+    "start_1y": 164.74,
+    "latest": 127.39
+  },
+  "NBCC.NS": {
+    "ret_1y": -34.96,
+    "ret_6m": -23.04,
+    "start_1y": 116.1,
+    "latest": 75.51
+  },
+  "IRCTC.NS": {
+    "ret_1y": -32.88,
+    "ret_6m": -12.24,
+    "start_1y": 683.3,
+    "latest": 458.65
+  },
+  "GRSE.NS": {
+    "ret_1y": -22.59,
+    "ret_6m": -18.91,
+    "start_1y": 2769.64,
+    "latest": 2144.0
+  },
+  "MAZDOCK.NS": {
+    "ret_1y": -28.86,
+    "ret_6m": -22.66,
+    "start_1y": 2656.6,
+    "latest": 1890.0
+  },
+  "PREMIERENE.NS": {
+    "ret_1y": -17.87,
+    "ret_6m": -22.37,
+    "start_1y": 988.01,
+    "latest": 811.5
+  },
+  "GAIL.NS": {
+    "ret_1y": 4.09,
+    "ret_6m": 9.79,
+    "start_1y": 177.73,
+    "latest": 185.0
+  },
+  "NATIONALUM.NS": {
+    "ret_1y": 20.53,
+    "ret_6m": -28.52,
+    "start_1y": 252.68,
+    "latest": 304.55
+  },
+  "ANANTRAJ.NS": {
+    "ret_1y": -23.75,
+    "ret_6m": -11.87,
+    "start_1y": 586.59,
+    "latest": 447.25
+  },
+  "STLTECH.NS": {
+    "ret_1y": 480.87,
+    "ret_6m": 21.18,
+    "start_1y": 106.53,
+    "latest": 618.8
+  },
+  "ASTRAL.NS": {
+    "ret_1y": -13.94,
+    "ret_6m": -20.81,
+    "start_1y": 1466.96,
+    "latest": 1262.5
+  },
+  "LLOYDSME.NS": {
+    "ret_1y": 26.76,
+    "ret_6m": -16.2,
+    "start_1y": 1228.17,
+    "latest": 1556.8
+  },
+  "PAGEIND.NS": {
+    "ret_1y": -19.27,
+    "ret_6m": -18.23,
+    "start_1y": 38240.01,
+    "latest": 30870.0
+  },
+  "TVSMOTOR.NS": {
+    "ret_1y": 29.12,
+    "ret_6m": 33.74,
+    "start_1y": 3505.75,
+    "latest": 4526.5
+  },
+  "ADANIPOWER.NS": {
+    "ret_1y": 38.56,
+    "ret_6m": -17.54,
+    "start_1y": 148.13,
+    "latest": 205.25
+  },
+  "ADANIPORTS.NS": {
+    "ret_1y": 25.1,
+    "ret_6m": 3.48,
+    "start_1y": 1502.77,
+    "latest": 1880.0
+  },
+  "PNB.NS": {
+    "ret_1y": 20.68,
+    "ret_6m": 41.33,
+    "start_1y": 121.4,
+    "latest": 146.5
+  },
+  "HAL.NS": {
+    "ret_1y": 14.35,
+    "ret_6m": 15.21,
+    "start_1y": 4437.27,
+    "latest": 5074.0
+  },
+  "KPITTECH.NS": {
+    "ret_1y": -56.88,
+    "ret_6m": -32.06,
+    "start_1y": 1205.95,
+    "latest": 520.0
+  },
+  "BAJFINANCE.NS": {
+    "ret_1y": 5.11,
+    "ret_6m": 16.7,
+    "start_1y": 1027.48,
+    "latest": 1080.0
+  },
+  "SAMMAANCAP.NS": {
+    "ret_1y": -21.49,
+    "ret_6m": -29.57,
+    "start_1y": 155.49,
+    "latest": 122.07
+  },
+  "ZYDUSLIFE.NS": {
+    "ret_1y": 23.55,
+    "ret_6m": 6.64,
+    "start_1y": 936.41,
+    "latest": 1156.9
+  },
+  "NTPCGREEN.NS": {
+    "ret_1y": -13.44,
+    "ret_6m": -21.18,
+    "start_1y": 95.0,
+    "latest": 82.23
+  },
+  "ATGL.NS": {
+    "ret_1y": -9.17,
+    "ret_6m": -32.21,
+    "start_1y": 603.19,
+    "latest": 547.9
+  },
+  "IRFC.NS": {
+    "ret_1y": -28.46,
+    "ret_6m": -15.82,
+    "start_1y": 114.98,
+    "latest": 82.25
+  },
+  "SUNPHARMA.NS": {
+    "ret_1y": 5.91,
+    "ret_6m": 3.28,
+    "start_1y": 1793.92,
+    "latest": 1899.9
+  },
+  "BAJAJHLDNG.NS": {
+    "ret_1y": 5.97,
+    "ret_6m": 12.89,
+    "start_1y": 11043.98,
+    "latest": 11703.0
+  },
+  "TORNTPOWER.NS": {
+    "ret_1y": -11.02,
+    "ret_6m": -19.74,
+    "start_1y": 1294.95,
+    "latest": 1152.2
+  },
+  "IFCI.NS": {
+    "ret_1y": 14.01,
+    "ret_6m": -14.42,
+    "start_1y": 51.33,
+    "latest": 58.52
+  },
+  "AXISBANK.NS": {
+    "ret_1y": 7.29,
+    "ret_6m": 5.91,
+    "start_1y": 1286.31,
+    "latest": 1380.1
+  },
+  "IDEA.NS": {
+    "ret_1y": 14.24,
+    "ret_6m": -18.55,
+    "start_1y": 10.11,
+    "latest": 11.55
+  },
+  "ETERNAL.NS": {
+    "ret_1y": 19.9,
+    "ret_6m": 41.51,
+    "start_1y": 302.75,
+    "latest": 363.0
+  },
+  "RRKABEL.NS": {
+    "ret_1y": 32.6,
+    "ret_6m": -5.79,
+    "start_1y": 1378.12,
+    "latest": 1827.4
+  },
+  "MOTHERSON.NS": {
+    "ret_1y": 39.74,
+    "ret_6m": 13.6,
+    "start_1y": 115.57,
+    "latest": 161.5
+  },
+  "EICHERMOT.NS": {
+    "ret_1y": 15.55,
+    "ret_6m": 9.01,
+    "start_1y": 6926.47,
+    "latest": 8003.5
+  },
+  "TRITURBINE.NS": {
+    "ret_1y": -15.36,
+    "ret_6m": -36.48,
+    "start_1y": 537.81,
+    "latest": 455.2
+  },
+  "KEI.NS": {
+    "ret_1y": -9.12,
+    "ret_6m": -31.07,
+    "start_1y": 4130.81,
+    "latest": 3753.9
+  },
+  "VAML.NS": {
+    "ret_1y": -24.04,
+    "ret_6m": -24.04,
+    "start_1y": 487.42,
+    "latest": 370.25
+  },
+  "IDFCFIRSTB.NS": {
+    "ret_1y": 8.14,
+    "ret_6m": 21.79,
+    "start_1y": 80.26,
+    "latest": 86.8
+  },
+  "JINDALSTEL.NS": {
+    "ret_1y": 9.57,
+    "ret_6m": -6.54,
+    "start_1y": 1039.24,
+    "latest": 1138.7
+  },
+  "INDIGO.NS": {
+    "ret_1y": -4.38,
+    "ret_6m": 23.84,
+    "start_1y": 5919.0,
+    "latest": 5659.6
+  },
+  "KOTAKBANK.NS": {
+    "ret_1y": 18.68,
+    "ret_6m": 28.86,
+    "start_1y": 421.31,
+    "latest": 500.0
+  },
+  "YESBANK.NS": {
+    "ret_1y": -22.07,
+    "ret_6m": -21.79,
+    "start_1y": 22.84,
+    "latest": 17.8
+  },
+  "AVANTIFEED.NS": {
+    "ret_1y": -10.3,
+    "ret_6m": -44.59,
+    "start_1y": 792.41,
+    "latest": 710.8
+  },
+  "CHOLAFIN.NS": {
+    "ret_1y": 4.61,
+    "ret_6m": 14.15,
+    "start_1y": 1722.63,
+    "latest": 1802.0
+  },
+  "AMBUJACEM.NS": {
+    "ret_1y": -29.43,
+    "ret_6m": -15.78,
+    "start_1y": 546.0,
+    "latest": 385.3
+  },
+  "DIVISLAB.NS": {
+    "ret_1y": 78.84,
+    "ret_6m": 70.76,
+    "start_1y": 6463.85,
+    "latest": 11560.0
+  },
+  "COCHINSHIP.NS": {
+    "ret_1y": -32.41,
+    "ret_6m": -25.84,
+    "start_1y": 1665.99,
+    "latest": 1126.0
+  },
+  "VEDL.NS": {
+    "ret_1y": -51.0,
+    "ret_6m": -29.46,
+    "start_1y": 500.61,
+    "latest": 245.31
+  },
+  "PIDILITIND.NS": {
+    "ret_1y": 9.1,
+    "ret_6m": 8.48,
+    "start_1y": 1461.77,
+    "latest": 1594.8
+  },
+  "CREDITACC.NS": {
+    "ret_1y": -27.19,
+    "ret_6m": -22.46,
+    "start_1y": 1372.0,
+    "latest": 999.0
+  },
+  "JBMA.NS": {
+    "ret_1y": -23.49,
+    "ret_6m": -26.19,
+    "start_1y": 617.3,
+    "latest": 472.3
+  },
+  "APLAPOLLO.NS": {
+    "ret_1y": -12.66,
+    "ret_6m": -18.87,
+    "start_1y": 1728.24,
+    "latest": 1509.5
+  },
+  "HDFCAMC.NS": {
+    "ret_1y": 3.18,
+    "ret_6m": 1.8,
+    "start_1y": 2622.64,
+    "latest": 2706.0
+  },
+  "UNIONBANK.NS": {
+    "ret_1y": 40.87,
+    "ret_6m": 28.81,
+    "start_1y": 149.86,
+    "latest": 211.1
+  },
+  "SWIGGY.NS": {
+    "ret_1y": -53.45,
+    "ret_6m": -33.49,
+    "start_1y": 386.65,
+    "latest": 180.0
+  },
+  "MAXHEALTH.NS": {
+    "ret_1y": -7.63,
+    "ret_6m": 8.03,
+    "start_1y": 1159.74,
+    "latest": 1071.3
+  },
+  "BHARATCOAL.NS": {
+    "ret_1y": -23.31,
+    "ret_6m": -19.69,
+    "start_1y": 40.58,
+    "latest": 31.12
+  },
+  "THERMAX.NS": {
+    "ret_1y": -7.05,
+    "ret_6m": -40.46,
+    "start_1y": 2928.84,
+    "latest": 2722.3
+  },
+  "KAYNES.NS": {
+    "ret_1y": -51.11,
+    "ret_6m": -15.62,
+    "start_1y": 5573.5,
+    "latest": 2725.0
+  },
+  "FEDERALBNK.NS": {
+    "ret_1y": 41.73,
+    "ret_6m": 25.04,
+    "start_1y": 254.0,
+    "latest": 360.0
+  },
+  "OLAELEC.NS": {
+    "ret_1y": -22.65,
+    "ret_6m": -18.35,
+    "start_1y": 41.42,
+    "latest": 32.04
+  },
+  "INOXWIND.NS": {
+    "ret_1y": -60.21,
+    "ret_6m": -44.32,
+    "start_1y": 134.07,
+    "latest": 53.35
+  },
+  "KEC.NS": {
+    "ret_1y": -57.55,
+    "ret_6m": -41.12,
+    "start_1y": 688.88,
+    "latest": 292.45
+  },
+  "PIIND.NS": {
+    "ret_1y": -52.96,
+    "ret_6m": -43.39,
+    "start_1y": 3414.31,
+    "latest": 1606.0
+  },
+  "TORNTPHARM.NS": {
+    "ret_1y": 36.14,
+    "ret_6m": 11.16,
+    "start_1y": 3697.65,
+    "latest": 5034.0
+  },
+  "DLF.NS": {
+    "ret_1y": 12.43,
+    "ret_6m": 37.32,
+    "start_1y": 716.41,
+    "latest": 805.45
+  },
+  "SUZLON.NS": {
+    "ret_1y": -33.77,
+    "ret_6m": -36.76,
+    "start_1y": 54.93,
+    "latest": 36.38
+  },
+  "SAIL.NS": {
+    "ret_1y": 21.94,
+    "ret_6m": -19.39,
+    "start_1y": 134.45,
+    "latest": 163.95
+  },
+  "CGCL.NS": {
+    "ret_1y": 19.21,
+    "ret_6m": 19.94,
+    "start_1y": 190.91,
+    "latest": 227.59
+  },
+  "HBLENGINE.NS": {
+    "ret_1y": -13.28,
+    "ret_6m": -7.16,
+    "start_1y": 874.03,
+    "latest": 757.95
+  },
+  "JSWENERGY.NS": {
+    "ret_1y": -0.28,
+    "ret_6m": -19.17,
+    "start_1y": 486.35,
+    "latest": 485.0
+  },
+  "PIRAMALFIN.NS": {
+    "ret_1y": 23.88,
+    "ret_6m": -1.88,
+    "start_1y": 1564.13,
+    "latest": 1937.6
+  },
+  "INDUSTOWER.NS": {
+    "ret_1y": -3.06,
+    "ret_6m": -10.17,
+    "start_1y": 389.59,
+    "latest": 377.65
+  },
+  "REDINGTON.NS": {
+    "ret_1y": 20.83,
+    "ret_6m": 53.78,
+    "start_1y": 277.46,
+    "latest": 335.25
+  },
+  "BANDHANBNK.NS": {
+    "ret_1y": 12.34,
+    "ret_6m": -18.33,
+    "start_1y": 148.35,
+    "latest": 166.66
+  },
+  "MRPL.NS": {
+    "ret_1y": 7.41,
+    "ret_6m": 12.07,
+    "start_1y": 154.22,
+    "latest": 165.65
+  },
+  "BHARATFORG.NS": {
+    "ret_1y": 24.07,
+    "ret_6m": -8.37,
+    "start_1y": 1427.43,
+    "latest": 1771.0
+  },
+  "SUPREMEIND.NS": {
+    "ret_1y": -5.33,
+    "ret_6m": -11.0,
+    "start_1y": 3380.22,
+    "latest": 3200.0
+  },
+  "TDPOWERSYS.NS": {
+    "ret_1y": 55.64,
+    "ret_6m": -7.04,
+    "start_1y": 396.85,
+    "latest": 617.65
+  },
+  "BIOCON.NS": {
+    "ret_1y": -9.31,
+    "ret_6m": -16.14,
+    "start_1y": 399.17,
+    "latest": 362.0
+  },
+  "NETWEB.NS": {
+    "ret_1y": 23.95,
+    "ret_6m": 1.53,
+    "start_1y": 3333.22,
+    "latest": 4131.6
+  },
+  "ONESOURCE.NS": {
+    "ret_1y": -3.54,
+    "ret_6m": -14.13,
+    "start_1y": 1594.4,
+    "latest": 1538.0
+  },
+  "RECLTD.NS": {
+    "ret_1y": -14.42,
+    "ret_6m": -10.7,
+    "start_1y": 344.75,
+    "latest": 295.05
+  },
+  "BERGEPAINT.NS": {
+    "ret_1y": -17.6,
+    "ret_6m": -10.74,
+    "start_1y": 566.57,
+    "latest": 466.85
+  },
+  "NAM-INDIA.NS": {
+    "ret_1y": 22.12,
+    "ret_6m": -1.81,
+    "start_1y": 857.32,
+    "latest": 1047.0
+  },
+  "TATACOMM.NS": {
+    "ret_1y": -6.52,
+    "ret_6m": -12.4,
+    "start_1y": 1826.29,
+    "latest": 1707.3
+  },
+  "MPHASIS.NS": {
+    "ret_1y": -10.2,
+    "ret_6m": 12.26,
+    "start_1y": 2718.61,
+    "latest": 2441.2
+  },
+  "GVT&D.NS": {
+    "ret_1y": 47.51,
+    "ret_6m": -16.17,
+    "start_1y": 2889.95,
+    "latest": 4263.0
+  },
+  "TATATECH.NS": {
+    "ret_1y": 5.68,
+    "ret_6m": -0.52,
+    "start_1y": 667.3,
+    "latest": 705.2
+  },
+  "OIL.NS": {
+    "ret_1y": 7.42,
+    "ret_6m": -9.55,
+    "start_1y": 403.52,
+    "latest": 433.45
+  },
+  "SCHAEFFLER.NS": {
+    "ret_1y": -4.35,
+    "ret_6m": -12.0,
+    "start_1y": 3825.33,
+    "latest": 3658.9
+  },
+  "LTF.NS": {
+    "ret_1y": -9.41,
+    "ret_6m": -1.88,
+    "start_1y": 305.11,
+    "latest": 276.4
+  },
+  "ALKEM.NS": {
+    "ret_1y": -8.9,
+    "ret_6m": -5.73,
+    "start_1y": 5630.95,
+    "latest": 5130.0
+  },
+  "LUPIN.NS": {
+    "ret_1y": -1.97,
+    "ret_6m": -10.8,
+    "start_1y": 2056.49,
+    "latest": 2016.0
+  },
+  "FSL.NS": {
+    "ret_1y": -16.93,
+    "ret_6m": 7.33,
+    "start_1y": 342.38,
+    "latest": 284.4
+  },
+  "ICICIAMC.NS": {
+    "ret_1y": 17.37,
+    "ret_6m": -12.16,
+    "start_1y": 2534.68,
+    "latest": 2975.0
+  },
+  "AMBER.NS": {
+    "ret_1y": -4.7,
+    "ret_6m": -9.94,
+    "start_1y": 7103.0,
+    "latest": 6769.0
+  },
+  "APOLLOTYRE.NS": {
+    "ret_1y": -16.86,
+    "ret_6m": 7.19,
+    "start_1y": 512.43,
+    "latest": 426.05
+  },
+  "AIIL.NS": {
+    "ret_1y": 0.74,
+    "ret_6m": 11.23,
+    "start_1y": 548.76,
+    "latest": 552.8
+  },
+  "NAUKRI.NS": {
+    "ret_1y": -9.43,
+    "ret_6m": 20.37,
+    "start_1y": 1329.07,
+    "latest": 1203.8
+  },
+  "TATAINVEST.NS": {
+    "ret_1y": -23.18,
+    "ret_6m": -14.66,
+    "start_1y": 754.66,
+    "latest": 579.75
+  },
+  "CHENNPETRO.NS": {
+    "ret_1y": 57.73,
+    "ret_6m": 36.28,
+    "start_1y": 857.5,
+    "latest": 1352.5
+  },
+  "IGL.NS": {
+    "ret_1y": -23.54,
+    "ret_6m": -9.89,
+    "start_1y": 191.99,
+    "latest": 146.8
+  },
+  "GICRE.NS": {
+    "ret_1y": -9.43,
+    "ret_6m": -10.79,
+    "start_1y": 370.44,
+    "latest": 335.5
+  },
+  "LICI.NS": {
+    "ret_1y": -7.82,
+    "ret_6m": -0.02,
+    "start_1y": 439.82,
+    "latest": 405.4
+  },
+  "ICICIGI.NS": {
+    "ret_1y": -11.52,
+    "ret_6m": -5.29,
+    "start_1y": 1964.75,
+    "latest": 1738.5
+  },
+  "CAMS.NS": {
+    "ret_1y": -3.3,
+    "ret_6m": -4.77,
+    "start_1y": 765.22,
+    "latest": 740.0
+  },
+  "ARE&M.NS": {
+    "ret_1y": -21.99,
+    "ret_6m": -18.6,
+    "start_1y": 934.18,
+    "latest": 728.8
+  },
+  "COLPAL.NS": {
+    "ret_1y": -16.26,
+    "ret_6m": -12.9,
+    "start_1y": 2113.74,
+    "latest": 1770.0
+  },
+  "WELCORP.NS": {
+    "ret_1y": 165.65,
+    "ret_6m": 68.22,
+    "start_1y": 866.52,
+    "latest": 2301.9
+  },
+  "NYKAA.NS": {
+    "ret_1y": 32.4,
+    "ret_6m": 33.25,
+    "start_1y": 264.85,
+    "latest": 350.65
+  },
+  "AJANTPHARM.NS": {
+    "ret_1y": 34.01,
+    "ret_6m": 12.27,
+    "start_1y": 2507.73,
+    "latest": 3360.6
+  },
+  "SYRMA.NS": {
+    "ret_1y": 76.82,
+    "ret_6m": 42.68,
+    "start_1y": 849.43,
+    "latest": 1502.0
+  },
+  "AARTIIND.NS": {
+    "ret_1y": 15.29,
+    "ret_6m": -12.33,
+    "start_1y": 380.04,
+    "latest": 438.15
+  },
+  "IKS.NS": {
+    "ret_1y": -6.44,
+    "ret_6m": -3.1,
+    "start_1y": 1696.0,
+    "latest": 1586.7
+  },
+  "EMBASSY.NS": {
+    "ret_1y": 5.8,
+    "ret_6m": 0.35,
+    "start_1y": 401.19,
+    "latest": 424.46
+  },
+  "IIFL.NS": {
+    "ret_1y": 6.0,
+    "ret_6m": 25.12,
+    "start_1y": 564.62,
+    "latest": 598.5
+  },
+  "DELHIVERY.NS": {
+    "ret_1y": 7.84,
+    "ret_6m": -0.25,
+    "start_1y": 425.25,
+    "latest": 458.6
+  },
+  "CUB.NS": {
+    "ret_1y": 14.07,
+    "ret_6m": 23.58,
+    "start_1y": 204.34,
+    "latest": 233.1
+  },
+  "MANAPPURAM.NS": {
+    "ret_1y": -1.61,
+    "ret_6m": -14.78,
+    "start_1y": 282.94,
+    "latest": 278.4
+  },
+  "PWL.NS": {
+    "ret_1y": 3.5,
+    "ret_6m": 17.36,
+    "start_1y": 126.99,
+    "latest": 131.43
+  },
+  "SHREECEM.NS": {
+    "ret_1y": -5.72,
+    "ret_6m": -0.69,
+    "start_1y": 26685.64,
+    "latest": 25160.0
+  },
+  "DEVYANI.NS": {
+    "ret_1y": -7.63,
+    "ret_6m": 7.49,
+    "start_1y": 136.33,
+    "latest": 125.93
+  },
+  "EXIDEIND.NS": {
+    "ret_1y": 8.87,
+    "ret_6m": 1.74,
+    "start_1y": 366.59,
+    "latest": 399.1
+  },
+  "HAVELLS.NS": {
+    "ret_1y": -19.73,
+    "ret_6m": -5.66,
+    "start_1y": 1423.13,
+    "latest": 1142.4
+  },
+  "HINDPETRO.NS": {
+    "ret_1y": -12.41,
+    "ret_6m": 0.74,
+    "start_1y": 440.7,
+    "latest": 386.0
+  },
+  "BAJAJHFL.NS": {
+    "ret_1y": -24.02,
+    "ret_6m": -6.94,
+    "start_1y": 105.35,
+    "latest": 80.05
+  },
+  "BHARTIHEXA.NS": {
+    "ret_1y": -10.4,
+    "ret_6m": 2.5,
+    "start_1y": 1735.7,
+    "latest": 1555.2
+  },
+  "LALPATHLAB.NS": {
+    "ret_1y": 28.64,
+    "ret_6m": 23.57,
+    "start_1y": 1541.68,
+    "latest": 1983.3
+  },
+  "CONCOR.NS": {
+    "ret_1y": -16.84,
+    "ret_6m": -10.09,
+    "start_1y": 505.89,
+    "latest": 420.7
+  },
+  "PAYTM.NS": {
+    "ret_1y": 34.71,
+    "ret_6m": 54.4,
+    "start_1y": 1293.1,
+    "latest": 1741.9
+  },
+  "CDSL.NS": {
+    "ret_1y": -9.75,
+    "ret_6m": 17.89,
+    "start_1y": 1609.91,
+    "latest": 1453.0
+  },
+  "ITI.NS": {
+    "ret_1y": -18.2,
+    "ret_6m": -14.76,
+    "start_1y": 314.1,
+    "latest": 256.92
+  },
+  "IPCALAB.NS": {
+    "ret_1y": 28.16,
+    "ret_6m": 13.78,
+    "start_1y": 1391.17,
+    "latest": 1782.9
+  },
+  "TATACHEM.NS": {
+    "ret_1y": -16.83,
+    "ret_6m": -13.21,
+    "start_1y": 796.01,
+    "latest": 662.05
+  },
+  "GMRAIRPORT.NS": {
+    "ret_1y": -6.96,
+    "ret_6m": 1.45,
+    "start_1y": 106.69,
+    "latest": 99.26
+  },
+  "PNBHOUSING.NS": {
+    "ret_1y": 28.58,
+    "ret_6m": 8.64,
+    "start_1y": 903.75,
+    "latest": 1162.0
+  },
+  "GESHIP.NS": {
+    "ret_1y": 46.63,
+    "ret_6m": 4.74,
+    "start_1y": 1057.46,
+    "latest": 1550.6
+  },
+  "ENDURANCE.NS": {
+    "ret_1y": -2.99,
+    "ret_6m": -5.51,
+    "start_1y": 2667.12,
+    "latest": 2587.4
+  },
+  "DATAPATTNS.NS": {
+    "ret_1y": 46.56,
+    "ret_6m": 5.0,
+    "start_1y": 2959.15,
+    "latest": 4336.9
+  },
+  "VOLTAS.NS": {
+    "ret_1y": -14.84,
+    "ret_6m": -5.65,
+    "start_1y": 1393.62,
+    "latest": 1186.8
+  },
+  "AEGISLOG.NS": {
+    "ret_1y": 71.53,
+    "ret_6m": 82.75,
+    "start_1y": 756.67,
+    "latest": 1297.9
+  },
+  "EMMVEE.NS": {
+    "ret_1y": 26.67,
+    "ret_6m": -13.7,
+    "start_1y": 211.97,
+    "latest": 268.5
+  },
+  "MRF.NS": {
+    "ret_1y": -16.6,
+    "ret_6m": 0.93,
+    "start_1y": 153475.48,
+    "latest": 128000.0
+  },
+  "FORCEMOT.NS": {
+    "ret_1y": 17.33,
+    "ret_6m": 1.87,
+    "start_1y": 17199.07,
+    "latest": 20179.0
+  },
+  "KIRLOSENG.NS": {
+    "ret_1y": 55.73,
+    "ret_6m": -3.01,
+    "start_1y": 1137.29,
+    "latest": 1771.1
+  },
+  "NEULANDLAB.NS": {
+    "ret_1y": 29.42,
+    "ret_6m": 28.04,
+    "start_1y": 16562.39,
+    "latest": 21435.0
+  },
+  "FORTIS.NS": {
+    "ret_1y": -9.68,
+    "ret_6m": -13.32,
+    "start_1y": 921.12,
+    "latest": 832.0
+  },
+  "COROMANDEL.NS": {
+    "ret_1y": -16.79,
+    "ret_6m": 7.1,
+    "start_1y": 2355.11,
+    "latest": 1959.8
+  },
+  "PPLPHARMA.NS": {
+    "ret_1y": 23.93,
+    "ret_6m": 32.58,
+    "start_1y": 186.4,
+    "latest": 231.0
+  },
+  "UPL.NS": {
+    "ret_1y": -24.88,
+    "ret_6m": -13.15,
+    "start_1y": 751.38,
+    "latest": 564.4
+  },
+  "RBLBANK.NS": {
+    "ret_1y": 25.42,
+    "ret_6m": 12.28,
+    "start_1y": 310.94,
+    "latest": 390.0
+  },
+  "AIAENG.NS": {
+    "ret_1y": -11.37,
+    "ret_6m": -23.24,
+    "start_1y": 3821.04,
+    "latest": 3386.5
+  },
+  "SRF.NS": {
+    "ret_1y": -9.54,
+    "ret_6m": -6.3,
+    "start_1y": 2829.39,
+    "latest": 2559.5
+  },
+  "LGEINDIA.NS": {
+    "ret_1y": 8.62,
+    "ret_6m": 16.03,
+    "start_1y": 1630.3,
+    "latest": 1770.9
+  },
+  "BLUESTARCO.NS": {
+    "ret_1y": -0.84,
+    "ret_6m": 5.21,
+    "start_1y": 1749.62,
+    "latest": 1735.0
+  },
+  "KALYANKJIL.NS": {
+    "ret_1y": 34.07,
+    "ret_6m": 86.66,
+    "start_1y": 491.89,
+    "latest": 659.5
+  },
+  "IREDA.NS": {
+    "ret_1y": -11.59,
+    "ret_6m": -2.9,
+    "start_1y": 142.06,
+    "latest": 125.59
+  },
+  "MFSL.NS": {
+    "ret_1y": -17.55,
+    "ret_6m": -15.29,
+    "start_1y": 1728.4,
+    "latest": 1425.0
+  },
+  "JSWCEMENT.NS": {
+    "ret_1y": 6.42,
+    "ret_6m": -4.87,
+    "start_1y": 116.43,
+    "latest": 123.9
+  },
+  "PGEL.NS": {
+    "ret_1y": -2.43,
+    "ret_6m": 20.0,
+    "start_1y": 585.22,
+    "latest": 571.0
+  },
+  "BALKRISIND.NS": {
+    "ret_1y": 3.32,
+    "ret_6m": 8.11,
+    "start_1y": 2284.54,
+    "latest": 2360.5
+  },
+  "TATAELXSI.NS": {
+    "ret_1y": -24.06,
+    "ret_6m": -8.87,
+    "start_1y": 5105.44,
+    "latest": 3877.3
+  },
+  "ATHERENERG.NS": {
+    "ret_1y": 165.82,
+    "ret_6m": 97.63,
+    "start_1y": 710.4,
+    "latest": 1888.4
+  },
+  "ABBOTINDIA.NS": {
+    "ret_1y": -5.64,
+    "ret_6m": 0.16,
+    "start_1y": 28766.85,
+    "latest": 27145.0
+  },
+  "AUROPHARMA.NS": {
+    "ret_1y": 45.54,
+    "ret_6m": 25.26,
+    "start_1y": 1231.14,
+    "latest": 1791.8
+  },
+  "SAILIFE.NS": {
+    "ret_1y": 106.07,
+    "ret_6m": 59.66,
+    "start_1y": 876.45,
+    "latest": 1806.1
+  },
+  "JYOTICNC.NS": {
+    "ret_1y": 1.86,
+    "ret_6m": 61.15,
+    "start_1y": 1039.35,
+    "latest": 1058.65
+  },
+  "HDBFS.NS": {
+    "ret_1y": -27.13,
+    "ret_6m": -17.79,
+    "start_1y": 755.46,
+    "latest": 550.5
+  },
+  "POONAWALLA.NS": {
+    "ret_1y": 6.29,
+    "ret_6m": 25.45,
+    "start_1y": 465.6,
+    "latest": 494.9
+  },
+  "UBL.NS": {
+    "ret_1y": -24.24,
+    "ret_6m": -4.11,
+    "start_1y": 1683.72,
+    "latest": 1275.6
+  },
+  "JKCEMENT.NS": {
+    "ret_1y": -6.0,
+    "ret_6m": 3.58,
+    "start_1y": 5819.34,
+    "latest": 5470.3
+  },
+  "HEROMOTOCO.NS": {
+    "ret_1y": -4.12,
+    "ret_6m": 13.99,
+    "start_1y": 5945.94,
+    "latest": 5701.0
+  },
+  "LTTS.NS": {
+    "ret_1y": -2.03,
+    "ret_6m": 21.67,
+    "start_1y": 4314.81,
+    "latest": 4227.2
+  },
+  "CEMPRO.NS": {
+    "ret_1y": 74.13,
+    "ret_6m": 41.92,
+    "start_1y": 807.23,
+    "latest": 1405.6
+  },
+  "CRISIL.NS": {
+    "ret_1y": -10.21,
+    "ret_6m": -0.95,
+    "start_1y": 4372.4,
+    "latest": 3925.8
+  },
+  "RADICO.NS": {
+    "ret_1y": 47.36,
+    "ret_6m": 35.4,
+    "start_1y": 3153.2,
+    "latest": 4646.6
+  },
+  "GODREJPROP.NS": {
+    "ret_1y": -6.86,
+    "ret_6m": 9.16,
+    "start_1y": 2086.22,
+    "latest": 1943.0
+  },
+  "WOCKPHARMA.NS": {
+    "ret_1y": 75.52,
+    "ret_6m": 26.73,
+    "start_1y": 1278.7,
+    "latest": 2244.4
+  },
+  "IOB.NS": {
+    "ret_1y": -21.49,
+    "ret_6m": -9.12,
+    "start_1y": 39.22,
+    "latest": 30.79
+  },
+  "GPIL.NS": {
+    "ret_1y": -9.86,
+    "ret_6m": -24.77,
+    "start_1y": 234.23,
+    "latest": 211.14
+  },
+  "COHANCE.NS": {
+    "ret_1y": -13.42,
+    "ret_6m": 16.05,
+    "start_1y": 574.7,
+    "latest": 497.55
+  },
+  "DEEPAKFERT.NS": {
+    "ret_1y": 5.69,
+    "ret_6m": 0.58,
+    "start_1y": 1368.96,
+    "latest": 1446.9
+  },
+  "LODHA.NS": {
+    "ret_1y": 8.61,
+    "ret_6m": 36.0,
+    "start_1y": 1152.55,
+    "latest": 1251.8
+  },
+  "BELRISE.NS": {
+    "ret_1y": 44.12,
+    "ret_6m": 10.77,
+    "start_1y": 167.25,
+    "latest": 241.04
+  },
+  "BRIGADE.NS": {
+    "ret_1y": -8.0,
+    "ret_6m": 25.3,
+    "start_1y": 671.55,
+    "latest": 617.85
+  },
+  "SYNGENE.NS": {
+    "ret_1y": -29.83,
+    "ret_6m": -2.45,
+    "start_1y": 638.19,
+    "latest": 447.85
+  },
+  "GLAXO.NS": {
+    "ret_1y": 12.75,
+    "ret_6m": 23.72,
+    "start_1y": 2457.05,
+    "latest": 2770.4
+  },
+  "KFINTECH.NS": {
+    "ret_1y": -5.92,
+    "ret_6m": 18.19,
+    "start_1y": 1051.27,
+    "latest": 989.0
+  },
+  "PERSISTENT.NS": {
+    "ret_1y": -1.05,
+    "ret_6m": 24.39,
+    "start_1y": 6386.83,
+    "latest": 6320.0
+  },
+  "ITCHOTELS.NS": {
+    "ret_1y": -12.16,
+    "ret_6m": 18.05,
+    "start_1y": 210.23,
+    "latest": 184.66
+  },
+  "AFFLE.NS": {
+    "ret_1y": -1.73,
+    "ret_6m": 11.31,
+    "start_1y": 1673.2,
+    "latest": 1644.2
+  },
+  "MEESHO.NS": {
+    "ret_1y": 51.94,
+    "ret_6m": 37.48,
+    "start_1y": 170.09,
+    "latest": 258.44
+  },
+  "MARICO.NS": {
+    "ret_1y": 27.37,
+    "ret_6m": 11.12,
+    "start_1y": 724.09,
+    "latest": 922.3
+  },
+  "FLUOROCHEM.NS": {
+    "ret_1y": 38.83,
+    "ret_6m": 31.11,
+    "start_1y": 3475.1,
+    "latest": 4824.5
+  },
+  "ACUTAAS.NS": {
+    "ret_1y": 127.99,
+    "ret_6m": 35.91,
+    "start_1y": 1787.36,
+    "latest": 4075.0
+  },
+  "KPRMILL.NS": {
+    "ret_1y": 13.13,
+    "ret_6m": 30.12,
+    "start_1y": 1076.02,
+    "latest": 1217.3
+  },
+  "GLAND.NS": {
+    "ret_1y": 90.95,
+    "ret_6m": 46.45,
+    "start_1y": 1760.7,
+    "latest": 3362.0
+  },
+  "ICICILIFE.NS": {
+    "ret_1y": -24.89,
+    "ret_6m": -10.19,
+    "start_1y": 623.09,
+    "latest": 468.0
+  },
+  "ESCORTS.NS": {
+    "ret_1y": -31.95,
+    "ret_6m": -9.55,
+    "start_1y": 3785.65,
+    "latest": 2576.3
+  },
+  "LAURUSLABS.NS": {
+    "ret_1y": 150.0,
+    "ret_6m": 81.33,
+    "start_1y": 1001.78,
+    "latest": 2504.4
+  },
+  "NH.NS": {
+    "ret_1y": 0.79,
+    "ret_6m": 2.41,
+    "start_1y": 1946.88,
+    "latest": 1962.2
+  },
+  "MANKIND.NS": {
+    "ret_1y": 19.57,
+    "ret_6m": 11.11,
+    "start_1y": 2249.3,
+    "latest": 2689.4
+  },
+  "NHPC.NS": {
+    "ret_1y": 0.36,
+    "ret_6m": -5.98,
+    "start_1y": 75.38,
+    "latest": 75.65
+  },
+  "360ONE.NS": {
+    "ret_1y": 6.81,
+    "ret_6m": 11.4,
+    "start_1y": 1151.56,
+    "latest": 1230.0
+  },
+  "JSL.NS": {
+    "ret_1y": -6.41,
+    "ret_6m": -0.03,
+    "start_1y": 768.27,
+    "latest": 719.0
+  },
+  "DIXON.NS": {
+    "ret_1y": -10.21,
+    "ret_6m": 11.84,
+    "start_1y": 14631.74,
+    "latest": 13138.0
+  },
+  "BHEL.NS": {
+    "ret_1y": 45.54,
+    "ret_6m": 0.23,
+    "start_1y": 289.91,
+    "latest": 421.95
+  },
+  "PATANJALI.NS": {
+    "ret_1y": -28.97,
+    "ret_6m": -11.38,
+    "start_1y": 563.62,
+    "latest": 400.35
+  },
+  "PINELABS.NS": {
+    "ret_1y": -32.22,
+    "ret_6m": 12.5,
+    "start_1y": 242.04,
+    "latest": 164.06
+  },
+  "SONACOMS.NS": {
+    "ret_1y": 73.59,
+    "ret_6m": 42.49,
+    "start_1y": 506.38,
+    "latest": 879.0
+  },
+  "ASTERDM.NS": {
+    "ret_1y": 14.2,
+    "ret_6m": 2.1,
+    "start_1y": 662.75,
+    "latest": 756.85
+  },
+  "DABUR.NS": {
+    "ret_1y": -18.72,
+    "ret_6m": -5.27,
+    "start_1y": 507.79,
+    "latest": 412.75
+  },
+  "NUVAMA.NS": {
+    "ret_1y": 25.43,
+    "ret_6m": 19.37,
+    "start_1y": 1462.91,
+    "latest": 1835.0
+  },
+  "POLICYBZR.NS": {
+    "ret_1y": -34.4,
+    "ret_6m": -33.52,
+    "start_1y": 1808.7,
+    "latest": 1186.5
+  },
+  "LENSKART.NS": {
+    "ret_1y": 76.2,
+    "ret_6m": 37.88,
+    "start_1y": 407.7,
+    "latest": 718.35
+  },
+  "FACT.NS": {
+    "ret_1y": -10.76,
+    "ret_6m": -14.61,
+    "start_1y": 883.6,
+    "latest": 788.5
+  },
+  "COFORGE.NS": {
+    "ret_1y": 8.93,
+    "ret_6m": 49.51,
+    "start_1y": 1901.22,
+    "latest": 2071.0
+  },
+  "BANKINDIA.NS": {
+    "ret_1y": 13.66,
+    "ret_6m": 14.16,
+    "start_1y": 142.97,
+    "latest": 162.5
+  },
+  "KARURVYSYA.NS": {
+    "ret_1y": 48.8,
+    "ret_6m": 27.18,
+    "start_1y": 249.39,
+    "latest": 371.1
+  },
+  "RVNL.NS": {
+    "ret_1y": -40.87,
+    "ret_6m": -24.18,
+    "start_1y": 322.53,
+    "latest": 190.7
+  },
+  "MCX.NS": {
+    "ret_1y": 87.52,
+    "ret_6m": 23.78,
+    "start_1y": 2079.8,
+    "latest": 3900.0
+  },
+  "CUPID.NS": {
+    "ret_1y": 492.2,
+    "ret_6m": 202.17,
+    "start_1y": 65.77,
+    "latest": 389.5
+  },
+  "TENNIND.NS": {
+    "ret_1y": -8.3,
+    "ret_6m": -26.91,
+    "start_1y": 490.4,
+    "latest": 449.7
+  },
+  "PRESTIGE.NS": {
+    "ret_1y": 7.75,
+    "ret_6m": 28.52,
+    "start_1y": 1667.4,
+    "latest": 1796.7
+  },
+  "NAVINFLUOR.NS": {
+    "ret_1y": 82.71,
+    "ret_6m": 44.64,
+    "start_1y": 5722.89,
+    "latest": 10456.5
+  },
+  "LINDEINDIA.NS": {
+    "ret_1y": 16.15,
+    "ret_6m": -3.64,
+    "start_1y": 6012.3,
+    "latest": 6983.0
+  },
+  "GROWW.NS": {
+    "ret_1y": 38.8,
+    "ret_6m": 18.71,
+    "start_1y": 160.24,
+    "latest": 222.41
+  },
+  "LICHSGFIN.NS": {
+    "ret_1y": 10.24,
+    "ret_6m": 9.01,
+    "start_1y": 539.42,
+    "latest": 594.65
+  },
+  "INDHOTEL.NS": {
+    "ret_1y": 20.92,
+    "ret_6m": 33.1,
+    "start_1y": 731.74,
+    "latest": 884.8
+  },
+  "BEML.NS": {
+    "ret_1y": 28.36,
+    "ret_6m": 28.94,
+    "start_1y": 1827.75,
+    "latest": 2346.1
+  },
+  "ABCAPITAL.NS": {
+    "ret_1y": 16.65,
+    "ret_6m": 12.44,
+    "start_1y": 351.75,
+    "latest": 410.3
+  },
+  "JSWINFRA.NS": {
+    "ret_1y": 32.14,
+    "ret_6m": 27.55,
+    "start_1y": 269.04,
+    "latest": 355.5
+  },
+  "URBANCO.NS": {
+    "ret_1y": 28.55,
+    "ret_6m": 41.8,
+    "start_1y": 136.07,
+    "latest": 174.92
+  },
+  "VEDPOWER.NS": {
+    "ret_1y": -16.83,
+    "ret_6m": -16.83,
+    "start_1y": 40.94,
+    "latest": 34.05
+  },
+  "UNITDSPR.NS": {
+    "ret_1y": 3.35,
+    "ret_6m": 14.21,
+    "start_1y": 1428.29,
+    "latest": 1476.2
+  },
+  "MAHABANK.NS": {
+    "ret_1y": 65.97,
+    "ret_6m": 21.37,
+    "start_1y": 57.68,
+    "latest": 95.73
+  },
+  "INDIANB.NS": {
+    "ret_1y": 9.67,
+    "ret_6m": 13.96,
+    "start_1y": 847.84,
+    "latest": 929.85
+  },
+  "GMDCLTD.NS": {
+    "ret_1y": -14.31,
+    "ret_6m": -32.2,
+    "start_1y": 543.83,
+    "latest": 466.0
+  },
+  "NLCINDIA.NS": {
+    "ret_1y": -2.58,
+    "ret_6m": -31.93,
+    "start_1y": 242.77,
+    "latest": 236.51
+  },
+  "PHOENIXLTD.NS": {
+    "ret_1y": 28.24,
+    "ret_6m": 26.01,
+    "start_1y": 1738.7,
+    "latest": 2229.7
+  },
+  "UNOMINDA.NS": {
+    "ret_1y": 3.41,
+    "ret_6m": 19.92,
+    "start_1y": 1309.41,
+    "latest": 1354.0
+  },
+  "PETRONET.NS": {
+    "ret_1y": 21.71,
+    "ret_6m": 19.6,
+    "start_1y": 264.85,
+    "latest": 322.35
+  },
+  "SAGILITY.NS": {
+    "ret_1y": -6.01,
+    "ret_6m": 13.33,
+    "start_1y": 49.59,
+    "latest": 46.61
+  },
+  "MOTILALOFS.NS": {
+    "ret_1y": 33.03,
+    "ret_6m": 36.69,
+    "start_1y": 918.73,
+    "latest": 1222.15
+  },
+  "MEDANTA.NS": {
+    "ret_1y": 17.94,
+    "ret_6m": 22.06,
+    "start_1y": 1249.56,
+    "latest": 1473.7
+  },
+  "OBEROIRLTY.NS": {
+    "ret_1y": 14.26,
+    "ret_6m": 11.87,
+    "start_1y": 1653.48,
+    "latest": 1889.2
+  },
+  "ANGELONE.NS": {
+    "ret_1y": 39.32,
+    "ret_6m": 12.47,
+    "start_1y": 269.89,
+    "latest": 376.0
+  },
+  "GLENMARK.NS": {
+    "ret_1y": 45.97,
+    "ret_6m": 18.99,
+    "start_1y": 1942.07,
+    "latest": 2834.9
+  },
+  "ANANDRATHI.NS": {
+    "ret_1y": 67.6,
+    "ret_6m": 35.52,
+    "start_1y": 1439.25,
+    "latest": 2412.2
+  },
+  "ANTHEM.NS": {
+    "ret_1y": 57.06,
+    "ret_6m": 30.31,
+    "start_1y": 626.62,
+    "latest": 984.15
+  }
+}
