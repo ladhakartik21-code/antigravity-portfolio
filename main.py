@@ -1294,15 +1294,28 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
             except Exception:
                 pass
 
-            assets = data.get("assets", [])
+            raw_assets = data.get("assets", [])
 
-            # Also ensure top recommendations (COALINDIA, ONGC, INDUSINDBK) are pre-evaluated
-            recom_syms = ["COALINDIA.NS", "ONGC.NS", "INDUSINDBK.NS"]
-            for rsym in recom_syms:
-                if not any(a.get("symbol") == rsym for a in assets):
+            # Re-evaluate all assets through the audited ground-truth engine
+            assets_dict = {}
+            for a in raw_assets:
+                sym = a.get("symbol")
+                if sym:
                     try:
-                        r_item = moat_calculator.evaluate_moat_valuation(rsym, screener_map)
-                        assets.append(r_item)
+                        v_item = moat_calculator.evaluate_moat_valuation(sym, screener_map)
+                        for k, v in a.items():
+                            if k not in v_item or v_item[k] is None:
+                                v_item[k] = v
+                        assets_dict[sym] = v_item
+                    except Exception:
+                        assets_dict[sym] = a
+
+            # Ensure top curated and monthly recommendations are always evaluated with verified data
+            recom_syms = ["COALINDIA.NS", "ONGC.NS", "INDUSINDBK.NS", "VBL.NS", "TCS.NS", "HDFCBANK.NS", "POLYCAB.NS", "TITAN.NS", "CDSL.NS"]
+            for rsym in recom_syms:
+                if rsym not in assets_dict:
+                    try:
+                        assets_dict[rsym] = moat_calculator.evaluate_moat_valuation(rsym, screener_map)
                     except Exception:
                         pass
 
@@ -1311,12 +1324,12 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
                 clean_sym = evaluate.strip().upper()
                 if not clean_sym.endswith(".NS") and not clean_sym.endswith(".BO") and not clean_sym.startswith("^"):
                     clean_sym = f"{clean_sym}.NS"
-                if not any(a.get("symbol") == clean_sym or a.get("ticker") == clean_sym.replace(".NS", "") for a in assets):
-                    try:
-                        new_item = moat_calculator.evaluate_moat_valuation(clean_sym, screener_map)
-                        assets.append(new_item)
-                    except Exception as e:
-                        print(f"[Moat Valuation Eval Warning] {clean_sym}: {e}", flush=True)
+                try:
+                    assets_dict[clean_sym] = moat_calculator.evaluate_moat_valuation(clean_sym, screener_map)
+                except Exception as e:
+                    print(f"[Moat Valuation Eval Warning] {clean_sym}: {e}", flush=True)
+
+            assets = list(assets_dict.values())
 
             mos_list = []
             aggressive_count = 0
