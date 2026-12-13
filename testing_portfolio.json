@@ -1,25 +1,25 @@
 {
   "starting_capital": 1000000.0,
   "created_at": "2026-11-13T09:15:00+05:30",
-  "last_sync": "2026-12-13T16:18:56.872229",
+  "last_sync": "2026-12-13T17:15:35.539669",
   "segments": {
     "INTRADAY": {
       "name": "Intraday S&R Precision",
       "allocated_capital": 100000.0,
       "weight_pct": 10.0,
       "invested_capital": 96837.5,
-      "cash_balance": 102910.35,
-      "realized_pnl": 2910.35,
+      "cash_balance": 102588.2,
+      "realized_pnl": 2588.2,
       "closed_count": 4,
       "win_count": 3,
       "loss_count": 1,
       "invested": 0,
       "current_stock_value": 0,
       "unrealized_pnl": 0,
-      "total_pnl": 2910.35,
-      "cash_buffer": 102910.35,
-      "total_segment_value": 102910.35,
-      "total_pnl_pct": 2.91
+      "total_pnl": 2588.2,
+      "cash_buffer": 102588.2,
+      "total_segment_value": 102588.2,
+      "total_pnl_pct": 2.59
     },
     "WEEKLY": {
       "name": "Weekly Swing",
@@ -54,8 +54,8 @@
       "unrealized_pnl": 30499.93,
       "total_pnl": 30499.93,
       "cash_buffer": 2027.85,
-      "total_segment_value": 481326.1,
-      "total_pnl_pct": 6.96
+      "total_segment_value": 480499.93,
+      "total_pnl_pct": 6.78
     },
     "MULTI_YEAR": {
       "name": "Multi-Year Bedrock",
@@ -72,8 +72,8 @@
       "unrealized_pnl": -10883.01,
       "total_pnl": -10883.01,
       "cash_buffer": 7857.5,
-      "total_segment_value": 239572.5,
-      "total_pnl_pct": -4.17
+      "total_segment_value": 239116.99,
+      "total_pnl_pct": -4.35
     }
   },
   "trades": [
@@ -558,14 +558,14 @@
     }
   ],
   "anomalies_log": [],
-  "portfolio_net_worth": 1025336.04,
-  "cash_in_hand": 314322.79,
+  "portfolio_net_worth": 1023732.21,
+  "cash_in_hand": 314000.64,
   "stocks_invested_value": 711013.25,
   "total_unrealized_pnl": 19616.92,
-  "total_net_pnl": 25336.04,
-  "total_net_pnl_pct": 2.53,
+  "total_net_pnl": 23732.21,
+  "total_net_pnl_pct": 2.37,
   "peak_portfolio_net_worth": 1025336.04,
-  "current_drawdown_pct": 0.0,
+  "current_drawdown_pct": 0.16,
   "max_drawdown_pct": 2.02,
   "drawdown_status": "NORMAL CAPITAL SAFETY (<2.0% DD) \u2705",
   "anomaly_rate_pct": 0.0,

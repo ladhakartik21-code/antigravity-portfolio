@@ -645,17 +645,126 @@ def refresh_portfolio():
 
 
 # ==========================================
-# EMPIRICAL S&R VALIDATION & TESTING ENGINE
+# DYNAMIC LIVE S&R & VALIDATION ENGINE
 # ==========================================
 SR_VALIDATION_CACHE = {}
 
+def _live_sr_for_symbol(symbol: str, df=None) -> dict:
+    """Compute split-adjusted structural S&R dynamically from screener cache or live 1Y OHLCV."""
+    clean_sym = symbol.strip().upper()
+    if "." not in clean_sym and not clean_sym.startswith("^"):
+        clean_sym = f"{clean_sym}.NS"
+
+    now_ts = time.time()
+    cached_entry = CACHE["sr_levels"].get(clean_sym)
+    if df is None and cached_entry and (now_ts - cached_entry.get("_ts", 0)) < 900:
+        return cached_entry["data"]
+
+    meta = INSTITUTIONAL_SR_MAP.get(clean_sym, {})
+    display_name = meta.get("name", clean_sym.replace(".NS", ""))
+    confluence_text = meta.get("confluence", "Dynamic Structural Pivot (60D/120D Quantile + 50/200-DMA)")
+
+    # 1) Fast path: use live split-adjusted 350-stock screener snapshot if available
+    if df is None:
+        try:
+            snap = screener_engine.get_screener_snapshot(sr_map={})
+            for item in snap.get("stocks", []):
+                if str(item.get("symbol", "")).upper() == clean_sym:
+                    ltp = round(float(item.get("ltp") or 0.0), 2)
+                    s1 = round(float(item.get("s1") or 0.0), 2)
+                    s2 = round(float(item.get("s2") or 0.0), 2)
+                    r1 = round(float(item.get("r1") or 0.0), 2)
+                    r2 = round(float(item.get("r2") or 0.0), 2)
+                    dma_50 = round(float(item.get("dma_50") or ltp), 2)
+                    dma_200 = round(float(item.get("dma_200") or ltp), 2)
+                    if ltp > 0 and s1 > 0 and r1 > 0:
+                        res = {
+                            "symbol": clean_sym,
+                            "name": item.get("name") or display_name,
+                            "ltp": ltp,
+                            "s1": s1,
+                            "s2": s2,
+                            "r1": r1,
+                            "r2": r2,
+                            "demand_zone": f"₹{s2:,.1f} - ₹{s1:,.1f}",
+                            "supply_zone": f"₹{r1:,.1f} - ₹{r2:,.1f}",
+                            "dma_50": dma_50,
+                            "dma_200": dma_200,
+                            "confluence": confluence_text,
+                            "status": item.get("zone_signal") or ("In Demand Zone" if ltp <= s1 * 1.03 else "Mid-Zone Consolidation"),
+                        }
+                        CACHE["sr_levels"][clean_sym] = {"data": res, "_ts": now_ts}
+                        return res
+        except Exception:
+            pass
+
+    # 2) Compute directly from 1Y split-adjusted OHLCV (for charts, ETFs, or uncached tickers)
+    try:
+        hist = df
+        if hist is None or len(hist) < 20:
+            hist = yf.Ticker(clean_sym).history(period="1y", interval="1d", auto_adjust=True)
+        if hist is not None and not hist.empty and len(hist) >= 15:
+            close = hist["Close"].dropna()
+            high = hist["High"].dropna()
+            low = hist["Low"].dropna()
+            ltp = round(float(close.iloc[-1]), 2)
+            dma_50 = round(float(close.tail(50).mean()), 2)
+            dma_200 = round(float(close.tail(min(200, len(close))).mean()), 2)
+            high_52w = round(float(high.tail(252).max()), 2)
+            low_52w = round(float(low.tail(252).min()), 2)
+            sr = screener_engine._compute_structural_sr(
+                close=close, high=high, low=low, ltp=ltp,
+                dma_50=dma_50, dma_200=dma_200,
+                high_52w=high_52w, low_52w=low_52w,
+                curated_sr=None,
+            )
+            s1, s2, r1, r2 = sr["s1"], sr["s2"], sr["r1"], sr["r2"]
+            status_lbl = (
+                "Near/In Demand Zone (High MoS)" if ltp <= s1 * 1.03
+                else ("Near Supply Ceiling (Trim/Wait)" if ltp >= r1 * 0.97 else "Mid-Zone Consolidation")
+            )
+            res = {
+                "symbol": clean_sym,
+                "name": display_name,
+                "ltp": ltp,
+                "s1": s1,
+                "s2": s2,
+                "r1": r1,
+                "r2": r2,
+                "demand_zone": f"₹{s2:,.1f} - ₹{s1:,.1f}",
+                "supply_zone": f"₹{r1:,.1f} - ₹{r2:,.1f}",
+                "dma_50": dma_50,
+                "dma_200": dma_200,
+                "confluence": confluence_text,
+                "status": status_lbl,
+            }
+            CACHE["sr_levels"][clean_sym] = {"data": res, "_ts": now_ts}
+            return res
+    except Exception as e:
+        print(f"Error computing dynamic SR for {clean_sym}: {e}")
+
+    return {
+        "symbol": clean_sym,
+        "name": display_name,
+        "ltp": 0.0,
+        "s1": 0.0, "s2": 0.0, "r1": 0.0, "r2": 0.0,
+        "demand_zone": "Evaluating Confluence...",
+        "supply_zone": "Evaluating Confluence...",
+        "dma_50": 0.0,
+        "dma_200": 0.0,
+        "confluence": confluence_text,
+        "status": "Analyzing",
+    }
+
 def audit_sr_levels_for_symbol(symbol: str) -> dict:
     clean_sym = symbol.strip().upper()
+    if "." not in clean_sym and not clean_sym.startswith("^"):
+        clean_sym = f"{clean_sym}.NS"
     if clean_sym in SR_VALIDATION_CACHE and time.time() - SR_VALIDATION_CACHE[clean_sym].get("_ts", 0) < 3600:
         return SR_VALIDATION_CACHE[clean_sym]["data"]
         
-    sr = INSTITUTIONAL_SR_MAP.get(clean_sym)
-    if not sr:
+    sr = _live_sr_for_symbol(clean_sym)
+    if not sr or sr.get("s1", 0.0) <= 0:
         return {
             "symbol": clean_sym,
             "hit_rate": 85.0,
@@ -676,7 +785,7 @@ def audit_sr_levels_for_symbol(symbol: str) -> dict:
     
     try:
         t = yf.Ticker(clean_sym)
-        df = t.history(period="1y", interval="1d")
+        df = t.history(period="1y", interval="1d", auto_adjust=True)
         if df.empty or len(df) < 15:
             res = {
                 "symbol": clean_sym,
@@ -858,8 +967,8 @@ def get_chart_data(symbol: str, period: str = "1y", interval: str = "auto"):
                 "volume": int(row["Volume"]) if "Volume" in row else 0
             })
             
-        # Include S&R levels and live validation audit for this symbol
-        sr = INSTITUTIONAL_SR_MAP.get(clean_sym, {})
+        # Include live structural S&R levels and live validation audit for this symbol
+        sr = _live_sr_for_symbol(clean_sym)
         val = audit_sr_levels_for_symbol(clean_sym)
         
         return {
@@ -902,22 +1011,11 @@ def get_sr_validation_summary():
 
 @app.get("/api/support-resistance/{symbol}")
 def get_sr_levels(symbol: str):
-    clean_sym = symbol.strip().upper()
-    if clean_sym in INSTITUTIONAL_SR_MAP:
-        return INSTITUTIONAL_SR_MAP[clean_sym]
-    # Return generic approximation
-    return {
-        "symbol": clean_sym,
-        "s1": 0.0, "s2": 0.0, "r1": 0.0, "r2": 0.0,
-        "demand_zone": "Evaluating Confluence...",
-        "supply_zone": "Evaluating Confluence...",
-        "confluence": "Standard Pivot",
-        "status": "Analyzing"
-    }
+    return _live_sr_for_symbol(symbol)
 
 @app.get("/api/support-resistance/all")
 def get_all_sr_levels():
-    return INSTITUTIONAL_SR_MAP
+    return {sym: _live_sr_for_symbol(sym) for sym in INSTITUTIONAL_SR_MAP.keys()}
 
 @app.get("/api/macro/metals-thesis")
 def get_metals_thesis(refresh: bool = False):
@@ -931,7 +1029,7 @@ def get_best_buy(
     return screener_engine.build_monthly_execution_plan(
         budget=budget,
         mode=mode,
-        sr_map=INSTITUTIONAL_SR_MAP,
+        sr_map={},
     )
 
 @app.get("/api/screener")
@@ -945,7 +1043,7 @@ def get_nse_screener(
     limit: int = Query(150, ge=10, le=400),
     refresh: bool = Query(False),
 ):
-    snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP, force_refresh=refresh)
+    snap = screener_engine.get_screener_snapshot(sr_map={}, force_refresh=refresh)
     rows = snap.get("stocks", [])
     idx_up = (index or "ALL").upper()
     cap_norm = (cap or "ALL").strip()
@@ -993,7 +1091,7 @@ def get_universe_stocks(q: str = Query("")):
     Includes ticker, clean name, sector, cap tier, LTP, 52W discount, and zone signals.
     """
     meta = screener_engine.load_universe_metadata()
-    snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+    snap = screener_engine.get_screener_snapshot(sr_map={})
     stock_map = {s["ticker"]: s for s in snap.get("stocks", [])}
     
     q_clean = (q or "").strip().upper()
@@ -1045,23 +1143,43 @@ def get_scorecard(symbol: str, refresh: bool = False):
             port_data = None
     return thesis_engine.evaluate_stock_18pt(
         symbol=symbol,
-        sr_map=INSTITUTIONAL_SR_MAP,
+        sr_map={},
         portfolio_data=port_data,
         force_refresh=refresh,
     )
 
 @app.get("/api/radar")
 def get_radar():
-    radar_stocks = [
-        {"name": "Polycab India", "symbol": "POLYCAB.NS", "sector": "Electricals & Cables", "discount_ath": 26.5, "ltp": 7739.0, "role": "Electrification Leader"},
-        {"name": "Dixon Tech", "symbol": "DIXON.NS", "sector": "Electronics Manufacturing (EMS)", "discount_ath": 41.5, "ltp": 11161.0, "role": "PLI Manufacturing Champion"},
-        {"name": "CDSL", "symbol": "CDSL.NS", "sector": "Market Infrastructure", "discount_ath": 39.2, "ltp": 1196.0, "role": "Zero-Debt Demat Monopoly"},
-        {"name": "Tata Power", "symbol": "TATAPOWER.NS", "sector": "Power & Clean Energy", "discount_ath": 28.8, "ltp": 338.5, "role": "Renewables & EV Infrastructure"},
-        {"name": "Titan Company", "symbol": "TITAN.NS", "sector": "Luxury Consumption", "discount_ath": 17.1, "ltp": 4323.0, "role": "Jewelry Monopoly (28% ROCE)"},
-        {"name": "Larsen & Toubro", "symbol": "LT.NS", "sector": "Infrastructure & Capital Goods", "discount_ath": 17.1, "ltp": 3680.0, "role": "India Capex & EPC Titan"},
-        {"name": "Bharti Airtel", "symbol": "BHARTIARTL.NS", "sector": "Telecommunications", "discount_ath": 11.9, "ltp": 1917.5, "role": "Duopoly ARPU Compounder"}
+    radar_defs = [
+        ("POLYCAB.NS", "Polycab India", "Electricals & Cables", "Electrification Leader"),
+        ("DIXON.NS", "Dixon Tech", "Electronics Manufacturing (EMS)", "PLI Manufacturing Champion"),
+        ("CDSL.NS", "CDSL", "Market Infrastructure", "Zero-Debt Demat Monopoly"),
+        ("TATAPOWER.NS", "Tata Power", "Power & Clean Energy", "Renewables & EV Infrastructure"),
+        ("TITAN.NS", "Titan Company", "Luxury Consumption", "Jewelry Monopoly (28% ROCE)"),
+        ("LT.NS", "Larsen & Toubro", "Infrastructure & Capital Goods", "India Capex & EPC Titan"),
+        ("BHARTIARTL.NS", "Bharti Airtel", "Telecommunications", "Duopoly ARPU Compounder"),
     ]
-    return radar_stocks
+    snap = screener_engine.get_screener_snapshot(sr_map={})
+    scr_by_sym = {str(s.get("symbol", "")).upper(): s for s in snap.get("stocks", [])}
+    out = []
+    for sym, name, sector, role in radar_defs:
+        scr = scr_by_sym.get(sym, {})
+        sr = _live_sr_for_symbol(sym)
+        ltp = round(float(scr.get("ltp") or sr.get("ltp") or 0.0), 2)
+        ath_disc = abs(float(scr.get("ath_discount_pct") or 0.0))
+        out.append({
+            "name": scr.get("name") or name,
+            "symbol": sym,
+            "sector": scr.get("sector") or sector,
+            "discount_ath": round(ath_disc, 1),
+            "ltp": ltp,
+            "s1": sr.get("s1", 0.0),
+            "r1": sr.get("r1", 0.0),
+            "moat_score": scr.get("moat_score"),
+            "mos_pct": scr.get("mos_pct"),
+            "role": role,
+        })
+    return out
 
 try:
     import testing_engine
@@ -1151,7 +1269,7 @@ def get_alpha_gap_tracker_endpoint(
     350+ Stock Performance vs Thesis Alpha Gap Tracker:
     Tracks the empirical alpha gap between institutional 18-Point / Scorecard thesis and 1Y market returns.
     """
-    snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+    snap = screener_engine.get_screener_snapshot(sr_map={})
     return alpha_tracker.get_alpha_gap_snapshot(
         screener_snap=snap,
         quadrant_filter=quadrant,
@@ -1324,7 +1442,7 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
                 data = json.load(f)
             screener_map = {}
             try:
-                snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+                snap = screener_engine.get_screener_snapshot(sr_map={})
                 screener_map = {s["symbol"]: s for s in snap.get("stocks", [])}
                 for s in snap.get("stocks", []):
                     screener_map[s["ticker"]] = s
@@ -1418,7 +1536,7 @@ def evaluate_single_moat_security(symbol: str):
     """Dynamically evaluates Margin of Safety and DCF/PE Fair Value for any NSE ticker."""
     screener_map = {}
     try:
-        snap = screener_engine.get_screener_snapshot(sr_map=INSTITUTIONAL_SR_MAP)
+        snap = screener_engine.get_screener_snapshot(sr_map={})
         screener_map = {s["symbol"]: s for s in snap.get("stocks", [])}
         for s in snap.get("stocks", []):
             screener_map[s["ticker"]] = s
@@ -1540,20 +1658,91 @@ def read_roadmap_data(response: Response = None) -> Dict[str, Any]:
     total = len(journey)
     completion_pct = round((counts["Done"] / total * 100.0), 1) if total > 0 else 0.0
 
-    # 2. Parse Executive Summary Portfolio & CAGR Bridge (Rows 15..19)
-    cagr_bridge = []
+    # 2. Parse Executive Summary Portfolio & CAGR Bridge dynamically from live Portfolio SSOT
+    excel_satellite = None
     if "Executive Summary" in wb.sheetnames:
         ws_e = wb["Executive Summary"]
-        for r in range(15, min(20, ws_e.max_row + 1)):
-            pillar = _cell_str(ws_e.cell(r, 1).value)
-            if pillar:
-                cagr_bridge.append({
-                    "pillar": pillar,
+        for r in range(15, min(22, ws_e.max_row + 1)):
+            p_lbl = _cell_str(ws_e.cell(r, 1).value)
+            if "SATELLITE" in p_lbl.upper():
+                excel_satellite = {
+                    "pillar": p_lbl,
                     "cost": ws_e.cell(r, 2).value,
                     "current_value": ws_e.cell(r, 3).value,
                     "pnl": ws_e.cell(r, 4).value,
                     "role_or_return": ws_e.cell(r, 5).value,
-                })
+                }
+                break
+
+    cagr_bridge = []
+    try:
+        live_port = CACHE.get("portfolio") or read_portfolio_data()
+        s = live_port.get("summary", {})
+        st_c = round(float(s.get("stocks_cost") or 0.0), 2)
+        st_v = round(float(s.get("stocks_value") or 0.0), 2)
+        st_p = round(st_v - st_c, 2)
+        st_pct = (st_p / st_c * 100.0) if st_c > 0 else 0.0
+
+        et_c = round(float(s.get("etfs_cost") or 0.0), 2)
+        et_v = round(float(s.get("etfs_value") or 0.0), 2)
+        et_p = round(et_v - et_c, 2)
+        et_pct = (et_p / et_c * 100.0) if et_c > 0 else 0.0
+
+        mf_c = round(float(s.get("mfs_cost") or 0.0), 2)
+        mf_v = round(float(s.get("mfs_value") or 0.0), 2)
+        mf_p = round(mf_v - mf_c, 2)
+        mf_pct = (mf_p / mf_c * 100.0) if mf_c > 0 else 0.0
+
+        tot_c = round(float(s.get("total_cost") or 0.0), 2)
+        tot_v = round(float(s.get("total_value") or 0.0), 2)
+        tot_p = round(tot_v - tot_c, 2)
+        tot_dec = (tot_p / tot_c) if tot_c > 0 else 0.0
+
+        cagr_bridge = [
+            {
+                "pillar": "1. Direct Core Equities (NSE Bluechips)",
+                "cost": st_c,
+                "current_value": st_v,
+                "pnl": st_p,
+                "role_or_return": f"{st_pct:+.2f}% Return ({s.get('stocks_weight', 0):.1f}% Wt) — Wide-Moat Compounder Core",
+            },
+            {
+                "pillar": "2. Precious Metals & Index ETFs (BeES/Silver/Gold)",
+                "cost": et_c,
+                "current_value": et_v,
+                "pnl": et_p,
+                "role_or_return": f"{et_pct:+.2f}% Return ({s.get('etfs_weight', 0):.1f}% Wt) — Asymmetric Macro Hedge & Index Floor",
+            },
+            {
+                "pillar": "3. Direct Mutual Funds (5 Core Equity SIPs)",
+                "cost": mf_c,
+                "current_value": mf_v,
+                "pnl": mf_p,
+                "role_or_return": f"{mf_pct:+.2f}% Return ({s.get('mfs_weight', 0):.1f}% Wt) — Automated Flexi/Mid/Small SIP Engine",
+            },
+            {
+                "pillar": "CONSOLIDATED ACTUAL PORTFOLIO TOTAL",
+                "cost": tot_c,
+                "current_value": tot_v,
+                "pnl": tot_p,
+                "role_or_return": tot_dec if tot_dec >= 0 else f"{tot_dec * 100:.2f}% Portfolio Return",
+            },
+        ]
+        if excel_satellite:
+            cagr_bridge.append(excel_satellite)
+    except Exception:
+        if "Executive Summary" in wb.sheetnames:
+            ws_e = wb["Executive Summary"]
+            for r in range(15, min(20, ws_e.max_row + 1)):
+                pillar = _cell_str(ws_e.cell(r, 1).value)
+                if pillar:
+                    cagr_bridge.append({
+                        "pillar": pillar,
+                        "cost": ws_e.cell(r, 2).value,
+                        "current_value": ws_e.cell(r, 3).value,
+                        "pnl": ws_e.cell(r, 4).value,
+                        "role_or_return": ws_e.cell(r, 5).value,
+                    })
 
     # 3. Parse Validation & Lessons dynamically
     validations = []

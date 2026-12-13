@@ -331,11 +331,11 @@
                         <canvas id="growthChart"></canvas>
                     </div>
                     <div class="flex flex-wrap items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
-                        <span>Age 22 (Current)</span>
-                        <span>Age 27 (₹75L)</span>
-                        <span>Age 32 (₹3.2 Cr)</span>
-                        <span class="font-bold text-amber-400">Age 37 (₹10.8 Cr)</span>
-                        <span class="font-bold text-emerald-400">Age 42 (₹29.5 Cr)</span>
+                        <span id="dashGoalNow">Age 22 (Current)</span>
+                        <span id="dashGoalY5">Age 27 (-- )</span>
+                        <span id="dashGoalY10">Age 32 (--)</span>
+                        <span id="dashGoalY15" class="font-bold text-amber-400">Age 37 (--)</span>
+                        <span id="dashGoalY20" class="font-bold text-emerald-400">Age 42 (--)</span>
                     </div>
                 </div>
             </div>
@@ -1351,32 +1351,32 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">
                     <div class="p-3 bg-dark-800 rounded-xl border border-slate-700 text-center">
                         <span class="text-[10px] text-slate-400 block font-semibold">Age 25 (Year 3)</span>
-                        <span class="text-sm font-bold text-white font-mono mt-1 block">₹25 Lakhs</span>
-                        <span class="text-[9px] text-emerald-400 font-medium">Foundation</span>
+                        <span id="goalM3" class="text-sm font-bold text-white font-mono mt-1 block">--</span>
+                        <span class="text-[9px] text-emerald-400 font-medium">Foundation (16%)</span>
                     </div>
                     <div class="p-3 bg-dark-800 rounded-xl border border-slate-700 text-center">
                         <span class="text-[10px] text-slate-400 block font-semibold">Age 27 (Year 5)</span>
-                        <span class="text-sm font-bold text-white font-mono mt-1 block">₹50 Lakhs</span>
-                        <span class="text-[9px] text-emerald-400 font-medium">Half-Crore</span>
+                        <span id="goalM5" class="text-sm font-bold text-white font-mono mt-1 block">--</span>
+                        <span class="text-[9px] text-emerald-400 font-medium">Accumulation Phase</span>
                     </div>
                     <div class="p-3 bg-dark-800 rounded-xl border border-slate-700 text-center">
                         <span class="text-[10px] text-slate-400 block font-semibold">Age 29 (Year 7)</span>
-                        <span class="text-sm font-bold text-white font-mono mt-1 block">₹1.0 Crore</span>
+                        <span id="goalM7" class="text-sm font-bold text-white font-mono mt-1 block">--</span>
                         <span class="text-[9px] text-blue-400 font-medium">Crorepati Mark</span>
                     </div>
                     <div class="p-3 bg-dark-800 rounded-xl border border-slate-700 text-center">
                         <span class="text-[10px] text-slate-400 block font-semibold">Age 32 (Year 10)</span>
-                        <span class="text-sm font-bold text-white font-mono mt-1 block">₹3.2 Crores</span>
+                        <span id="goalM10" class="text-sm font-bold text-white font-mono mt-1 block">--</span>
                         <span class="text-[9px] text-blue-400 font-medium">Escape Velocity</span>
                     </div>
                     <div class="p-3 bg-dark-800 rounded-xl border border-amber-500/40 bg-amber-500/5 text-center">
                         <span class="text-[10px] text-amber-300 block font-bold">Age 37 (Year 15)</span>
-                        <span class="text-sm font-black text-amber-400 font-mono mt-1 block">₹10.85 Cr</span>
-                        <span class="text-[9px] text-amber-300 font-bold">PRIMARY GOAL</span>
+                        <span id="goalM15" class="text-sm font-black text-amber-400 font-mono mt-1 block">--</span>
+                        <span class="text-[9px] text-amber-300 font-bold">15Y @ 16% (10% Step-Up)</span>
                     </div>
                     <div class="p-3 bg-dark-800 rounded-xl border border-emerald-500/40 bg-emerald-500/5 text-center">
                         <span class="text-[10px] text-emerald-300 block font-bold">Age 42 (Year 20)</span>
-                        <span class="text-sm font-black text-emerald-400 font-mono mt-1 block">₹29.50 Cr</span>
+                        <span id="goalM20" class="text-sm font-black text-emerald-400 font-mono mt-1 block">--</span>
                         <span class="text-[9px] text-emerald-300 font-bold">DYNASTY WEALTH</span>
                     </div>
                 </div>
@@ -1387,8 +1387,8 @@
                 <h3 class="font-bold text-white text-sm flex items-center gap-2 mb-3">
                     <i data-lucide="check-check" class="w-4 h-4 text-emerald-400"></i> Are My Investments Actually Contributing?
                 </h3>
-                <div class="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 leading-relaxed font-medium">
-                    ✓ <b>Pacing Check: ON TRACK.</b> With ₹65,000 monthly capital committed and your 5-fund core equity compounding alongside moats, your capital infusion matches the exact trajectory required to cross ₹1.0 Crore by age 29 and achieve ₹10.8+ Crores by age 37.
+                <div id="goalPacingBanner" class="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 leading-relaxed font-medium">
+                    Calculating exact live monthly compounding schedule from your portfolio base...
                 </div>
             </div>
         </section>
@@ -3431,6 +3431,7 @@
             renderEtfsTable();
             renderMfsTable();
             updateAllocationChart();
+            updateGrowthTrajectory();
             if (currentTab === 'hub') renderCommandHub();
         }
 
@@ -5858,16 +5859,71 @@
             });
         }
 
-        function initCharts() {
-            const ctx = document.getElementById('growthChart').getContext('2d');
-            new Chart(ctx, {
+        let growthChartInstance = null;
+
+        function computeCompoundingYears(basePrincipal, annualCagr, monthlySip = 65000, annualStepUp = 0.10, years = 20) {
+            const rM = Math.pow(1 + annualCagr, 1 / 12) - 1;
+            let bal = Number(basePrincipal) || 0;
+            const byYear = { 0: bal };
+            for (let m = 1; m <= years * 12; m++) {
+                const yrIdx = Math.floor((m - 1) / 12);
+                const sip = monthlySip * Math.pow(1 + annualStepUp, yrIdx);
+                bal = bal * (1 + rM) + sip;
+                if (m % 12 === 0) {
+                    byYear[m / 12] = bal;
+                }
+            }
+            return byYear;
+        }
+
+        function formatGoalCorpus(rupees) {
+            if (rupees >= 1e7) return '₹' + (rupees / 1e7).toFixed(2) + ' Cr';
+            return '₹' + (rupees / 1e5).toFixed(1) + 'L';
+        }
+
+        function updateGrowthTrajectory() {
+            const baseVal = Number(portfolioData?.summary?.total_value || 0);
+            const y16 = computeCompoundingYears(baseVal, 0.16, 65000, 0.10, 20);
+            const y14 = computeCompoundingYears(baseVal, 0.14, 65000, 0.10, 20);
+            const y16Stepped = computeCompoundingYears(baseVal, 0.16, 65000, 0.145, 15);
+            const yrs = [1, 3, 5, 7, 10, 12, 15, 18, 20];
+
+            const elNow = document.getElementById('dashGoalNow');
+            const el5 = document.getElementById('dashGoalY5');
+            const el10 = document.getElementById('dashGoalY10');
+            const el15 = document.getElementById('dashGoalY15');
+            const el20 = document.getElementById('dashGoalY20');
+            if (elNow) elNow.innerText = `Age 22 (${formatGoalCorpus(baseVal)})`;
+            if (el5) el5.innerText = `Age 27 (${formatGoalCorpus(y16[5])})`;
+            if (el10) el10.innerText = `Age 32 (${formatGoalCorpus(y16[10])})`;
+            if (el15) el15.innerText = `Age 37 (${formatGoalCorpus(y16[15])})`;
+            if (el20) el20.innerText = `Age 42 (${formatGoalCorpus(y16[20])})`;
+
+            const setTxt = (id, val) => { const e = document.getElementById(id); if (e) e.innerText = val; };
+            setTxt('goalM3', formatGoalCorpus(y16[3]));
+            setTxt('goalM5', formatGoalCorpus(y16[5]));
+            setTxt('goalM7', formatGoalCorpus(y16[7]));
+            setTxt('goalM10', formatGoalCorpus(y16[10]));
+            setTxt('goalM15', formatGoalCorpus(y16[15]));
+            setTxt('goalM20', formatGoalCorpus(y16[20]));
+
+            const banner = document.getElementById('goalPacingBanner');
+            if (banner) {
+                banner.innerHTML = `✓ <b>Exact Live Math Verified:</b> Starting from your live portfolio base of <b>${formatINR(baseVal)}</b> with ₹65,000/month SIP + <b>10% annual step-up</b> @ 16% CAGR yields <b>${formatGoalCorpus(y16[5])}</b> (Y5), <b>${formatGoalCorpus(y16[7])}</b> (Y7), <b>${formatGoalCorpus(y16[10])}</b> (Y10), <b>${formatGoalCorpus(y16[15])}</b> (Y15 @ Age 37), and <b>${formatGoalCorpus(y16[20])}</b> (Y20 @ Age 42). Raising your annual SIP step-up to <b>14.5%</b> bridges Year-15 cleanly past <b>${formatGoalCorpus(y16Stepped[15])}</b>.`;
+            }
+
+            const canvas = document.getElementById('growthChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (growthChartInstance) growthChartInstance.destroy();
+            growthChartInstance = new Chart(ctx, {
                 type: 'line',
                 data: {
                     labels: ['Y1 (23)', 'Y3 (25)', 'Y5 (27)', 'Y7 (29)', 'Y10 (32)', 'Y12 (34)', 'Y15 (37)', 'Y18 (40)', 'Y20 (42)'],
                     datasets: [
                         {
-                            label: 'Target Corpus @ 16% CAGR (₹ Cr)',
-                            data: [0.08, 0.33, 0.74, 1.42, 3.21, 5.38, 10.85, 19.80, 29.50],
+                            label: 'Base + ₹65k/mo (10% Step-Up) @ 16% CAGR (₹ Cr)',
+                            data: yrs.map(y => Number((y16[y] / 1e7).toFixed(2))),
                             borderColor: '#10b981',
                             backgroundColor: 'rgba(16, 185, 129, 0.1)',
                             fill: true,
@@ -5876,7 +5932,7 @@
                         },
                         {
                             label: 'Conservative @ 14% CAGR (₹ Cr)',
-                            data: [0.08, 0.32, 0.69, 1.28, 2.74, 4.42, 8.52, 14.85, 21.50],
+                            data: yrs.map(y => Number((y14[y] / 1e7).toFixed(2))),
                             borderColor: '#3b82f6',
                             borderDash: [5, 5],
                             tension: 0.35,
@@ -5902,6 +5958,10 @@
                     }
                 }
             });
+        }
+
+        function initCharts() {
+            updateGrowthTrajectory();
         }
 
         window.addEventListener('DOMContentLoaded', checkPinAuth);

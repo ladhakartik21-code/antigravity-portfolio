@@ -398,10 +398,69 @@ RESEARCH_DATABASE: Dict[str, Dict[str, Any]] = {
     }
 }
 
+def _overlay_live_dossier(raw_data: Dict[str, Any]) -> Dict[str, Any]:
+    """Overlays live Screener S&R and SSOT Moat Valuation onto curated Research Dossiers."""
+    import copy
+    data = copy.deepcopy(raw_data)
+    sym = data["symbol"]
+    try:
+        import screener_engine
+        import moat_calculator
+        snap = screener_engine.get_screener_snapshot(sr_map={})
+        scr_map = {s["symbol"]: s for s in snap.get("stocks", [])}
+        scr = scr_map.get(sym, {})
+        moat = moat_calculator.evaluate_moat_valuation(sym, scr_map)
+
+        live_cmp = float(moat.get("ltp") or scr.get("ltp") or data.get("cmp") or 0.0)
+        if live_cmp > 0:
+            data["cmp"] = round(live_cmp, 2)
+        if scr.get("high_52w"):
+            data["52w_high"] = round(float(scr["high_52w"]), 2)
+        if scr.get("low_52w"):
+            data["52w_low"] = round(float(scr["low_52w"]), 2)
+
+        qp = data.get("quant_profile", {})
+        s1 = float(moat.get("s1") or scr.get("s1") or qp.get("s1_demand_floor") or live_cmp * 0.95)
+        s2 = float(scr.get("s2") or round(s1 * 0.94, 2))
+        r1 = float(moat.get("r1") or scr.get("r1") or qp.get("r1_primary_target") or live_cmp * 1.12)
+        r2 = float(scr.get("r2") or round(r1 * 1.08, 2))
+
+        # Ensure targets & stops preserve structural ordering around live CMP
+        if r1 <= live_cmp:
+            r1 = round(live_cmp * 1.12, 2)
+        if r2 <= r1:
+            r2 = round(r1 * 1.08, 2)
+        if s1 >= live_cmp:
+            s1 = round(live_cmp * 0.96, 2)
+        if s2 >= s1:
+            s2 = round(s1 * 0.94, 2)
+
+        clear_airway = round(((r1 - live_cmp) / live_cmp) * 100.0, 2) if live_cmp > 0 else 0.0
+        risk_denom = max(1.0, live_cmp - s2)
+        rr = round((r1 - live_cmp) / risk_denom, 2)
+
+        qp["s1_demand_floor"] = round(s1, 2)
+        qp["s2_hard_stop"] = round(s2, 2)
+        qp["r1_primary_target"] = round(r1, 2)
+        qp["r2_bluesky_target"] = round(r2, 2)
+        qp["clear_airway_pct"] = clear_airway
+        qp["risk_reward_ratio"] = rr
+        qp["entry_zone"] = f"₹{s1:,.0f} – ₹{round(s1 * 1.025, 0):,.0f}"
+
+        if moat.get("moat_score"):
+            data["sovereign_thesis"]["moat_score"] = int(moat["moat_score"])
+        data["sovereign_thesis"]["ssot_blended_fair_value"] = moat.get("blended_fair_value")
+        data["sovereign_thesis"]["ssot_mos_pct"] = moat.get("margin_of_safety_pct")
+        data["overall_verdict"] = f"{moat.get('action_rating', 'HOLD')} ({moat.get('margin_of_safety_pct', 0):+.1f}% MoS)"
+    except Exception:
+        pass
+    return data
+
 def get_supported_stocks() -> List[Dict[str, Any]]:
-    """Returns catalog of stocks with available research dossiers."""
+    """Returns catalog of stocks with available research dossiers synced to live CMP."""
     stocks = []
-    for sym, data in RESEARCH_DATABASE.items():
+    for sym in RESEARCH_DATABASE.keys():
+        data = _overlay_live_dossier(RESEARCH_DATABASE[sym])
         stocks.append({
             "symbol": sym,
             "name": data["name"],
@@ -413,11 +472,12 @@ def get_supported_stocks() -> List[Dict[str, Any]]:
     return stocks
 
 def get_stock_research_dossier(symbol: str) -> Optional[Dict[str, Any]]:
-    """Fetches complete structured research dossier for a stock."""
+    """Fetches complete structured research dossier synced live for a stock."""
     sym = symbol.upper().strip()
     if not sym.endswith(".NS") and f"{sym}.NS" in RESEARCH_DATABASE:
         sym = f"{sym}.NS"
-    return RESEARCH_DATABASE.get(sym)
+    raw = RESEARCH_DATABASE.get(sym)
+    return _overlay_live_dossier(raw) if raw else None
 
 def get_research_corpus_audit() -> Dict[str, Any]:
     """Returns the 100-report empirical audit database."""

@@ -2099,38 +2099,50 @@ def sync_live_prices(force_yfinance: bool = False) -> Dict[str, Any]:
     state["total_closed_friction"] = round(total_closed_friction, 2)
     state["total_portfolio_friction"] = round(total_open_friction + total_closed_friction, 2)
 
-    # 2. Recompute Segment Summaries & ONE-WAY Profit Waterfall
+    # 2. Recompute Segment Summaries & Exact Net Friction Reconciliation
     tot_cash = 0.0
+    closed_all = state.get("closed_trades", [])
     for code, s_data in state["segments"].items():
         active_in_seg = [t for t in state["trades"] if t["segment"] == code]
+        closed_in_seg = [ct for ct in closed_all if ct.get("segment") == code]
         seg_invested = sum(t["invested_capital"] for t in active_in_seg)
         seg_stock_val = sum(t["current_value"] for t in active_in_seg)
         seg_unrealized = sum(t["unrealized_pnl"] for t in active_in_seg)
-        
+        seg_open_fric = sum(t.get("total_friction", 0.0) for t in active_in_seg)
+        seg_realized_net = round(sum(ct.get("realized_pnl", 0.0) for ct in closed_in_seg), 2)
+
+        # Keep waterfall transfers intact if swept, otherwise exact net ledger conservation
+        swept_adj = float(s_data.get("waterfall_swept_adj", 0.0) or 0.0)
+        s_data["realized_pnl"] = round(seg_realized_net + swept_adj, 2)
         s_data["invested"] = round(seg_invested, 2)
         s_data["current_stock_value"] = round(seg_stock_val, 2)
         s_data["unrealized_pnl"] = round(seg_unrealized, 2)
         s_data["total_pnl"] = round(s_data["realized_pnl"] + seg_unrealized, 2)
         base_cap = s_data["allocated_capital"]
-        cash_buf = s_data.get("cash_buffer", s_data.get("cash_balance", max(0.0, base_cap - seg_invested)))
-        s_data["cash_buffer"] = round(cash_buf, 2)
-        s_data["cash_balance"] = round(cash_buf, 2)
-        s_data["total_segment_value"] = round(cash_buf + seg_stock_val, 2)
+        cash_buf = round(base_cap - seg_invested + s_data["realized_pnl"], 2)
+        s_data["cash_buffer"] = cash_buf
+        s_data["cash_balance"] = cash_buf
+        s_data["total_segment_value"] = round(cash_buf + seg_stock_val - seg_open_fric, 2)
         s_data["total_pnl_pct"] = round((s_data["total_segment_value"] - base_cap) / base_cap * 100.0, 2) if base_cap else 0.0
         tot_cash += cash_buf
 
-    # ONE-WAY WATERFALL CHECK: If Intraday or Weekly realized profit exceeds 20% of buffer, sweep upward to Bedrock
+    # ONE-WAY WATERFALL CHECK: If Intraday or Weekly realized profit exceeds 10,000, sweep excess upward to Bedrock
     for tactical_code in ["INTRADAY", "WEEKLY"]:
         t_seg = state["segments"].get(tactical_code)
         if t_seg and t_seg["realized_pnl"] > 10000.0:
             excess_profit = t_seg["realized_pnl"] - 5000.0
-            t_seg["cash_buffer"] -= excess_profit
-            t_seg["realized_pnl"] -= excess_profit
-            state["segments"]["MULTI_YEAR"]["cash_buffer"] += excess_profit
+            t_seg["waterfall_swept_adj"] = round(float(t_seg.get("waterfall_swept_adj", 0.0)) - excess_profit, 2)
+            state["segments"]["MULTI_YEAR"]["waterfall_swept_adj"] = round(float(state["segments"]["MULTI_YEAR"].get("waterfall_swept_adj", 0.0)) + excess_profit, 2)
+            t_seg["cash_buffer"] = round(t_seg["cash_buffer"] - excess_profit, 2)
+            t_seg["cash_balance"] = t_seg["cash_buffer"]
+            t_seg["realized_pnl"] = round(t_seg["realized_pnl"] - excess_profit, 2)
+            state["segments"]["MULTI_YEAR"]["cash_buffer"] = round(state["segments"]["MULTI_YEAR"]["cash_buffer"] + excess_profit, 2)
+            state["segments"]["MULTI_YEAR"]["cash_balance"] = state["segments"]["MULTI_YEAR"]["cash_buffer"]
+            tot_cash = sum(sv["cash_buffer"] for sv in state["segments"].values())
             state["one_way_waterfall_swept_inr"] = round(state.get("one_way_waterfall_swept_inr", 0.0) + excess_profit, 2)
 
-    # 3. Master Portfolio Metrics & Peak Drawdown
-    net_worth = round(tot_cash + total_invested_val, 2)
+    # 3. Master Portfolio Metrics & Peak Drawdown (Net Liquidation Value = Cash + Gross Stocks - Open Friction)
+    net_worth = round(tot_cash + total_invested_val - state["total_open_friction"], 2)
     state["portfolio_net_worth"] = net_worth
     state["cash_in_hand"] = round(tot_cash, 2)
     state["stocks_invested_value"] = round(total_invested_val, 2)
