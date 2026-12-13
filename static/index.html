@@ -1131,16 +1131,18 @@
                         <!-- Dynamic 350+ Universe Select -->
                         <select id="moatSecuritySelect" onchange="onMoatSelectChange()" class="bg-dark-900 border border-slate-700 hover:border-emerald-500/60 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none max-w-xs transition font-mono">
                             <option value="">-- Select from 350+ Universe --</option>
-                            <option value="COALINDIA">Coal India (COALINDIA) • Rec Buy (+60% MoS)</option>
-                            <option value="ONGC">ONGC (ONGC) • Rec Buy (+68% MoS)</option>
-                            <option value="INDUSINDBK">IndusInd Bank (INDUSINDBK) • Rec Buy (+18% MoS)</option>
-                            <option value="TCS">TCS (TCS) • Wide Moat (+27% MoS)</option>
-                            <option value="HDFCBANK">HDFC Bank (HDFCBANK) • Wide Moat (+21% MoS)</option>
-                            <option value="CDSL">CDSL (CDSL) • Monopoly Toll-Gate (+16% MoS)</option>
-                            <option value="TITAN">Titan Company (TITAN) • Consumer Trust (Moat 92)</option>
-                            <option value="POLYCAB">Polycab India (POLYCAB) • Scale Moat (Moat 100)</option>
-                            <option value="ANGELONE">Angel One (ANGELONE) • Momentum Outlier</option>
-                            <option value="INFY">Infosys (INFY) • Tech Moat</option>
+                            <option value="RELIANCE">Reliance Industries (RELIANCE) • 1:1 Bonus Synced</option>
+                            <option value="TCS">Tata Consultancy Services (TCS) • Core IT</option>
+                            <option value="HDFCBANK">HDFC Bank (HDFCBANK) • 1:1 Bonus Synced</option>
+                            <option value="VBL">Varun Beverages (VBL) • Split Adjusted</option>
+                            <option value="COALINDIA">Coal India (COALINDIA) • Energy Value</option>
+                            <option value="ONGC">ONGC (ONGC) • Upstream Value</option>
+                            <option value="INDUSINDBK">IndusInd Bank (INDUSINDBK) • Banking Check</option>
+                            <option value="CDSL">CDSL (CDSL) • 1:1 Bonus Synced</option>
+                            <option value="TITAN">Titan Company (TITAN) • Moat Leader</option>
+                            <option value="POLYCAB">Polycab India (POLYCAB) • Scale Moat</option>
+                            <option value="TECHM">Tech Mahindra (TECHM) • 2:1 Split Synced</option>
+                            <option value="ANGELONE">Angel One (ANGELONE) • 10:1 Split Synced</option>
                         </select>
 
                         <!-- Live Autocomplete Search Omnibar -->
@@ -1166,49 +1168,47 @@
                         </div>
                     </div>
 
-                    <!-- Quick Recommendation & Valuation Alpha Pills -->
+                    <!-- Quick Recommendation & Valuation Alpha Pills (Live SSOT Check — No Stale Hardcoded %) -->
                     <div class="flex flex-wrap items-center gap-1.5 pt-1">
                         <span class="text-[10px] font-mono uppercase text-slate-400 mr-1 flex items-center gap-1">
-                            <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> Quick Check MoS:
+                            <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i> Quick Check SSOT MoS:
                         </span>
-                        <button onclick="evaluateAndShowMoat('COALINDIA')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                        <button onclick="evaluateAndShowMoat('RELIANCE')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                            <span>RELIANCE</span>
+                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-200">Core + Bonus Synced</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('TCS')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                            <span>TCS (Core)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('HDFCBANK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                            <span>HDFCBANK (Core)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('VBL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                            <span>VBL (Split Synced)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('COALINDIA')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                             <span>COALINDIA</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-200">Rec Buy +36%</span>
                         </button>
-                        <button onclick="evaluateAndShowMoat('ONGC')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                        <button onclick="evaluateAndShowMoat('ONGC')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                             <span>ONGC</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-200">Rec Buy +45%</span>
                         </button>
-                        <button onclick="evaluateAndShowMoat('INDUSINDBK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-1">
+                        <button onclick="evaluateAndShowMoat('INDUSINDBK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                             <span>INDUSINDBK</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-200">Rec Buy +47%</span>
                         </button>
-                        <button onclick="evaluateAndShowMoat('TCS')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                            <span>TCS</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">+27% MoS</span>
-                        </button>
-                        <button onclick="evaluateAndShowMoat('HDFCBANK')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                            <span>HDFCBANK</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">+27% MoS</span>
-                        </button>
-                        <button onclick="evaluateAndShowMoat('VBL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-                            <span>VBL</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold">EPS ₹10.29</span>
-                        </button>
-                        <button onclick="evaluateAndShowMoat('POLYCAB')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                        <button onclick="evaluateAndShowMoat('POLYCAB')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                             <span>POLYCAB</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">+11% MoS</span>
                         </button>
                         <button onclick="evaluateAndShowMoat('TITAN')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-                            <span>TITAN (Moat 92)</span>
+                            <span>TITAN</span>
                         </button>
-                        <button onclick="evaluateAndShowMoat('CDSL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+                        <button onclick="evaluateAndShowMoat('CDSL')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                             <span>CDSL</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300">P/E 62x</span>
                         </button>
-                        <button onclick="evaluateAndShowMoat('ANGELONE')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-1">
-                            <span>ANGELONE</span>
-                            <span class="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-200">Outlier Check</span>
+                        <button onclick="evaluateAndShowMoat('TECHM')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition">
+                            <span>TECHM (2:1 Split)</span>
+                        </button>
+                        <button onclick="evaluateAndShowMoat('ANGELONE')" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
+                            <span>ANGELONE (10:1 Split)</span>
                         </button>
                     </div>
 
@@ -4353,7 +4353,7 @@
             if (!sel || !stocks || stocks.length === 0) return;
 
             const currentVal = sel.value || 'HDFCBANK';
-            const curatedTickers = ['HDFCBANK', 'COALINDIA', 'TITAN', 'POLYCAB', 'CDSL', 'TCS', 'INFY', 'RELIANCE', 'ITC', 'VBL', 'TATAPOWER', 'LT', 'ICICIBANK', 'SBIN', 'TATAMOTORS'];
+            const curatedTickers = ['HDFCBANK', 'RELIANCE', 'TCS', 'VBL', 'COALINDIA', 'TITAN', 'POLYCAB', 'CDSL', 'INFY', 'ITC', 'TATAPOWER', 'LT', 'ICICIBANK', 'SBIN', 'TMCV', 'TMPV'];
 
             let html = '<optgroup label="⭐ Sovereign Moat & Core Focus">';
             curatedTickers.forEach(tk => {
@@ -6462,8 +6462,9 @@
                             </div>
                             <div class="text-[10px] text-slate-400 font-mono flex items-center gap-1.5 flex-wrap mt-0.5">
                                 <span>${a.symbol} • ${a.sector || 'NSE Core'}</span>
-                                ${a.trailing_eps ? `<span class="text-cyan-300 font-bold px-1 py-0.2 rounded bg-cyan-950/60 border border-cyan-800/40">EPS: ₹${Number(a.trailing_eps).toFixed(2)}</span>` : ''}
+                                ${a.trailing_eps ? `<span class="text-cyan-300 font-bold px-1 py-0.2 rounded bg-cyan-950/60 border border-cyan-800/40" title="${a.eps_source || ''}">EPS: ₹${Number(a.trailing_eps).toFixed(2)}</span>` : '<span class="text-rose-300 font-bold px-1 py-0.2 rounded bg-rose-950/60 border border-rose-800/40">EPS Unverified</span>'}
                                 ${a.trailing_pe ? `<span class="text-slate-300">P/E: ${Number(a.trailing_pe).toFixed(1)}x</span>` : ''}
+                                ${(a.corp_action_guard && a.corp_action_guard !== 'NONE') ? `<span class="text-emerald-300 px-1 py-0.2 rounded bg-emerald-950/60 border border-emerald-800/50" title="${a.corp_action_guard}">✓ Corp-Action Synced</span>` : ''}
                             </div>
                         </td>
                         <td class="p-3.5 text-right font-bold text-white">${formatINR(a.ltp)}</td>
@@ -6605,17 +6606,19 @@
 
             const currentVal = sel.value || '';
             const curatedList = [
-                { ticker: 'COALINDIA', note: 'Monthly Rec Buy • Deep Value (P/E 7.5x • +36% MoS)' },
-                { ticker: 'ONGC', note: 'Monthly Rec Buy • Deep Value (P/E 5.7x • +45% MoS)' },
-                { ticker: 'INDUSINDBK', note: 'Monthly Rec Buy • Banking Value (P/E 8.3x • +47% MoS)' },
-                { ticker: 'TCS', note: 'Core Bluechip • Wide Moat (P/E 18.0x • +27% MoS)' },
-                { ticker: 'HDFCBANK', note: 'Core Bluechip • CASA Moat (P/E 16.0x • +27% MoS)' },
-                { ticker: 'VBL', note: 'Varun Beverages • FMCG Moat (Verified EPS ₹10.29 • P/E 42.2x)' },
-                { ticker: 'POLYCAB', note: 'Scale & Cables Leader (P/E 35.0x • +11% MoS)' },
-                { ticker: 'TITAN', note: 'Consumer Trust Halo (P/E 59.0x • Fair Val)' },
-                { ticker: 'CDSL', note: 'Monopoly Toll-Gate (P/E 61.8x • Growth Premium)' },
-                { ticker: 'INFY', note: 'IT Services Leader (P/E 24.1x • +5.5% MoS)' },
-                { ticker: 'ANGELONE', note: 'Momentum Outlier Check (P/E 29.8x)' }
+                { ticker: 'RELIANCE', note: 'Core Portfolio • 1:1 Bonus Adjusted SSOT' },
+                { ticker: 'TCS', note: 'Core Portfolio • IT Cash Compounder' },
+                { ticker: 'HDFCBANK', note: 'Core Portfolio • 1:1 Bonus Adjusted SSOT' },
+                { ticker: 'VBL', note: 'Core Portfolio • 2.5:1 Split Adjusted SSOT' },
+                { ticker: 'COALINDIA', note: 'Sovereign Mining Monopoly' },
+                { ticker: 'ONGC', note: 'Upstream Energy Value' },
+                { ticker: 'INDUSINDBK', note: 'Banking Asset Quality & MoS Check' },
+                { ticker: 'POLYCAB', note: 'Scale & Cables Leader (Moat 100)' },
+                { ticker: 'TITAN', note: 'Consumer Trust Halo (Moat 92)' },
+                { ticker: 'CDSL', note: 'Monopoly Toll-Gate (1:1 Bonus Adjusted)' },
+                { ticker: 'INFY', note: 'IT Services Leader (Moat 88)' },
+                { ticker: 'TECHM', note: '2:1 Split Adjusted Check' },
+                { ticker: 'ANGELONE', note: '10:1 Split Adjusted Satellite Check' }
             ];
 
             let html = '<option value="">-- Quick Select from 350+ Universe --</option>';

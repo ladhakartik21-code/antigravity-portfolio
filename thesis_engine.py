@@ -19,6 +19,7 @@ import pandas as pd
 import yfinance as yf
 
 import screener_engine
+import moat_calculator
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 MOAT_PATH = os.path.join(APP_DIR, "fundamental_moat.json")
@@ -217,6 +218,8 @@ def evaluate_stock_18pt(
     force_refresh: bool = False,
 ) -> Dict[str, Any]:
     clean_sym = symbol.strip().upper().replace(" ", "")
+    if clean_sym in ("TATAMOTORS", "TATAMOTORS.NS"):
+        clean_sym = "TMCV.NS"
     if not clean_sym.endswith(".NS") and not clean_sym.endswith(".BO") and not clean_sym.startswith("^"):
         clean_sym = f"{clean_sym}.NS"
 
@@ -235,10 +238,10 @@ def evaluate_stock_18pt(
     # 1. Gather Screener Technical Snapshot (<10ms)
     scr_snap = screener_engine.get_screener_snapshot(sr_map=sr_map or {})
     scr_stock = next((s for s in scr_snap.get("stocks", []) if s["symbol"].upper() == clean_sym), {})
-    moat_item = _load_moat_item(clean_sym)
     curated = CURATED_PROFILES.get(clean_sym, {})
 
     # 2. Fetch Live Financial Statements via yfinance
+    tk = None
     info: Dict[str, Any] = {}
     inc: Optional[pd.DataFrame] = None
     bs: Optional[pd.DataFrame] = None
@@ -252,14 +255,26 @@ def evaluate_stock_18pt(
     except Exception as e:
         print(f"[Thesis Engine YF Warning] {clean_sym}: {e}", flush=True)
 
-    company_name = scr_stock.get("name") or moat_item.get("name") or info.get("longName") or info.get("shortName") or clean_sym
-    sector_str = scr_stock.get("sector") or info.get("sector") or "General"
+    # Single Source of Truth (SSOT) Moat & Intrinsic Valuation (reuses tk & info — zero extra latency)
+    try:
+        moat_item = moat_calculator.evaluate_moat_valuation(
+            clean_sym,
+            screener_stock_map={clean_sym: scr_stock} if scr_stock else {},
+            force_refresh=force_refresh,
+            yf_ticker_obj=tk,
+            yf_info=info,
+        )
+    except Exception:
+        moat_item = _load_moat_item(clean_sym)
+
+    company_name = moat_item.get("name") or scr_stock.get("name") or info.get("longName") or info.get("shortName") or clean_sym
+    sector_str = moat_item.get("sector") or scr_stock.get("sector") or info.get("sector") or "General"
     industry_str = info.get("industry") or ""
     is_bank = bool(
         curated.get("is_bank")
         or any(k in industry_str.lower() for k in ("bank", "credit services", "mortgage", "nbfc", "insurance"))
     )
-    ltp = _sf(scr_stock.get("ltp") or info.get("currentPrice") or info.get("regularMarketPrice") or moat_item.get("ltp"), 0.0) or 0.0
+    ltp = _sf(moat_item.get("ltp") or info.get("currentPrice") or info.get("regularMarketPrice") or scr_stock.get("ltp"), 0.0) or 0.0
     cap_tier = scr_stock.get("cap_tier") or ("Large Cap" if (_sf(info.get("marketCap"), 0.0) or 0.0) >= 5e11 else "Mid Cap")
     indices_set = {x.upper() for x in scr_stock.get("indices", [])}
     is_mega_cap = ("NIFTY50" in indices_set or "SENSEX" in indices_set or (_sf(info.get("marketCap"), 0.0) or 0.0) >= 1e12)
@@ -474,35 +489,38 @@ def evaluate_stock_18pt(
     else:
         criteria.append(_criterion(5, "Secular Runway (Expanding Demand / TAM)", "Growth Runway", "Tier 2 - Core Quality (2x)", "MANUAL_CHECK", "N/A", f"Revenue CAGR >= {req_rev_cagr:.0f}%", "Insufficient multi-year revenue history."))
 
-    # 6. Valuation Margin of Safety (STRICT 3-OF-3 LOCK)
+    # 6. Valuation Margin of Safety (STRICT 3-OF-3 LOCK — Powered by SSOT moat_calculator)
     disc_pct = _sf(scr_stock.get("ath_discount_pct"), 0.0) or 0.0
     req_disc = 15.0 if cap_tier == "Large Cap" else (25.0 if cap_tier == "Mid Cap" else 30.0)
     cond_c = disc_pct >= req_disc
 
-    trail_pe = _sf(info.get("trailingPE"), None)
+    ssot_eps = _sf(moat_item.get("trailing_eps"), 0.0) or 0.0
+    trail_pe = _sf(moat_item.get("trailing_pe"), None) or _sf(info.get("trailingPE"), None)
     fwd_pe = _sf(info.get("forwardPE"), None)
     pb_val = _sf(info.get("priceToBook"), None)
-    pe_med_fair = _sf(moat_item.get("pe_median_value"), None)
-    blended_fair = _sf(moat_item.get("blended_fair_value"), None)
+    pe_med_fair = _sf(moat_item.get("pe_median_value"), None) if ssot_eps > 0 else None
+    blended_fair = _sf(moat_item.get("blended_fair_value"), None) if ssot_eps > 0 else None
 
     if pe_med_fair and ltp > 0:
         cond_a = ltp <= pe_med_fair * 1.05
         a_lbl = f"LTP ₹{ltp:.0f} <= 5Y Fair ₹{pe_med_fair*1.05:.0f}" if cond_a else f"LTP ₹{ltp:.0f} > 5Y Fair ₹{pe_med_fair*1.05:.0f}"
-    elif is_bank and pb_val is not None:
+    elif is_bank and pb_val is not None and pb_val > 0:
         cond_a = pb_val <= 2.8
         a_lbl = f"Bank P/B {pb_val:.2f}x (<=2.8x)"
     elif trail_pe is not None and fwd_pe is not None and trail_pe > 0:
         cond_a = (trail_pe <= 35.0) and (fwd_pe <= trail_pe)
         a_lbl = f"PE {trail_pe:.1f}x / Fwd {fwd_pe:.1f}x"
-    elif trail_pe is not None:
+    elif trail_pe is not None and trail_pe > 0:
         cond_a = trail_pe <= 32.0
         a_lbl = f"PE {trail_pe:.1f}x (<=32x proxy)"
     else:
         cond_a = False
-        a_lbl = "P/E data unavailable"
+        a_lbl = "P/E / EPS data unverified or loss-making"
 
     if blended_fair and ltp > 0:
-        mos_val = ((blended_fair - ltp) / blended_fair) * 100.0
+        mos_val = _sf(moat_item.get("margin_of_safety_pct"), None)
+        if mos_val is None:
+            mos_val = ((blended_fair - ltp) / blended_fair) * 100.0
         cond_b = mos_val >= 10.0
         b_lbl = f"DCF+PE MoS {mos_val:+.1f}% (>=+10%)"
     elif trail_pe and fwd_pe and fwd_pe > 0 and trail_pe > 0:
@@ -511,8 +529,10 @@ def evaluate_stock_18pt(
         b_lbl = f"Fwd Earnings Discount {implied_mos:+.1f}%"
     else:
         cond_b = False
-        b_lbl = "Fair Value MoS unavailable"
+        b_lbl = "Fair Value MoS unverified"
 
+    ca_tag = moat_item.get("corp_action_guard", "NONE")
+    ca_suffix = f" [Corp Action Synced: {ca_tag}]" if ca_tag and ca_tag != "NONE" else ""
     c_lbl = f"52W Peak Disc -{disc_pct:.1f}% (Req >={req_disc:.0f}%)"
     pass_cnt_v = sum([1 if cond_a else 0, 1 if cond_b else 0, 1 if cond_c else 0])
     v_pass = (pass_cnt_v == 3)
@@ -521,7 +541,7 @@ def evaluate_stock_18pt(
         "PASS" if v_pass else "FAIL",
         f"{pass_cnt_v}/3 Tests | {a_lbl} | {b_lbl} | {c_lbl}",
         "ALL 3 OF 3: Multiple Safety + Intrinsic MoS >= +10% + Peak Discount",
-        f"{'Passed all 3 strict valuation locks' if v_pass else f'Valuation Caution ({pass_cnt_v}/3 passed) — stagger or wait near S1 support rather than paying full multiple'}: (a) {'✓' if cond_a else '✗'} {a_lbl}; (b) {'✓' if cond_b else '✗'} {b_lbl}; (c) {'✓' if cond_c else '✗'} {c_lbl}.",
+        f"{'Passed all 3 strict valuation locks' if v_pass else f'Valuation Caution ({pass_cnt_v}/3 passed) — stagger or wait near S1 support rather than paying full multiple'}: (a) {'✓' if cond_a else '✗'} {a_lbl}; (b) {'✓' if cond_b else '✗'} {b_lbl}; (c) {'✓' if cond_c else '✗'} {c_lbl}.{ca_suffix}",
     ))
 
     # 7. Promoter & Regulatory Governance
@@ -640,7 +660,8 @@ def evaluate_stock_18pt(
     else:
         criteria.append(_criterion(11, "Annual Working Capital & Receivables Discipline", "Earnings Quality", "Tier 2 - Core Quality (2x)", "MANUAL_CHECK", "N/A", "Annual Rec Days Check", "Receivables data missing from feed."))
 
-    # 12. Equity Dilution Integrity Guard (Handles Bonus/Split/Approved Merger)
+    # 12. Equity Dilution Integrity Guard (Handles Bonus/Split/Reverse-Split/Approved Merger)
+    recent_splits = moat_item.get("recent_splits") or []
     if curated.get("dilution_exempt_note"):
         criteria.append(_criterion(
             12, "Equity Dilution Integrity Guard", "Capital Discipline", "Tier 2 - Core Quality (2x)", "PASS",
@@ -648,16 +669,20 @@ def evaluate_stock_18pt(
             f"Passed: {curated['dilution_exempt_note']}",
         ))
     elif shares_s is not None and len(shares_s) >= 2:
-        # Check for corporate splits/bonuses (>1.85x jump with ~zero equity raise)
+        # Check for corporate splits/bonuses/reverse-splits (either via share-count jump or tk.splits)
         sh_vals = [_sf(x) for x in shares_s.values if _sf(x) and _sf(x) > 0]
         raw_cagr = _cagr(shares_s)
         sh_cagr = raw_cagr[0] if raw_cagr else 0.0
-        split_detected = any((sh_vals[i] / sh_vals[i - 1]) >= 1.85 for i in range(1, len(sh_vals)))
-        if split_detected:
+        split_detected = (
+            any((sh_vals[i] / sh_vals[i - 1]) >= 1.18 or (sh_vals[i] / sh_vals[i - 1]) <= 0.60 for i in range(1, len(sh_vals)))
+            or len(recent_splits) > 0
+        )
+        if split_detected and sh_cagr > 1.5:
+            sp_desc = ", ".join(f"{s['date']}:{s['ratio']}x" for s in recent_splits) if recent_splits else "Bonus/Split jump"
             criteria.append(_criterion(
                 12, "Equity Dilution Integrity Guard", "Capital Discipline", "Tier 2 - Core Quality (2x)", "PASS",
-                f"Bonus / Stock Split Event Detected", "5Y Diluted Shares CAGR <= 1.5%",
-                "Passed: Large share-count multiple (~2x+) reflects corporate Bonus/Stock Split rather than dilutive QIP fundraising.",
+                f"Corporate Action Adjusted ({sp_desc})", "5Y Diluted Shares CAGR <= 1.5%",
+                f"Passed: Share-count change reflects corporate Bonus / Stock Split / Reverse Split ({sp_desc}) rather than dilutive QIP fundraising.",
             ))
         else:
             d_pass = sh_cagr <= 1.5

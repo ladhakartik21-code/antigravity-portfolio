@@ -1347,8 +1347,8 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
                     except Exception:
                         assets_dict[sym] = a
 
-            # Ensure top curated and monthly recommendations are always evaluated with verified data
-            recom_syms = ["COALINDIA.NS", "ONGC.NS", "INDUSINDBK.NS", "VBL.NS", "TCS.NS", "HDFCBANK.NS", "POLYCAB.NS", "TITAN.NS", "CDSL.NS"]
+            # Ensure top curated and monthly recommendations are always evaluated with SSOT engine
+            recom_syms = ["COALINDIA.NS", "ONGC.NS", "INDUSINDBK.NS", "RELIANCE.NS", "VBL.NS", "TCS.NS", "HDFCBANK.NS", "POLYCAB.NS", "TITAN.NS", "CDSL.NS", "BHARTIARTL.NS"]
             for rsym in recom_syms:
                 if rsym not in assets_dict:
                     try:
@@ -1359,6 +1359,8 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
             # If user requested a specific security evaluation via query param
             if evaluate:
                 clean_sym = evaluate.strip().upper()
+                if clean_sym in ("TATAMOTORS", "TATAMOTORS.NS"):
+                    clean_sym = "TMCV.NS"
                 if not clean_sym.endswith(".NS") and not clean_sym.endswith(".BO") and not clean_sym.startswith("^"):
                     clean_sym = f"{clean_sym}.NS"
                 try:
@@ -1372,28 +1374,28 @@ def get_fundamental_moat(evaluate: Optional[str] = Query(None)):
             aggressive_count = 0
             for a in assets:
                 sym = a.get("symbol")
+                # Only apply live tick price update if consistent (<=25% diff from SSOT LTP) so stale screener caches never overwrite split-adjusted LTPs
                 live_p = None
                 cached_entry = CACHE.get("prices", {}).get(sym)
                 if isinstance(cached_entry, dict) and cached_entry.get("price"):
                     live_p = float(cached_entry["price"])
                 elif isinstance(cached_entry, (int, float)) and cached_entry > 0:
                     live_p = float(cached_entry)
-                elif sym in screener_map and screener_map[sym].get("ltp"):
-                    live_p = float(screener_map[sym]["ltp"])
-                else:
-                    fetched = fetch_nse_price(sym)
-                    if fetched:
-                        live_p = float(fetched)
 
-                if live_p and live_p > 0 and a.get("blended_fair_value", 0) > 0:
+                cur_ltp = float(a.get("ltp") or 0.0)
+                if live_p and live_p > 0 and cur_ltp > 0 and abs(live_p - cur_ltp) / cur_ltp <= 0.25 and a.get("blended_fair_value", 0) > 0:
                     a["ltp"] = round(live_p, 2)
-                    a["margin_of_safety_pct"] = round((a["blended_fair_value"] - live_p) / a["blended_fair_value"] * 100.0, 2)
-                    a["action_rating"] = "AGGRESSIVE BUY" if a["margin_of_safety_pct"] >= 18 else ("ACCUMULATE ON DIPS" if a["margin_of_safety_pct"] >= 5 else ("HOLD / FAIR VALUE" if a["margin_of_safety_pct"] >= -8 else "OVERVALUED — WAIT"))
-                if sym in screener_map:
-                    a["zone_signal"] = screener_map[sym].get("zone_signal")
-                    a["s1"] = screener_map[sym].get("s1")
-                    a["r1"] = screener_map[sym].get("r1")
-                    a["rsi_14"] = screener_map[sym].get("rsi_14")
+                    if a.get("trailing_eps", 0) > 0:
+                        a["margin_of_safety_pct"] = round((a["blended_fair_value"] - live_p) / a["blended_fair_value"] * 100.0, 2)
+                        a["action_rating"] = "AGGRESSIVE BUY" if a["margin_of_safety_pct"] >= 18 else ("ACCUMULATE ON DIPS" if a["margin_of_safety_pct"] >= 5 else ("HOLD / FAIR VALUE" if a["margin_of_safety_pct"] >= -8 else "OVERVALUED — WAIT"))
+                elif live_p and live_p > 0 and cur_ltp > 0 and abs(live_p - cur_ltp) / cur_ltp > 0.25:
+                    # Corporate action / split drift detected in price cache -> force re-evaluation
+                    try:
+                        fresh_a = moat_calculator.evaluate_moat_valuation(sym, screener_map, force_refresh=True)
+                        a.update(fresh_a)
+                    except Exception:
+                        pass
+
                 mos_list.append(a.get("margin_of_safety_pct", 0.0))
                 if a.get("action_rating") == "AGGRESSIVE BUY":
                     aggressive_count += 1
