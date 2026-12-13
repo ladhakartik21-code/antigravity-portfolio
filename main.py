@@ -375,14 +375,37 @@ def read_portfolio_data():
         _excel_bytes = _io.BytesIO(_ef.read())
     wb = openpyxl.load_workbook(_excel_bytes, data_only=True)
 
+    def _header_map(ws):
+        hmap = {}
+        for c in range(1, ws.max_column + 1):
+            val = ws.cell(1, c).value
+            if val is not None:
+                key = str(val).strip().lower()
+                if key not in hmap:
+                    hmap[key] = c
+        return hmap
+
+    def _col(hmap, candidates, fallback_idx):
+        for k in candidates:
+            if k in hmap:
+                return hmap[k]
+        return fallback_idx
+
     # 1. Stocks
     stocks = []
     stocks_cost = 0.0
     stocks_value = 0.0
     if "Stocks" in wb.sheetnames:
         ws = wb["Stocks"]
+        hm = _header_map(ws)
+        c_name = _col(hm, ["name of stock", "stock name", "name"], 2)
+        c_qty = _col(hm, ["quantity purchased", "quantity", "qty"], 3)
+        c_price = _col(hm, ["purchase price", "avg price", "average price", "price"], 4)
+        c_cost = _col(hm, ["total cost", "cost"], 7)
+        c_ltp = _col(hm, ["ltp", "cmp", "last price"], 8)
+
         for r in range(2, ws.max_row + 1):
-            name = ws.cell(r, 2).value
+            name = ws.cell(r, c_name).value
             if not name or str(name).strip().upper() in ["TOTAL", "% UPSIDE/DOWNSIDE", ""]:
                 continue
             
@@ -392,13 +415,13 @@ def read_portfolio_data():
             sector = ticker_info.get("sector", "Equities")
             role = ticker_info.get("role", "Core Compounder")
             
-            qty = float(ws.cell(r, 4).value or 0)
-            avg_price = float(ws.cell(r, 5).value or 0)
-            cost = float(ws.cell(r, 8).value or (qty * avg_price))
+            qty = float(ws.cell(r, c_qty).value or 0)
+            avg_price = float(ws.cell(r, c_price).value or 0)
+            cost = float(ws.cell(r, c_cost).value or (qty * avg_price))
             
             ltp = fetch_nse_price(symbol)
             if ltp is None:
-                ltp = float(ws.cell(r, 9).value or avg_price or 0)
+                ltp = float(ws.cell(r, c_ltp).value or avg_price or 0)
                 
             cur_val = qty * ltp if qty > 0 else 0.0
             pnl = cur_val - cost if qty > 0 else 0.0
@@ -427,8 +450,15 @@ def read_portfolio_data():
     etfs_value = 0.0
     if "ETFs" in wb.sheetnames:
         ws = wb["ETFs"]
+        hm = _header_map(ws)
+        c_name = _col(hm, ["name of stock", "name of etf", "name"], 2)
+        c_qty = _col(hm, ["quantity purchased", "quantity", "qty"], 4)
+        c_price = _col(hm, ["purchase price", "avg price", "average price"], 5)
+        c_cost = _col(hm, ["total cost", "cost"], 8)
+        c_ltp = _col(hm, ["ltp", "cmp"], 9)
+
         for r in range(2, ws.max_row + 1):
-            name = ws.cell(r, 2).value
+            name = ws.cell(r, c_name).value
             if not name or str(name).strip().upper() in ["TOTAL", "% UPSIDE/DOWNSIDE", ""]:
                 continue
             
@@ -438,13 +468,13 @@ def read_portfolio_data():
             category = etf_info.get("category", "ETF")
             role = etf_info.get("role", "Hedge & Core")
             
-            qty = float(ws.cell(r, 4).value or 0)
-            avg_price = float(ws.cell(r, 5).value or 0)
-            cost = float(ws.cell(r, 8).value or (qty * avg_price))
+            qty = float(ws.cell(r, c_qty).value or 0)
+            avg_price = float(ws.cell(r, c_price).value or 0)
+            cost = float(ws.cell(r, c_cost).value or (qty * avg_price))
             
             ltp = fetch_nse_price(symbol)
             if ltp is None:
-                ltp = float(ws.cell(r, 9).value or avg_price or 0)
+                ltp = float(ws.cell(r, c_ltp).value or avg_price or 0)
                 
             cur_val = qty * ltp if qty > 0 else 0.0
             pnl = cur_val - cost if qty > 0 else 0.0
@@ -473,8 +503,15 @@ def read_portfolio_data():
     mfs_value = 0.0
     if "Mutual Funds" in wb.sheetnames:
         ws = wb["Mutual Funds"]
+        hm = _header_map(ws)
+        c_name = _col(hm, ["name of stock", "scheme name", "fund name", "name"], 2)
+        c_units = _col(hm, ["total units", "units"], 3)
+        c_avg = _col(hm, ["average price", "avg nav", "avg price"], 4)
+        c_cost = _col(hm, ["total cost", "cost"], 5)
+        c_nav = _col(hm, ["nav", "current nav"], 6)
+
         for r in range(2, ws.max_row + 1):
-            name = ws.cell(r, 2).value
+            name = ws.cell(r, c_name).value
             if not name or str(name).strip().upper() in ["TOTAL", "% UPSIDE/DOWNSIDE", ""]:
                 continue
             
@@ -484,15 +521,15 @@ def read_portfolio_data():
             category = fund_info.get("category", "Mutual Fund")
             monthly_sip = fund_info.get("monthly_sip", 3000)
             
-            units = float(ws.cell(r, 3).value or 0)
-            avg_nav = float(ws.cell(r, 4).value or 0)
-            cost = float(ws.cell(r, 5).value or (units * avg_nav))
+            units = float(ws.cell(r, c_units).value or 0)
+            avg_nav = float(ws.cell(r, c_avg).value or 0)
+            cost = float(ws.cell(r, c_cost).value or (units * avg_nav))
             
             nav, nav_date = (0.0, "")
             if scheme_code:
                 nav, nav_date = fetch_amfi_nav(scheme_code)
             if not nav:
-                nav = float(ws.cell(r, 6).value or avg_nav or 0)
+                nav = float(ws.cell(r, c_nav).value or avg_nav or 0)
                 
             cur_val = units * nav if units > 0 else 0.0
             pnl = cur_val - cost if units > 0 else 0.0
